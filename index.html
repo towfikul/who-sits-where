@@ -220,6 +220,84 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .works span{color:var(--dim);font-size:13px}
 @media(max-width:520px){.by .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<style>
+.pc .wrap{max-width:1240px}
+.pc .intro{color:var(--dim);max-width:68ch;margin:14px 0 22px}
+.pc .searchrow{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.pc input{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:12px 16px;outline:none}
+.pc input:focus{border-color:var(--gold)}
+.pc button{background:var(--gold);color:#141310;border:0;border-radius:12px;font:inherit;font-weight:700;padding:12px 20px;cursor:pointer}
+.pc button:hover{filter:brightness(1.1)}
+.pc .result{margin:18px 0 0;min-height:28px;font-size:18px}
+.pc .result b{color:var(--gold)}
+.pc .result .miss{color:var(--dim);font-size:15px}
+.pc .sugg{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pc .sugg a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--dim)}
+.pc .sugg a:hover{border-color:var(--gold);color:var(--gold)}
+.pc h3{margin:34px 0 14px;font-size:20px}
+.pc .top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;max-width:900px}
+.pc .top10 li{display:flex;gap:10px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.pc .top10 .rk{color:var(--gold);font-weight:800;width:22px;flex:none}
+.pc .top10 a{font-weight:700;overflow-wrap:anywhere}
+.pc .top10 a:hover{color:var(--gold)}
+.pc .top10 .ct{margin-left:auto;color:var(--dim);white-space:nowrap}
+.pc .top10 .ct b{color:var(--ink)}
+.pc .note{color:var(--dim);font-size:14px;max-width:68ch;margin:26px 0 0}
+@media(max-width:720px){.pc .top10{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band circ pc" id="post-counts">
+  <div class="wrap">
+    <h2 data-zh="发帖统计">POST COUNTS</h2>
+    <p class="intro" data-zh="在 X 上搜索每个人的 TapeOut 相关原创帖子并计数。输入一个 X 用户名,查看他的发帖数。">Every handle on this page, counted for TapeOut posts on X. Type an X handle to see how many they posted.</p>
+    <div class="searchrow">
+      <input id="pc-q" type="text" placeholder="@handle" aria-label="X handle" autocomplete="off" spellcheck="false">
+      <button id="pc-go" type="button">Search</button>
+    </div>
+    <p class="result" id="pc-result" aria-live="polite"></p>
+    <div class="sugg" id="pc-sugg"></div>
+    <h3 data-zh="前十名">Top 10 by post count</h3>
+    <ol class="top10">
+      <li><span class="rk">1</span><a href="https://x.com/YikunChen1983">@YikunChen1983</a><span class="ct"><b>98</b> posts · 26 days</span></li>
+      <li><span class="rk">2</span><a href="https://x.com/web3kexin">@web3kexin</a><span class="ct"><b>97</b> posts · 33 days</span></li>
+      <li><span class="rk">3</span><a href="https://x.com/CryptoLoser9">@CryptoLoser9</a><span class="ct"><b>96</b> posts · 30 days</span></li>
+      <li><span class="rk">4</span><a href="https://x.com/BruceBlue">@BruceBlue</a><span class="ct"><b>96</b> posts · 15 days</span></li>
+      <li><span class="rk">5</span><a href="https://x.com/bitcoin2themars">@bitcoin2themars</a><span class="ct"><b>96</b> posts · 3 days</span></li>
+      <li><span class="rk">6</span><a href="https://x.com/9118Liwei">@9118Liwei</a><span class="ct"><b>95</b> posts · 11 days</span></li>
+      <li><span class="rk">7</span><a href="https://x.com/jeff_wang">@jeff_wang</a><span class="ct"><b>95</b> posts · 30 days</span></li>
+      <li><span class="rk">8</span><a href="https://x.com/BIT_672">@BIT_672</a><span class="ct"><b>94</b> posts · 41 days</span></li>
+      <li><span class="rk">9</span><a href="https://x.com/Blonskr">@Blonskr</a><span class="ct"><b>92</b> posts · 13 days</span></li>
+      <li><span class="rk">10</span><a href="https://x.com/ywweb3">@ywweb3</a><span class="ct"><b>90</b> posts · 35 days</span></li>
+    </ol>
+    <p class="note" data-zh="提及 TapeOut、BEM、TapeCode、TapeTape 或 DeWEB 的原创帖子和引用帖。转发和回复不计入。2026 年 12 月 7 日通过 X 搜索统计——X 不会显示全部内容,因此每个数字都应视为最低值。">Original posts and quotes mentioning TapeOut, BEM, TapeCode, TapeTape or DeWEB. Retweets and replies are not counted. Counted 7 Dec 2026 from X search — X does not show everything, so treat every number as a minimum.</p>
+  </div>
+</section>
+<script>
+(function(){
+var COUNTS = {"martin23_sen": [76, 41, "martin23_sen"], "cryptoloser9": [96, 30, "CryptoLoser9"], "93bitmap": [88, 31, "93bitmap"], "benson_doge": [85, 34, "benson_doge"], "bruceblue": [96, 15, "BruceBlue"], "bitcoin2themars": [96, 3, "bitcoin2themars"], "iruletrenches": [73, 25, "iruletrenches"], "zhuoning293": [15, 10, "zhuoning293"], "dreamxthat": [12, 11, "DreamXThat"], "boostbob": [54, 25, "boostbob"], "spongemochi": [69, 36, "spongemochi"], "xiaozhanyangx": [79, 41, "xiaozhanyangx"], "thewhochen": [16, 10, "thewhoChen"], "ywweb3": [90, 35, "ywweb3"], "runes_leo": [19, 9, "runes_leo"], "yikunchen1983": [98, 26, "YikunChen1983"], "longsun5991": [79, 29, "longsun5991"], "aibtctap": [0, 0, "AIBTCTAP"], "web3xjq": [85, 16, "web3xJQ"], "xing8047": [33, 11, "xing8047"], "blmario669": [83, 49, "blmario669"], "yeerya": [75, 24, "yeerya"], "web3diandian": [25, 11, "Web3diandian"], "0xalphana": [0, 0, "0xAlphana"], "zsylxq": [61, 40, "zsylxq"], "youyou5202": [54, 26, "youyou5202"], "theairresearch": [31, 16, "Theairresearch"], "blueshirt666": [58, 30, "blueshirt666"], "coinyak_io": [30, 19, "coinyak_io"], "pparkdd": [74, 32, "pparkdd"], "cupid_conqueror": [23, 19, "cupid_conqueror"], "cryptopgna": [36, 22, "CryptoPGNA"], "ekonomeest": [11, 9, "Ekonomeest"], "sirian_ye": [15, 9, "Sirian_ye"], "shibabem": [37, 29, "Shibabem"], "hanlidv": [51, 20, "HanLiDV"], "taiyang555": [77, 19, "taiyang555"], "decentstreet": [80, 38, "decentstreet"], "0x4ae4": [17, 8, "0x4ae4"], "0x_dadada": [30, 22, "0x_dadada"], "11004337cow": [24, 18, "11004337Cow"], "546sats": [79, 53, "546sats"], "9118liwei": [95, 11, "9118Liwei"], "ariiexbt": [24, 12, "AriieXBT"], "bit_672": [94, 41, "BIT_672"], "bail_xlayer": [84, 38, "Bail_Xlayer"], "bitgoldknight": [63, 33, "BitGoldKnight"], "blanks__blanks": [38, 10, "Blanks__blanks"], "cateyeliberty": [1, 1, "CatEyeLiberty"], "cedar_0x": [17, 13, "Cedar_0x"], "chkchow": [10, 8, "ChKChOw"], "cryptojimix": [65, 24, "CryptoJimiX"], "cryptomeme_coin": [39, 12, "CryptoMeMe_Coin"], "firstoai": [41, 37, "FirstoAI"], "gkcdao": [90, 52, "GKCDAO"], "jackalbtc": [16, 11, "JackalBTC"], "jiangx68993": [19, 10, "JiangX68993"], "klxs1319": [44, 18, "KLXS1319"], "mememan_okx": [58, 23, "MeMeMan_okx"], "nataliehol6220": [76, 45, "NatalieHol6220"], "simon7394466717": [50, 13, "Simon7394466717"], "web3rwz": [55, 39, "Web3RWZ"], "xianrenog": [13, 10, "XianrenOG"], "bemer77": [20, 13, "bemer77"], "btc1668899": [69, 14, "btc1668899"], "caocaorich": [5, 3, "caocaorich"], "dc_cap": [35, 17, "dc_cap"], "donyxman": [80, 53, "donyxman"], "ggglgggl123": [43, 31, "ggglgggl123"], "jeff_wang": [95, 30, "jeff_wang"], "kabuild131419": [58, 35, "kabuild131419"], "kabuild2025": [0, 0, "kabuild2025"], "kvzuobai": [62, 37, "kvzuobai"], "leobitcoin70401": [3, 3, "leobitcoin70401"], "luyuban69": [4, 4, "luyuban69"], "superwang": [36, 19, "superwang"], "tapeoutmarket_x": [73, 47, "tapeoutmarket_x"], "tianxinggian": [17, 12, "tianxinggian"], "xcsm8888": [43, 37, "xcsm8888"], "yima2026": [86, 33, "yima2026"], "yztc123": [7, 5, "yztc123"], "z357z357": [62, 28, "z357z357"], "zhongtiansee": [22, 18, "zhongtiansee"], "blonskr": [92, 13, "Blonskr"], "towfikulislam13": [40, 6, "towfikulislam13"], "0xkevinc": [26, 15, "0xkEvinC"], "kyymyu": [53, 19, "KyymYu"], "lt_dca": [37, 23, "LT_DCA"], "mostqin": [63, 37, "MostQin"], "txwtxw_eth": [16, 12, "txwtxw_eth"], "web3kexin": [97, 33, "web3kexin"], "x_gaogaogao": [54, 26, "x_gaogaogao"], "yutin1993": [77, 34, "yutin1993"]};
+var q = document.getElementById('pc-q'), go = document.getElementById('pc-go'),
+    res = document.getElementById('pc-result'), sugg = document.getElementById('pc-sugg');
+function esc(s){return s.replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function show(handle){
+  var key = handle.trim().replace(/^@+/, '').toLowerCase();
+  if(!key){res.innerHTML=''; sugg.innerHTML=''; return;}
+  var row = COUNTS[key];
+  if(row){
+    res.innerHTML = '<a href="https://x.com/' + esc(row[2]) + '">@' + esc(row[2]) + '</a> — <b>' + row[0] + '</b> posts found · <b>' + row[1] + '</b> active days';
+    sugg.innerHTML = '';
+  } else {
+    var hits = Object.keys(COUNTS).filter(function(k){return k.indexOf(key) !== -1;}).slice(0, 8);
+    res.innerHTML = '<span class="miss">No TapeOut post count for @' + esc(handle.trim().replace(/^@+/, '')) + ' — not one of the 93 handles counted.</span>';
+    sugg.innerHTML = hits.length ? hits.map(function(k){return '<a href="#" data-h="' + esc(COUNTS[k][2]) + '">@' + esc(COUNTS[k][2]) + '</a>';}).join('') : '';
+  }
+}
+go.addEventListener('click', function(){show(q.value);});
+q.addEventListener('keydown', function(e){if(e.key === 'Enter'){show(q.value);}});
+q.addEventListener('input', function(){if(!q.value.trim()){res.innerHTML=''; sugg.innerHTML='';}});
+sugg.addEventListener('click', function(e){var a = e.target.closest('a[data-h]'); if(a){e.preventDefault(); q.value = '@' + a.getAttribute('data-h'); show(q.value);}});
+})();
+</script>
+
 <section class="band by" id="built-by">
   <div class="wrap">
     <a class="av" href="https://x.com/towfikulislam13" aria-label="towfikulislam13 on X"><b>TO</b><img src="assets/towfikulislam13.jpg" alt=""></a>
