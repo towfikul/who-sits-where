@@ -170,6 +170,15 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .pbx i{display:block;height:100%;width:0;background:var(--gold);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:760px){.stats2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btabs{position:sticky;top:64px;z-index:15;display:flex;gap:6px;justify-content:center;margin:24px auto 4px;padding:7px;background:rgba(12,12,15,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:calc(100% - 16px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.btabs button{border:1px solid transparent;background:transparent;color:var(--dim);border-radius:999px;padding:9px 16px;font:600 15px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.btabs button .n{color:var(--gold);font-weight:700}
+.btabs button[aria-pressed="true"]{background:rgba(233,184,77,.14);border-color:var(--gold);color:var(--ink)}
+.b3p{text-align:center;padding:30px 8px 10px}
+.b3p h3{font-size:26px;margin:0 0 8px}
+.b3p p{color:var(--dim);max-width:62ch;margin:0 auto}
+.b3seats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px auto;max-width:780px}
+.b3seat{width:88px;padding:11px 4px;border:1.5px dashed rgba(233,184,77,.45);border-radius:12px;color:var(--dim);font-size:12.5px}
 .filters button{font:inherit;font-size:14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
 .filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
 .filters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -188,11 +197,13 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 <section class="band ladder" id="ladder">
   <div class="wrap">
     <h2 data-zh="阶梯 — 核心支持者附属账号">The ladder — Core Supporter Affiliate Accounts</h2>
-    <p class="lead" data-zh="基金会之下是附属账号层级,按作品数量排名:原创帖子、文章、视频和电路。转发不计入。数量相同时,按参与时间先后排序。共宣布五批;已公布两批。">Below the Foundation sits the affiliate tier, ranked by number of works: original posts, articles, videos and circuits. Reposts do not count. Ties are broken by who participated earlier. Five batches were announced; two are published.</p>
+    <p class="lead" data-zh="基金会之下是附属账号层级,按作品数量排名:原创帖子、文章、视频和电路。转发不计入。数量相同时,按参与时间先后排序。共宣布五批;已公布两批,第三批开放中。">Below the Foundation sits the affiliate tier, ranked by number of works: original posts, articles, videos and circuits. Reposts do not count. Ties are broken by who participated earlier. Five batches were announced; two are published and the third is open.</p>
     <div class="stats2" id="stats2"></div>
     <div class="search"><input id="q" type="search" placeholder="Find a handle…" aria-label="Find a handle in the affiliate batches"><output id="qo"></output></div>
-    <div class="filters" role="group" aria-label="Filter the ladder"><button type="button" data-f="all" aria-pressed="true" data-zh="全部">All</button><button type="button" data-f="badged" aria-pressed="false" data-zh="仅有徽章">Badged only</button><button type="button" data-f="fnd" aria-pressed="false" data-zh="基金会成员">Foundation</button><button type="button" data-f="1" aria-pressed="false" data-zh="第一批">Batch 1</button><button type="button" data-f="2" aria-pressed="false" data-zh="第二批">Batch 2</button></div>
+    <div class="filters" role="group" aria-label="Filter the ladder"><button type="button" data-f="all" aria-pressed="true" data-zh="全部">All</button><button type="button" data-f="badged" aria-pressed="false" data-zh="仅有徽章">Badged only</button><button type="button" data-f="fnd" aria-pressed="false" data-zh="基金会成员">Foundation</button></div>
     <div class="found" id="found" hidden></div>
+    <div class="btabs" role="group" aria-label="Choose a batch"><button type="button" data-bt="1" aria-pressed="true"><span data-zh="第一批">Batch 1</span> · <span class="n">38</span></button><button type="button" data-bt="2" aria-pressed="false"><span data-zh="第二批">Batch 2</span> · <span class="n">40</span></button><button type="button" data-bt="3" aria-pressed="false"><span data-zh="第三批">Batch 3</span> · <span class="n" data-zh="开放中">Open</span></button></div>
+    <div class="b3p" id="b3p" hidden><h3 data-zh="第三批 — 申请开放中">Batch 3 — applications open</h3><p data-zh="18 个席位。按活跃天数排名:过去 30 天内至少 20 天发布 TapeOut 相关内容。数量相同时,按参与时间先后排序。">18 seats. Ranked by active days — TapeOut content on at least 20 of the past 30 days. Ties go to earlier participation.</p><div class="b3seats"><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div><div class="b3seat" data-zh="空位">Open seat</div></div><a class="gbtn" target="_blank" rel="noopener" href="https://tally.so/r/4aBVkb" data-zh="申请第三批">Apply for Batch 3</a></div>
     <div id="batches"></div>
     <p class="note" style="margin-top:26px" data-zh="&lt;strong&gt;两批共公布 75 个不重复名字。在 X 上拥有有效附属徽章的 62 个账号中,已确认 59 个:上述 56 个,加上 @Blonskr、@yeerya 和 @blueshirt666——他们获得了徽章,却从未出现在批次名单中。仍有 3 个徽章持有者未被确认。&lt;/strong&gt;"><strong>75 unique names published in two batches. Of the 62 accounts carrying the live affiliate badge on X, 59 are identified: the 56 above, plus @Blonskr, @yeerya and @blueshirt666 — badged without ever appearing in the batches. 3 badge holders remain unidentified.</strong></p>
   </div>
@@ -397,15 +408,17 @@ const shareSeat=h=>{const t=`🪑 My seat in WHO SITS WHERE — the TapeOut ecos
  if("IntersectionObserver" in window){const so=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fillBars();so.disconnect()}});so.observe(el)}else fillBars();}
 
 /* search + filters */
-let F="all";const found=document.getElementById("found"),blocks=[...document.querySelectorAll("#batches .batch")];
-const pred=c=>F==="all"||(F==="badged"&&!c.classList.contains("dim"))||(F==="fnd"&&fset.has(c.href.split("/").pop()))||c.dataset.b===F;
+let F="all",BT=1;const b3p=document.getElementById("b3p");const found=document.getElementById("found"),blocks=[...document.querySelectorAll("#batches .batch")];
+const pred=c=>F==="all"||(F==="badged"&&!c.classList.contains("dim"))||(F==="fnd"&&fset.has(c.href.split("/").pop()));
 const apply=()=>{const v=q.value.trim().toLowerCase().replace(/^@/,"");const seen=new Set();
  chips.forEach(c=>{const m=(!v||c.dataset.h.includes(v))&&pred(c);c.classList.toggle("hide",!m);if(m)seen.add(c.dataset.h)});
- blocks.forEach(b=>b.classList.toggle("hide",!b.querySelector(".chip:not(.hide)")));
+ blocks.forEach((b,i)=>b.classList.toggle("hide",i+1!==BT||!b.querySelector(".chip:not(.hide)")));if(b3p)b3p.hidden=!(BT===3&&!v);
  const n=seen.size,act=v||F!=="all";qo.textContent=act?(n?(zh()?`${n} 个账号`:`${n} account${n>1?"s":""}`):(zh()?"尚未出现在已公布的批次中":"Not in a published batch yet")):"";
  const h=lower.get(v);if(h){const o=info.get(h);found.innerHTML=`<span class="w">🪑 <b>@${esc(h)}</b> ${zh()?"的位置":"sits in"}: ${esc(lRole(o))}${o.group?` · ${zh()?"基金会":"Foundation"} — ${esc(fRole(o))}`:o.watch?` · ${esc(fRole(o))}`:""}</span><a class="gbtn" target="_blank" rel="noopener" href="${esc(shareSeat(h))}">${zh()?"在 X 上分享我的席位":"Share my seat on X"}</a><button type="button" class="gbtn ghost" data-dl="${esc(h)}">${zh()?"生成席位卡":"Make my seat card"}</button>`;found.hidden=false}else found.hidden=true};
 q.addEventListener("input",apply);
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
+document.querySelectorAll(".btabs button").forEach(b=>b.addEventListener("click",()=>{BT=+b.dataset.bt;document.querySelectorAll(".btabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
+apply();
 
 /* profile card */
 const card=document.getElementById("card"),cin=card.querySelector(".in");let lastFocus=null;
