@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>DeWEB Publish Guide — Putting a Static Site On-Chain with TapeOut</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f3ec;
+        --bg-soft: #efeade;
+        --card: #fffdf8;
+        --ink: #1c1a15;
+        --ink-soft: #4c463a;
+        --ink-faint: #7a7261;
+        --line: #ddd5c2;
+        --line-strong: #c4b992;
+        --gold: #9a6b12;
+        --gold-bright: #b8860b;
+        --gold-wash: #f3e8cd;
+        --green: #2e6b34;
+        --green-wash: #e3eedd;
+        --red: #9c3226;
+        --red-wash: #f6e3de;
+        --amber-wash: #f7ecd2;
+        --code-bg: #efe9da;
+        --shadow: 0 1px 2px rgba(60, 48, 10, .06), 0 8px 24px -18px rgba(60, 48, 10, .35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0f0c;
+          --bg-soft: #131511;
+          --card: #171913;
+          --ink: #ece7d8;
+          --ink-soft: #c9c2ae;
+          --ink-faint: #8f8875;
+          --line: #2c2e24;
+          --line-strong: #45462f;
+          --gold: #e0aa3e;
+          --gold-bright: #f0bc52;
+          --gold-wash: #2a2413;
+          --green: #7fc488;
+          --green-wash: #1d2b1c;
+          --red: #e08a7d;
+          --red-wash: #2e1e1a;
+          --amber-wash: #2a2413;
+          --code-bg: #22241b;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px),
+          var(--bg);
+        background-size: 56px 56px, 56px 56px, auto;
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- hero ---------- */
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--gold); margin: 0 0 14px;
+      }
+      h1 {
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 800; font-size: clamp(34px, 6.4vw, 54px);
+        line-height: 1.04; letter-spacing: -0.015em; margin: 0 0 16px;
+      }
+      h1 .thin { color: var(--gold); }
+      .lede { font-size: 19px; color: var(--ink-soft); max-width: 640px; margin: 0 0 26px; }
+      .verdict {
+        background: var(--card); border: 1px solid var(--line-strong);
+        border-top: 4px solid var(--gold);
+        padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 22px;
+      }
+      .verdict h2 {
+        font-family: "Archivo", system-ui, sans-serif; font-size: 15px; font-weight: 700;
+        letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; color: var(--gold);
+      }
+      .verdict p { margin: 0 0 10px; }
+      .verdict p:last-child { margin-bottom: 0; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 8px; }
+      .stat {
+        background: var(--card); border: 1px solid var(--line); padding: 14px 16px;
+      }
+      .stat .num {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 800; font-size: 24px;
+        line-height: 1.1; color: var(--ink);
+      }
+      .stat .num small { font-size: 14px; font-weight: 600; color: var(--gold); }
+      .stat .lbl { font-size: 13.5px; color: var(--ink-faint); margin-top: 3px; line-height: 1.4; }
+
+      /* ---------- contents ---------- */
+      nav.toc {
+        margin: 26px 0 6px; padding: 16px 20px;
+        background: var(--bg-soft); border: 1px solid var(--line);
+      }
+      nav.toc .toc-title {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px;
+      }
+      nav.toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 22px; }
+      nav.toc a {
+        display: inline-flex; align-items: center; min-height: 32px;
+        color: var(--ink); text-decoration: none; font-size: 15.5px;
+        border-bottom: 1px dotted var(--line-strong);
+      }
+      nav.toc a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 52px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-num {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        color: var(--gold); border: 1px solid var(--line-strong); padding: 2px 8px;
+        white-space: nowrap; align-self: center;
+      }
+      h2.sec-title {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700;
+        font-size: clamp(24px, 4.4vw, 32px); letter-spacing: -0.01em; margin: 0; line-height: 1.15;
+      }
+      .sec-sub { color: var(--ink-soft); margin: 6px 0 20px; max-width: 680px; }
+      h3 {
+        font-family: "Archivo", system-ui, sans-serif; font-weight: 700; font-size: 19px;
+        margin: 30px 0 8px; line-height: 1.3;
+      }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 0 0 14px; padding-left: 22px; }
+      li { margin-bottom: 7px; }
+      li::marker { color: var(--gold); }
+      a { color: var(--gold); }
+      a:hover { color: var(--gold-bright); }
+      strong { font-weight: 600; }
+      .src {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint);
+        white-space: nowrap;
+      }
+      code, .mono {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .88em;
+        background: var(--code-bg); padding: 1px 6px; border-radius: 3px;
+        overflow-wrap: anywhere;
+      }
+      .card {
+        background: var(--card); border: 1px solid var(--line);
+        padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+
+      /* anatomy diagram */
+      .anatomy { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 18px 0 6px; }
+      .node {
+        flex: 1 1 130px; background: var(--card); border: 1px solid var(--line-strong);
+        padding: 12px 14px; min-width: 0;
+      }
+      .node .n-name { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 15px; }
+      .node .n-desc { font-size: 13px; color: var(--ink-faint); line-height: 1.45; margin-top: 2px; }
+      .arrow {
+        align-self: center; font-family: "IBM Plex Mono", monospace; color: var(--gold);
+        padding: 0 6px; font-size: 18px;
+      }
+      @media (max-width: 560px) {
+        .anatomy { flex-direction: column; }
+        .arrow { transform: rotate(90deg); padding: 2px 0; align-self: flex-start; margin-left: 18px; }
+      }
+
+      /* checklist (styled list, not form controls) */
+      .checklist { list-style: none; padding: 0; margin: 0 0 6px; }
+      .checklist li {
+        display: flex; gap: 12px; padding: 14px 16px; margin-bottom: 10px;
+        background: var(--card); border: 1px solid var(--line);
+      }
+      .checklist .box {
+        flex: 0 0 auto; width: 20px; height: 20px; margin-top: 3px;
+        border: 2px solid var(--gold); border-radius: 3px; position: relative;
+      }
+      .checklist .box::after {
+        content: ""; position: absolute; inset: 3px; background: var(--gold-wash);
+      }
+      .checklist .item-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 16.5px; }
+      .checklist p { margin: 2px 0 0; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* steps */
+      .steps { list-style: none; padding: 0; counter-reset: step; margin: 0; }
+      .steps li {
+        counter-increment: step; display: flex; gap: 16px; margin-bottom: 18px;
+      }
+      .steps li::before {
+        content: counter(step);
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 16px; margin-top: 2px;
+      }
+      @media (prefers-color-scheme: dark) { .steps li::before { color: #171307; } }
+      .steps .s-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 17px; }
+      .steps p { margin: 2px 0 0; color: var(--ink-soft); font-size: 15.5px; }
+
+      /* tables — stacked cards on phone */
+      .tbl { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 15.5px; }
+      .tbl caption { text-align: left; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 16px; padding-bottom: 8px; }
+      .tbl th, .tbl td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .tbl thead th {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--ink-faint); border-bottom: 2px solid var(--line-strong);
+      }
+      .tbl td.amt { font-family: "IBM Plex Mono", monospace; font-size: 14px; white-space: nowrap; }
+      .tbl tr td:first-child { font-weight: 600; }
+      @media (max-width: 620px) {
+        .tbl thead { display: none; }
+        .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+        .tbl tr { border: 1px solid var(--line); background: var(--card); margin-bottom: 10px; padding: 6px 4px; }
+        .tbl td { border-bottom: none; padding: 5px 12px; }
+        .tbl td.amt { white-space: normal; }
+        .tbl td::before {
+          content: attr(data-h); display: block;
+          font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em;
+          text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1px;
+        }
+        .tbl td:first-child::before { display: none; }
+      }
+
+      /* callouts */
+      .callout { padding: 16px 20px; margin: 18px 0; border: 1px solid var(--line-strong); }
+      .callout .c-title {
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 15px;
+        letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px;
+      }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.warn { background: var(--amber-wash); }
+      .callout.warn .c-title { color: var(--gold); }
+      .callout.no { background: var(--red-wash); border-color: var(--red); }
+      .callout.no .c-title { color: var(--red); }
+      .callout.yes { background: var(--green-wash); }
+      .callout.yes .c-title { color: var(--green); }
+      .callout.plain { background: var(--bg-soft); }
+
+      /* calculator */
+      .calc { background: var(--card); border: 1px solid var(--line-strong); box-shadow: var(--shadow); padding: 22px; }
+      .calc h3 { margin-top: 0; }
+      .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-bottom: 18px; }
+      .field label {
+        display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px;
+        letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 7px;
+      }
+      .seg { display: flex; border: 1px solid var(--line-strong); }
+      .seg button {
+        flex: 1; min-height: 44px; border: 0; background: transparent; color: var(--ink-soft);
+        font-family: "Archivo", sans-serif; font-weight: 600; font-size: 14.5px; cursor: pointer; padding: 8px 6px;
+      }
+      .seg button[aria-pressed="true"] { background: var(--gold); color: #fff; }
+      @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #171307; } }
+      .seg button + button { border-left: 1px solid var(--line-strong); }
+      .field input[type="number"] {
+        width: 100%; min-height: 44px; padding: 8px 12px; font-size: 16px;
+        font-family: "IBM Plex Mono", monospace; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0;
+      }
+      .field input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--gold); }
+      .field .val { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--gold); }
+      .calc-out { border-top: 1px dashed var(--line-strong); padding-top: 16px; }
+      .calc-out .row { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 15.5px; }
+      .calc-out .row .k { color: var(--ink-soft); }
+      .calc-out .row .v { font-family: "IBM Plex Mono", monospace; font-size: 14.5px; text-align: right; }
+      .calc-out .row.total { border-top: 1px solid var(--line-strong); margin-top: 8px; padding-top: 12px; }
+      .calc-out .row.total .k { font-family: "Archivo", sans-serif; font-weight: 700; color: var(--ink); }
+      .calc-out .row.total .v { font-weight: 600; color: var(--gold); font-size: 16px; }
+      .calc-note { font-size: 13.5px; color: var(--ink-faint); margin: 12px 0 0; }
+
+      /* chunk visual */
+      .chunks { display: flex; flex-wrap: wrap; gap: 3px; margin: 12px 0 6px; }
+      .chunks i { width: 14px; height: 20px; background: var(--gold); opacity: .85; display: block; }
+      .chunks i:last-child { background: var(--gold-bright); outline: 2px solid var(--gold); }
+
+      .addr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0; }
+      .addr { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; }
+      .addr .a-name { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+      .addr .a-form { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--gold); overflow-wrap: anywhere; }
+      .addr p { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+
+      .openq { list-style: none; padding: 0; margin: 0; }
+      .openq li {
+        padding: 12px 16px; margin-bottom: 9px; background: var(--bg-soft);
+        border: 1px dashed var(--line-strong); font-size: 15.5px;
+      }
+      .openq .q-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em;
+        text-transform: uppercase; color: var(--red); display: block; margin-bottom: 2px;
+      }
+
+      footer { margin-top: 60px; border-top: 1px solid var(--line-strong); padding-top: 20px; }
+      footer h2 { font-family: "Archivo", sans-serif; font-size: 18px; margin: 0 0 10px; }
+      footer ol { font-size: 14px; color: var(--ink-soft); padding-left: 20px; }
+      footer li { margin-bottom: 5px; overflow-wrap: anywhere; }
+      .foot-note { font-size: 13.5px; color: var(--ink-faint); margin-top: 16px; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <p class="kicker">TapeOut · DeWEB · Field Guide</p>
+        <h1>Publish a website that <span class="thin">never shuts down</span></h1>
+        <p class="lede">How to put an existing static site — one HTML file plus ~100 small JPGs, about 1.5&nbsp;MB — onto TapeOut's DeWEB, so the files live inside a circuit's on-chain container and the site answers to its own on-chain name. Researched from primary sources, 7 December 2026.</p>
+
+        <div class="verdict">
+          <h2>The short answer</h2>
+          <p>This site fits DeWEB comfortably: every file is far under the <strong>8.4&nbsp;MB per-file cap</strong>, and the simplest route is <strong>HashPort</strong> (drag-and-drop, BNB Chain) — or the community <strong>deweb-cli</strong> if you expect frequent updates. You need a circuit NFT with an <strong>opened container</strong> first.</p>
+          <p>One catch for this project: a <strong>TapeCode-Test1 NFT cannot host the site</strong> — it is a demo collection, not a circuit on a TapeOut processor, so it has no container to open. A real processor circuit is required (details in §6).</p>
+          <p>In dollars: the full BNB Chain publish — processor, tape-out, container, upload — comes to roughly <strong>$13–$27 one-off</strong> at the 7 Dec 2026 rate, plus <strong>≈ $37 per 30 days</strong> if you keep the name officially activated (§4). The X Layer container opening is ≈ $6; its upload gas has no published dollar figure. The .bem name's price is <strong>not published anywhere</strong> — see §5.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num">0.012 <small>BNB ≈ $5.55</small></div><div class="lbl">Open a container on BNB Chain — one-time, plus gas</div></div>
+          <div class="stat"><div class="num">~0.08 <small>OKB ≈ $6</small></div><div class="lbl">Open a container on X Layer — one-time, plus gas</div></div>
+          <div class="stat"><div class="num">0.01–0.03 <small>BNB/MB</small></div><div class="lbl">Upload gas on BNB Chain, one-off — ≈0.015–0.045 BNB (≈ $7–$21) for 1.5 MB</div></div>
+          <div class="stat"><div class="num">8.4 <small>MB</small></div><div class="lbl">Maximum size of any single file (350 × 24,000-byte chunks)</div></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-faint);margin:2px 0 0">Dollar conversions use market rates fetched 7 Dec 2026 — 1 BNB ≈ $462.55 (Finnhub, Binance BNB/USDT, 10:13 UTC) and 1 OKB ≈ $77 (sources ranged $76–78 that day). Rates move; the crypto amounts are what the protocol actually charges.</p>
+
+        <nav class="toc" aria-label="Contents">
+          <p class="toc-title">Contents</p>
+          <ol>
+            <li><a href="#how">1 · How a DeWEB site is put together</a></li>
+            <li><a href="#prereq">2 · What you need first</a></li>
+            <li><a href="#publish">3 · Publishing, step by step</a></li>
+            <li><a href="#costs">4 · What it costs</a></li>
+            <li><a href="#names">5 · Addresses &amp; names</a></li>
+            <li><a href="#test1">6 · The TapeCode-Test1 question</a></li>
+            <li><a href="#limits">7 · Limits &amp; rules</a></li>
+            <li><a href="#updates">8 · Updating the site</a></li>
+            <li><a href="#open">9 · Open questions</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <section id="how">
+        <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">How a DeWEB site is put together</h2></div>
+        <p class="sec-sub">DeWEB is TapeOut's fully on-chain web system. There is no server and no hosting account — the website's files are written into a smart-contract account owned by an NFT.</p>
+        <div class="anatomy" aria-label="Processor, circuit, container, files">
+          <div class="node"><div class="n-name">Processor</div><div class="n-desc">An ERC-721 "Circuits" contract made by the TapeOut factory</div></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><div class="n-name">Circuit NFT</div><div class="n-desc">Minted by "taping out" on a processor; tokenIds start at 1 per processor</div></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><div class="n-name">Container</div><div class="n-desc">The circuit's ERC-6551 token-bound account — must be opened before it accepts files</div></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><div class="n-name">Site files</div><div class="n-desc">Stored in the SiteRegistry contract, keyed by (container, path), each with a SHA-256</div></div>
+        </div>
+        <p>Whoever holds the circuit NFT is the site admin. The container's address is derived from the processor and token ID via <code>opener.accountOf(processor, #ID)</code>, so the site's home is fixed by the circuit itself — sell the NFT and the site goes with it. <span class="src">— TapeKit SPEC; HashPort</span></p>
+        <p>The documented stack (TapeKit, HashPort, SiteRegistry, DomainBinding) is canonical on <strong>BNB Smart Chain (chainId 56)</strong>. <strong>X Layer (chainId 196)</strong> runs its own factory, processors and containers — the Beginner's Guide confirms you can create processors, open containers and host websites there too, though not mine BEM. X Layer DeWEB sites demonstrably exist in ecosystem coverage. <span class="src">— TapeKit SPEC; Beginner's Guide v1.5</span></p>
+      </section>
+
+      <section id="prereq">
+        <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">What you need first</h2></div>
+        <p class="sec-sub">Three things, all in one wallet. No BEM is required for opening a container or uploading — BEM only appears in component purchases, TapeRelay storage packages and some TapeAPI service pricing.</p>
+        <ul class="checklist">
+          <li>
+            <span class="box" aria-hidden="true"></span>
+            <div>
+              <span class="item-title">A circuit NFT on a processor</span>
+              <p>You do <strong>not</strong> have to create your own processor — you can tape out on an existing one (e.g. processor 0, the Genesis CPU) or buy a circuit. Creating your own processor costs <strong>0.001 BNB</strong> on BNB Chain; taping out carries a protocol fee of <strong>0.0002 BNB</strong> (figure as of 2026-09-25) plus gas plus the cost of the NAND/LATCH components your design consumes — components are priced in BEM and vary by design and processor, so there is no single tape-out total. <span class="src">— Beginner's Guide v1.5; Sillu docs</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="box" aria-hidden="true"></span>
+            <div>
+              <span class="item-title">An opened container for that circuit</span>
+              <p>The container "must be opened before its site accepts files." Opening is done on the circuit's page on tapeout.net, in one transaction: <strong>0.012 BNB on BNB Chain</strong>, or <strong>~0.08 OKB on X Layer</strong>, plus gas in each case. <span class="src">— TapeAPI guide; Beginner's Guide v1.5; TapeRelay llms.txt</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="box" aria-hidden="true"></span>
+            <div>
+              <span class="item-title">Gas token for the uploads</span>
+              <p>BNB on BNB Chain, OKB on X Layer. Uploads are paid purely in gas — HashPort itself charges a 0 BNB service fee. <span class="src">— HashPort</span></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="publish">
+        <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Publishing, step by step</h2></div>
+        <p class="sec-sub">Four routes exist. For a plain static folder that already exists, HashPort is the best fit — no install, no build changes, designed exactly for a dist/static folder.</p>
+
+        <h3>Route A — HashPort (recommended first publish)</h3>
+        <ol class="steps">
+          <li>
+            <div>
+              <span class="s-title">Connect your wallet</span>
+              <p>Open the HashPort console at <a href="https://www.hashport.ai/app">hashport.ai/app</a> and connect the wallet that holds your circuit.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">Pick a circuit with an opened container</span>
+              <p>HashPort's own instruction: "Pick a circuit with an opened container. If you have none, open one on TapeOut first" — that's the 0.012 BNB step from §2, done on the circuit's page on tapeout.net.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">Drag and drop the site folder</span>
+              <p>Drop the whole folder (HTML + images) onto the upload page. "The wallet confirms twice; dozens of upload transactions are signed by a temporary wallet." Every file is written to BNB Chain with its SHA-256 registered. For 1.5 MB expect at least ~63 storage chunks plus a transaction per file — the temporary wallet exists precisely so you don't sign each one by hand.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">The site is live</span>
+              <p>Immediately, at its DeWEB address (see §5 for the address forms). Optionally bind your own domain afterwards.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="callout plain">
+          <p class="c-title">One honest caveat from HashPort itself</p>
+          <p>HashPort positions itself for "dapp/DeFi frontends, static sites… Not for images, video or other large media." That is a warning about cost and purpose, not a block: ~100 small JPGs totalling 1.5 MB sit well within the per-file cap — you simply pay gas per megabyte. <span class="src">— HashPort</span></p>
+        </div>
+
+        <h3>Other routes</h3>
+        <table class="tbl">
+          <thead><tr><th>Route</th><th>How it works</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-h="Route">tapeout.space</td>
+              <td data-h="How it works">Same drag-and-drop pattern per the mmlink guide: "Connect a wallet, pick a circuit with an opened container, and drop the folder on the upload page." No more detailed primary documentation was found.</td>
+              <td data-h="Best for">An alternative uploader front-end to the same containers</td>
+            </tr>
+            <tr>
+              <td data-h="Route">deweb-cli (npm)</td>
+              <td data-h="How it works">Community CLI (v0.1.0, published 2026-11-03, MIT, Node ≥ 20): "Publish a folder as a DeWEB / TapeKit on-chain website: check, preview, incremental publish with resume, operator keys, browser-wallet signing, verification." <strong>Not affiliated with TapeOut.</strong> Exact command names could not be verified from the package page.</td>
+              <td data-h="Best for">Repeatable publishing and incremental updates of a folder</td>
+            </tr>
+            <tr>
+              <td data-h="Route">TapeCode deploy flow</td>
+              <td data-h="How it works">TapeOut's AI dev tool "generates apps from natural language, auto-reviews code, creates circuit containers, and one-click deploys smart contracts and on-chain websites" (passed a Salus penetration test ~Oct 12, 2026). Compute credits are its paid input.</td>
+              <td data-h="Best for">Having TapeCode generate the app and handle circuit + container creation — heavier than HashPort for a folder that already exists; no source describes a plain "upload this folder" mode</td>
+            </tr>
+            <tr>
+              <td data-h="Route">Programmatic (SiteRegistry)</td>
+              <td data-h="How it works">Publishing = <code>SiteRegistry.putFile</code>, then one <code>appendChunk</code> per further 24,000 bytes, signed by the holder.</td>
+              <td data-h="Best for">Developers only</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="costs">
+        <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">What it costs</h2></div>
+        <p class="sec-sub">BNB Chain is the best-documented route. Storage is a one-off cost and files are permanent — but read the activation note below before assuming there is nothing recurring.</p>
+
+        <table class="tbl">
+          <caption>BNB Chain costs</caption>
+          <thead><tr><th>Item</th><th>Amount</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td data-h="Item">Create a processor (optional)</td><td class="amt" data-h="Amount">0.001 BNB + gas (≈ $0.46)</td><td data-h="Source">Beginner's Guide v1.5</td></tr>
+            <tr><td data-h="Item">Tape out a circuit</td><td class="amt" data-h="Amount">0.0002 BNB protocol fee* (≈ $0.09) + gas + components</td><td data-h="Source">Beginner's Guide v1.5</td></tr>
+            <tr><td data-h="Item">Open container (once)</td><td class="amt" data-h="Amount"><strong>0.012 BNB</strong> + gas (≈ $5.55)</td><td data-h="Source">TapeAPI guide; Beginner's Guide; HashPort tutorial</td></tr>
+            <tr><td data-h="Item">Upload files</td><td class="amt" data-h="Amount">Gas only, ~0.01–0.03 BNB per MB (≈ $4.63–$13.88/MB), one-off</td><td data-h="Source">HashPort (service fee: 0 BNB)</td></tr>
+            <tr><td data-h="Item">Name / domain activation</td><td class="amt" data-h="Amount">0.08 BNB per 30 days (≈ $37.00)</td><td data-h="Source">TapeKit SPEC §3.4</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:14px;color:var(--ink-faint)">*Protocol fee figure as of 2026-09-25. Component (transistor) costs are priced in BEM and depend on your circuit design.</p>
+
+        <div class="callout warn">
+          <p class="c-title">Sources conflict on the recurring fee — plan for it</p>
+          <p>HashPort's homepage says the site "is live at its DeWEB address right away," domain binding is "optional and free," and files need "nothing to renew." But HashPort's own tutorial lists a <strong>"Monthly service fee: 0.08 BNB/month, paid directly to the protocol wallet,"</strong> and the TapeKit SPEC — the normative document — resolves the mechanics: the 0.08 BNB per 30 days is a <code>DomainBinding</code> payment, and <strong>official TapeKit shells must display only activated sites</strong>; an unpaid or expired name shows "this on-chain name is not activated." The data itself stays publicly readable either way — the fee gates display by compliant shells, not the data. (TapeAPI's guide disagrees in the other direction: "The container's .tape name works by itself; no name binding is needed.")</p>
+          <p><strong>Practical reading:</strong> storage is permanent and one-off; keeping the site officially resolvable through TapeKit gateways costs 0.08 BNB per 30 days per container unless prepaid — one payment activates both the on-chain name and any bound domain, it can be prepaid 1–120 months (up to 10 years), it is non-refundable, and the payment record follows the container if the NFT is sold.</p>
+        </div>
+
+        <h3>X Layer costs</h3>
+        <ul>
+          <li>Open container: <strong>~0.08 OKB</strong>, one-time plus gas. <span class="src">— Beginner's Guide v1.5; TapeRelay llms.txt</span></li>
+          <li>Opening a processor on X Layer was measured at a flat <strong>0.0066 OKB</strong> by an independent on-chain study (index-only source). <span class="src">— openwitness.net, Oct 2026</span></li>
+          <li>One X Layer builder's measured tape-out: parts at 1 BEM base unit per part + 0.01 BEM per purchase, tape-out at 0.0013 OKB — processor-specific experience, not a universal price. <span class="src">— Sillu docs</span></li>
+          <li><strong>Not found:</strong> any X Layer per-MB upload-gas figure, or an X Layer equivalent of the 0.08 BNB/30-day activation price. Gas is paid in OKB.</li>
+          <li>TapeRelay storage (optional, off-chain, X Layer): during alpha each official node gives each circuit <strong>5 GiB free</strong>; paid package is <strong>5 GiB for 90 days = 0.005 BEM per node</strong>. TapeRelay files are <em>not</em> stored on-chain — see §7. <span class="src">— TapeRelay llms.txt</span></li>
+        </ul>
+
+        <div class="calc" id="calc">
+          <h3>Budget estimator</h3>
+          <p style="color:var(--ink-soft);font-size:15.5px;margin-top:0">Built only from the figures above. Ranges reflect the quoted per-MB gas spread; gas itself moves with network conditions.</p>
+          <div class="calc-grid">
+            <div class="field">
+              <label>Chain</label>
+              <div class="seg" role="group" aria-label="Chain">
+                <button type="button" id="seg-bnb" aria-pressed="true">BNB Chain</button>
+                <button type="button" id="seg-xl" aria-pressed="false">X Layer</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="size">Site size (MB)</label>
+              <input type="number" id="size" value="1.5" min="0.1" max="500" step="0.1" />
+            </div>
+            <div class="field">
+              <label>Already own a circuit?</label>
+              <div class="seg" role="group" aria-label="Circuit ownership">
+                <button type="button" id="seg-nocircuit" aria-pressed="true">No — tape one out</button>
+                <button type="button" id="seg-circuit" aria-pressed="false">Yes</button>
+              </div>
+            </div>
+            <div class="field" id="months-field">
+              <label for="months">Name activation prepay — <span class="val" id="months-val">0 months</span></label>
+              <input type="range" id="months" min="0" max="120" step="1" value="0" />
+            </div>
+          </div>
+          <div class="calc-out" id="calc-out" aria-live="polite"></div>
+          <p class="calc-note" id="calc-note"></p>
+        </div>
+      </section>
+
+      <section id="names">
+        <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Addresses &amp; names</h2></div>
+        <p class="sec-sub">A published site has several ways in. The canonical identity is the on-chain name; everything else is a gateway or alias for it.</p>
+
+        <div class="addr-grid">
+          <div class="addr">
+            <div class="a-name">On-chain name</div>
+            <div class="a-form">&lt;#ID&gt;.&lt;processor&gt;.tape</div>
+            <p>e.g. <code>4246.0.tape</code> = circuit #4246 on processor 0 (Genesis CPU). A bare #ID can't identify a circuit — every processor numbers from 1.</p>
+          </div>
+          <div class="addr">
+            <div class="a-name">tape:// URL</div>
+            <div class="a-form">tape://4246.0.tape/index.html</div>
+            <p>Alias <code>web+tape://…</code> for web environments. Shells should also accept <code>4246.0</code>, <code>#4246@0</code>, a container address, or <code>processorContract#ID</code>.</p>
+          </div>
+          <div class="addr">
+            <div class="a-name">Browser gateway</div>
+            <div class="a-form">{id}-{processor}.tapekit.org</div>
+            <p>e.g. <code>https://4339-0.tapekit.org/</code> — a Service Worker gateway, one subdomain per site, so ordinary browsers can open it. The hyphen exists because wildcard certificates cover one label.</p>
+          </div>
+          <div class="addr">
+            <div class="a-name">Previewer</div>
+            <div class="a-form">tapeout.link/tapekit</div>
+            <p><a href="https://tapeout.link/tapekit/">tapeout.link/tapekit</a> reads the chain directly (BNB Chain, X Layer, Base) and accepts names, tape:// URLs or container addresses. Preview mode is sandboxed and blocks off-chain scripts.</p>
+          </div>
+        </div>
+        <p>Resolution runs: factory → processor contract → <code>opener.accountOf</code> → container; <code>opener.isOpened</code> must be true, and the activation check (§4) must pass for official shells. Note that X Layer coverage also shows multi-segment names such as <code>1.2.344</code> — sources use them, but none found defines the extra segment, so don't assume the two-part BNB form covers X Layer. <span class="src">— TapeKit SPEC; mmlink guide; tapeout.link</span></p>
+
+        <h3>Readable .bem names</h3>
+        <p>The readable-name layer: register at <a href="https://ddns.bem.city/">ddns.bem.city</a> (BEM.city). A .bem name <strong>maps to a container's .tape on-chain address</strong>, and the site is reachable as <code>name.bem.city</code> through the bem.city gateway; the core contract is on BNB Chain. Roughly 119 names were registered Oct 14–15, 2026 and ~214 by Oct 17. Caveats recorded in the same weekly report: the system is third-party, with concentrated admin rights, and its gateway did not yet fully implement TAP-10 multi-node consistency verification. <span class="src">— Ecosystem Weekly Report, Oct 12–18</span></p>
+        <div class="callout warn">
+          <p class="c-title">Price unknown — check before you budget</p>
+          <p><strong>.bem registration price, term and renewal: not stated in any source found.</strong> The ddns.bem.city app is JavaScript-only and exposed no price text to the research pass, and no secondary source states one. (A $14.98 ".bem" figure on tldprice.org/Namecheap is a different, conventional registrar listing — do not treat it as the BEM.city price.) The order of operations still holds: the site must exist in a container first; the name points at the container afterwards.</p>
+        </div>
+
+        <h3>Binding a traditional domain</h3>
+        <p>Two distinct mechanisms exist:</p>
+        <ul>
+          <li><strong>HashPort route:</strong> in the console, enter your domain and click Bind, then add the DNS records it shows — a <strong>CNAME</strong> (value shown in console) and a <strong>TXT</strong> record (host in the form <code>_tapeout.app.example.com</code>; value = container address; up to 5 container addresses allowed, for migration). The TXT record decides which container the domain points to. The console calls the bind itself free (gas only) — but per SPEC §3.4 it runs on the same DomainBinding contract, so the 0.08 BNB / 30-day payment is what keeps it live.</li>
+          <li><strong>TapeCode route (added Oct 13, 2026):</strong> bind a regular internet domain to a container "so ordinary users can visit the DeWEB site directly in Chrome/Safari. No special browser, no wallet connection, no signing, no extra gas. The site's frontend still lives in the on-chain container; the domain is just a convenient entry point." Caveat from the same report: regular-domain access still depends on DNS + gateway services. No price for TapeCode's binding was stated.</li>
+        </ul>
+      </section>
+
+      <section id="test1">
+        <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">The TapeCode-Test1 question</h2></div>
+        <p class="sec-sub">You hold TapeCode-Test1 #683 on X Layer. Can its container host the site? This was researched specifically.</p>
+
+        <div class="callout no">
+          <p class="c-title">Answer: No — not on the evidence found</p>
+          <p>A TapeCode-Test1 NFT has no DeWEB container to open, because it is <strong>not a circuit minted on a TapeOut processor</strong>. DeWEB containers exist only for processor circuits: the container address is derived by the factory's opener from (processor contract, tokenId), resolution checks <code>isOpened</code>, and SiteRegistry writes are authorised for that ERC-6551 account. No source shows Test1's standalone contract being a factory processor, having an opener-derived container, or being selectable in HashPort/tapeout.space, which require "a circuit you own" from a processor.</p>
+        </div>
+
+        <h3>What Test1 actually is</h3>
+        <ul>
+          <li>A <strong>demo NFT collection on X Layer</strong> — contract <code>0x0e91460D6823C711643e650A9a4C0cc21DE41614</code> (ERC-721). The weekly report describes it as "a demo NFT on X Layer showing the full AI-tool flow (create NFT website → deploy contract → free claim)," with a note that images must be uploaded within 30 days of mint.</li>
+          <li>Each token carries an <strong>avatar bound to a pure circuit netlist</strong>. The Nov 24, 2026 reveal allocated one avatar and one netlist independently to each of 7,000 valid NFTs via drand round 34237012, with the commitment recorded on X Layer.</li>
+          <li>It is described as "the first real adopter of the <strong>TAP-721 draft</strong>" (NFT + verifiable netlist) — but TAP-721 was still a draft, not merged, as of Oct 18, and its "NFT images/metadata stored in TapeOut circuit containers" element was explicitly <em>planned</em>, not live.</li>
+          <li>The close analogy in coverage: Circuit Punk (also TAP-721) sits at "L0: the netlist is fully verifiable, but <strong>it has not yet been taped out</strong>" — a netlist-bound NFT is a prototype until it is taped out into a real circuit.</li>
+        </ul>
+
+        <div class="callout yes">
+          <p class="c-title">The path that does work</p>
+          <p>Tape out (or buy) a real circuit on an X Layer or BNB Chain processor, open its container (~0.08 OKB / 0.012 BNB), then publish using the steps in section 3. Note the distinction: circuits and containers produced by <strong>TapeCode's regular deploy flow</strong> are genuine processor circuits whose containers can be opened and host sites — that is a different object from a TapeCode-Test1 token.</p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Limits &amp; rules</h2></div>
+
+        <h3>The 8.4 MB per-file cap</h3>
+        <p>SiteRegistry stores each file as <strong>SSTORE2 chunks of 24,000 bytes, maximum 350 chunks per file</strong> — 350 × 24,000 = <strong>8,400,000 bytes</strong>. Files larger than that must not be read by clients; reads happen in 96 KB segments. Upload mechanics match: <code>putFile</code> plus one <code>appendChunk</code> per further 24,000 bytes. <span class="src">— TapeKit SPEC §5; HashPort BEP §7; TapeAPI</span></p>
+        <p>For this site — 1 HTML file + ~100 small JPGs, ~1.5 MB total — the cap is a non-issue as long as each individual JPG stays under 8.4 MB (they are small). Total upload volume is roughly 63 chunks at minimum, plus a transaction per file:</p>
+        <div class="chunks" id="chunkbar" aria-hidden="true"></div>
+        <p style="font-size:14px;color:var(--ink-faint)" id="chunknote"></p>
+
+        <h3>What is <em>not</em> capped — because no source says</h3>
+        <p><strong>Total site size and number of files: no cap is stated in any source found.</strong> SiteRegistry exposes <code>pathCount</code>/<code>pathsRange</code>, but neither the SPEC, the BEP, nor HashPort gives a maximum path count or aggregate size. Treat that as <em>unstated</em>, not unlimited.</p>
+
+        <h3>The 100% on-chain rule</h3>
+        <p>For a site to count as fully on-chain, its HTML/CSS must contain <strong>no references to off-chain resources</strong> (SPEC §8). Gateways block off-chain requests by default, the previewer blocks and lists off-chain scripts, and the BEP verifier treats any cross-origin executable resource as "Unverified." Practical rule: <strong>upload every JS, CSS and image the page needs into the container — do not hot-link CDNs.</strong> (A Service Worker gateway cannot block WebSocket/WebRTC, per the SPEC.)</p>
+
+        <h3>TapeRelay — the escape hatch you don't need here</h3>
+        <p>TapeRelay was built to address "two major limitations of DeWEB: the current 8.4 MB file-size limit and the gas costs of TapeSend." It is a <strong>separate, off-chain</strong> federated file network on X Layer (alpha): files split into 1 MiB chunks, hash-named, theoretically ~1 PiB per file — but the data itself is <strong>not stored on-chain</strong> (only node registry, directory and payment contracts are). So TapeRelay lifts the size limit only by leaving fully-on-chain storage; it is not a way to put a &gt;8.4 MB file inside a DeWEB container. For a 1.5 MB site it is unnecessary. <span class="src">— Ecosystem update, Nov 14; TapeRelay llms.txt</span></p>
+      </section>
+
+      <section id="updates">
+        <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Updating the site afterwards</h2></div>
+        <ul>
+          <li><strong>Control:</strong> "Whoever holds the circuit container NFT is the site admin… Whoever holds the NFT can change the site; hand over the NFT and the site and its domain payments go with it." Permission is decided by the ERC-6551 container state: <em>holder, opened, not listed</em>. <span class="src">— HashPort; TapeOut Market FAQ</span></li>
+          <li><strong>Freeze while listed:</strong> "While the circuit is listed on the market the site cannot be modified; the buyer gets exactly the version they saw." <span class="src">— HashPort; SPEC §11</span></li>
+          <li><strong>How updates are made:</strong> re-publish files to the same container — its address is fixed by the circuit, so only changed content is rewritten ("the manifest is the only thing you ever republish" — TapeAPI). Via HashPort that is another drag-and-drop of the folder; via <strong>deweb-cli</strong> it is an incremental publish with resume — the route designed for repeated updates.</li>
+          <li><strong>On-chain mechanics:</strong> each complete write updates the file's SHA-256 and <code>updatedAt</code> and emits file-set events; TapeKit caches are keyed by (container, path, sha256), so a changed hash naturally invalidates the cache. The holder can also remove files (FileRemoved events exist). Nothing on-chain can be deleted by shells — they can only blocklist display. <span class="src">— TapeKit SPEC §10</span></li>
+        </ul>
+      </section>
+
+      <section id="open">
+        <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">Open questions</h2></div>
+        <p class="sec-sub">Things the research could not verify from any source. They are marked plainly rather than guessed — check them live before spending.</p>
+        <ul class="openq">
+          <li><span class="q-tag">Unverified</span><strong>.bem registration price, term and renewal</strong> at ddns.bem.city — the live app rendered no extractable text (JS-only) and no secondary source states a price.</li>
+          <li><span class="q-tag">Unverified</span><strong>X Layer activation/display fee</strong> equivalent to BNB Chain's 0.08 BNB / 30 days, and any X Layer per-MB upload-gas figure — no source found.</li>
+          <li><span class="q-tag">Unverified</span><strong>tapeout.space</strong> detailed steps and fees beyond the mmlink one-liner — no primary documentation found.</li>
+          <li><span class="q-tag">Unverified</span><strong>deweb-cli exact commands and flags</strong> — the npm listing carries only the one-line description; the npmjs.com page could not be fetched.</li>
+          <li><span class="q-tag">Unverified</span><strong>Total site size / maximum file count per container</strong> — not stated in the SPEC, BEP, or HashPort materials.</li>
+          <li><span class="q-tag">Conflict</span><strong>Whether HashPort's "free binding / nothing to renew" homepage wording or the SPEC + tutorial 0.08 BNB / 30-day model governs display today</strong> — sources conflict; the SPEC is normative and the tutorial corroborates the monthly fee, so plan for the fee (see §4).</li>
+          <li><span class="q-tag">Unverified</span><strong>The extra segment in multi-segment X Layer names</strong> (e.g. <code>1.2.344</code>) — used by sources, defined by none found.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <h2>Sources</h2>
+        <ol>
+          <li>TapeKit SPEC v0.2 (primary, TapeOutProtocol) — <a href="https://github.com/tapeoutprotocol/tapekit/blob/HEAD/SPEC.md">github.com/tapeoutprotocol/tapekit — SPEC.md</a></li>
+          <li>HashPort homepage, console &amp; BEP draft — <a href="https://www.hashport.ai/">hashport.ai</a> · <a href="https://www.hashport.ai/app">hashport.ai/app</a> · <a href="https://www.hashport.ai/bep">hashport.ai/bep</a></li>
+          <li>TapeAPI "Run a service" guide — <a href="https://github.com/brucelanlan/tapeapi/blob/HEAD/docs/guides/provide.md">github.com/brucelanlan/tapeapi — provide.md</a></li>
+          <li>mmlink guide — <a href="https://mmlink.me/guide">mmlink.me/guide</a></li>
+          <li>TapeOut Complete Beginner's Guide v1.5 — <a href="https://tapeoutdaily.ai/downloads/tapeout-complete-beginners-guide-v1.5-en.pdf">tapeoutdaily.ai (PDF)</a></li>
+          <li>TapeOut Ecosystem Weekly Report, Oct 12–18 — <a href="https://teletype.in/@wessd6/tapeoutweekrep">teletype.in/@wessd6/tapeoutweekrep</a></li>
+          <li>TapeRelay — <a href="https://taperelay.com/llms.txt">taperelay.com/llms.txt</a></li>
+          <li>tapeout.link TapeKit previewer — <a href="https://tapeout.link/tapekit/">tapeout.link/tapekit</a></li>
+          <li>npm deweb-cli package — <a href="https://npm.io/package/deweb-cli">npm.io/package/deweb-cli</a></li>
+          <li>BEM.city / .BEM Domains — <a href="https://ddns.bem.city/">ddns.bem.city</a> · <a href="https://bem.city/">bem.city</a></li>
+          <li>Sillu docs, TapeOut fees on X Layer — <a href="https://sillu.dev/docs/concepts/why-tapeout/">sillu.dev</a></li>
+          <li>OKX NFT listing, TapeCode-Test1 — <a href="https://web3.okx.com/nft/asset/xlayer/0x0e91460d6823c711643e650a9a4c0cc21de41614/4341">web3.okx.com</a></li>
+          <li>BNB/USD rate for dollar conversions — <a href="https://finnhub.io/?q=%22BNB%22">Finnhub market data</a> (462.55 USDT, 7 Dec 2026, 10:13 UTC); OKB/USD ≈ $76–78 the same day (CoinGlass / OKX market pages)</li>
+        </ol>
+        <p class="foot-note">Research compiled 7 December 2026 from the sources above. Figures are quoted as published; where sources conflict or stay silent, this guide says so rather than filling the gap. Gas costs vary with network conditions, and protocol fees can change — re-check the linked sources before transacting.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        // ---- chunk visual for the 1.5 MB mission site ----
+        var CHUNK = 24000, MAXCHUNKS = 350;
+        var siteBytes = 1500000;
+        var n = Math.ceil(siteBytes / CHUNK);
+        var bar = document.getElementById('chunkbar');
+        var note = document.getElementById('chunknote');
+        var html = '';
+        for (var i = 0; i < n; i++) html += '<i></i>';
+        bar.innerHTML = html;
+        note.textContent = 'Visualised: ' + n + ' chunks of 24,000 bytes ≈ 1.5 MB total site volume. A single file may use up to ' + MAXCHUNKS + ' chunks (8,400,000 bytes).';
+
+        // ---- budget calculator ----
+        var chain = 'bnb', hasCircuit = false;
+        var sizeEl = document.getElementById('size');
+        var monthsEl = document.getElementById('months');
+        var monthsVal = document.getElementById('months-val');
+        var monthsField = document.getElementById('months-field');
+        var out = document.getElementById('calc-out');
+        var noteEl = document.getElementById('calc-note');
+
+        function segWire(idA, idB, onA, onB) {
+          var a = document.getElementById(idA), b = document.getElementById(idB);
+          a.addEventListener('click', function () { a.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-pressed', 'false'); onA(); render(); });
+          b.addEventListener('click', function () { b.setAttribute('aria-pressed', 'true'); a.setAttribute('aria-pressed', 'false'); onB(); render(); });
+        }
+        segWire('seg-bnb', 'seg-xl', function () { chain = 'bnb'; }, function () { chain = 'xl'; });
+        segWire('seg-nocircuit', 'seg-circuit', function () { hasCircuit = false; }, function () { hasCircuit = true; });
+        sizeEl.addEventListener('input', render);
+        monthsEl.addEventListener('input', render);
+
+        function fmt(x) { return (Math.round(x * 10000) / 10000).toString(); }
+        var BNB_USD = 462.55, OKB_USD = 77;
+        function usd(x) { return '$' + (Math.round(x * 100) / 100).toFixed(2); }
+        function row(k, v) { return '<div class="row"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>'; }
+
+        function render() {
+          var mb = parseFloat(sizeEl.value);
+          if (isNaN(mb) || mb < 0) mb = 0;
+          var months = parseInt(monthsEl.value, 10) || 0;
+          monthsVal.textContent = months + (months === 1 ? ' month' : ' months');
+          var chunks = Math.ceil(mb * 1000000 / CHUNK);
+          var rows = '';
+
+          if (chain === 'bnb') {
+            monthsField.style.display = '';
+            var fixed = 0.012, fixedLabel = '0.012 BNB';
+            if (!hasCircuit) {
+              rows += row('Create processor (optional)', '0.001 BNB + gas');
+              rows += row('Tape out a circuit', '0.0002 BNB fee + gas + components*');
+              fixed += 0.0012; fixedLabel = '0.0132 BNB';
+            }
+            rows += row('Open container (once)', '0.012 BNB + gas');
+            var lo = mb * 0.01, hi = mb * 0.03;
+            rows += row('Upload gas (' + mb + ' MB, one-off)', fmt(lo) + ' – ' + fmt(hi) + ' BNB');
+            rows += row('Storage chunks at this size', '~' + chunks + ' × 24,000 bytes');
+            var act = months * 0.08;
+            if (months > 0) rows += row('Name activation (' + months + ' × 30 days, prepaid)', fmt(act) + ' BNB (' + usd(act * BNB_USD) + ')');
+            rows += '<div class="row total"><span class="k">Estimated one-off total</span><span class="v">' +
+              fmt(fixed + lo + act) + ' – ' + fmt(fixed + hi + act) + ' BNB<br>≈ ' + usd((fixed + lo + act) * BNB_USD) + ' – ' + usd((fixed + hi + act) * BNB_USD) + '</span></div>';
+            out.innerHTML = rows;
+            noteEl.textContent = '*Component (transistor) costs are priced in BEM and depend on the circuit design — not included. Excludes transaction gas beyond the quoted per-MB upload range. Activation is non-refundable and prepaid up to 120 months; files themselves never expire. Dollars at 1 BNB = $462.55 (Finnhub, 7 Dec 2026, 10:13 UTC).';
+          } else {
+            monthsField.style.display = 'none';
+            if (!hasCircuit) {
+              rows += row('Open a processor (measured, one study)', '0.0066 OKB');
+              rows += row('Tape out a circuit', 'fees vary by processor — e.g. 0.0013 OKB + BEM-priced parts (one builder)');
+            }
+            rows += row('Open container (once)', '~0.08 OKB + gas (≈ ' + usd(0.08 * OKB_USD) + ')');
+            rows += row('Upload gas (' + mb + ' MB)', 'no per-MB figure published — paid in OKB');
+            rows += row('Storage chunks at this size', '~' + chunks + ' × 24,000 bytes');
+            rows += row('Name activation', 'no X Layer price found in any source');
+            rows += '<div class="row total"><span class="k">Known one-off total</span><span class="v">~0.08 OKB (≈ ' + usd(0.08 * OKB_USD) + ') + gas</span></div>';
+            out.innerHTML = rows;
+            noteEl.textContent = 'X Layer figures are thinner in the sources: container opening (~0.08 OKB, ≈ $6 at 1 OKB ≈ $77 on 7 Dec 2026) is confirmed by two sources, but upload gas per MB and any activation fee are unpublished — treat the OKB total as a floor, not a quote.';
+          }
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>
