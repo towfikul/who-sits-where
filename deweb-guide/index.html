@@ -320,7 +320,7 @@
           <h2>The short answer</h2>
           <p>This site fits DeWEB comfortably: every file is far under the <strong>8.4&nbsp;MB per-file cap</strong>, and the simplest route is <strong>HashPort</strong> (drag-and-drop, BNB Chain) — or the community <strong>deweb-cli</strong> if you expect frequent updates. You need a circuit NFT with an <strong>opened container</strong> first.</p>
           <p>One catch for this project: a <strong>TapeCode-Test1 NFT cannot host the site</strong> — it is a demo collection, not a circuit on a TapeOut processor, so it has no container to open. A real processor circuit is required (details in §6).</p>
-          <p>In dollars: the full BNB Chain publish — processor, tape-out, container, upload — comes to roughly <strong>$13–$27 one-off</strong> at the 7 Dec 2026 rate, plus <strong>≈ $37 per 30 days</strong> if you keep the name officially activated (§4). The X Layer container opening is ≈ $6; its upload gas has no published dollar figure. The .bem name's price is <strong>not published anywhere</strong> — see §5.</p>
+          <p>In dollars: the full BNB Chain publish — processor, tape-out, container, upload — comes to roughly <strong>$13–$27 one-off</strong> at the 7 Dec 2026 rate, plus the name-activation fee if you keep the name officially activated — the SPEC lists <strong>0.08 BNB per 30 days (≈ $37)</strong>, but the live on-chain <code>monthlyFee()</code> currently reads <strong>0</strong>, so the wallet amount at signing is the ground truth (§4). The X Layer container opening is ≈ $6; its upload gas has no published dollar figure. A readable <strong>.bem name</strong> is priced separately at ddns.bem.city — from <strong>0.008 BNB or 0.12 BEM for a 1-year term</strong> (5+ characters), and it can be secured before you own a circuit — see §5.</p>
         </div>
 
         <div class="stats">
@@ -467,15 +467,20 @@
             <tr><td data-h="Item">Tape out a circuit</td><td class="amt" data-h="Amount">0.0002 BNB protocol fee* (≈ $0.09) + gas + components</td><td data-h="Source">Beginner's Guide v1.5</td></tr>
             <tr><td data-h="Item">Open container (once)</td><td class="amt" data-h="Amount"><strong>0.012 BNB</strong> + gas (≈ $5.55)</td><td data-h="Source">TapeAPI guide; Beginner's Guide; HashPort tutorial</td></tr>
             <tr><td data-h="Item">Upload files</td><td class="amt" data-h="Amount">Gas only, ~0.01–0.03 BNB per MB (≈ $4.63–$13.88/MB), one-off</td><td data-h="Source">HashPort (service fee: 0 BNB)</td></tr>
-            <tr><td data-h="Item">Name / domain activation</td><td class="amt" data-h="Amount">0.08 BNB per 30 days (≈ $37.00)</td><td data-h="Source">TapeKit SPEC §3.4</td></tr>
+            <tr><td data-h="Item">Name / domain activation (protocol fee)</td><td class="amt" data-h="Amount">SPEC: 0.08 BNB per 30 days (≈ $37.00) — live <code>monthlyFee()</code> currently reads 0</td><td data-h="Source">TapeKit SPEC §3.4; TapeCode community builder, 7 Dec 2026</td></tr>
+            <tr><td data-h="Item">.bem name — 5+ characters (1 year)</td><td class="amt" data-h="Amount">0.008 BNB or 0.12 BEM (≈ $3.70)</td><td data-h="Source">ddns.bem.city (verified live, 7 Dec 2026)</td></tr>
+            <tr><td data-h="Item">.bem name — 4 characters (1 year)</td><td class="amt" data-h="Amount">0.2 BNB or 3 BEM (≈ $92.51)</td><td data-h="Source">ddns.bem.city (verified live, 7 Dec 2026)</td></tr>
+            <tr><td data-h="Item">.bem name — 3 characters (1 year)</td><td class="amt" data-h="Amount">1 BNB or 15 BEM (≈ $462.55)</td><td data-h="Source">ddns.bem.city (verified live, 7 Dec 2026)</td></tr>
           </tbody>
         </table>
-        <p style="font-size:14px;color:var(--ink-faint)">*Protocol fee figure as of 2026-09-25. Component (transistor) costs are priced in BEM and depend on your circuit design.</p>
+        <p style="font-size:14px;color:var(--ink-faint)">*Protocol fee figure as of 2026-09-25. Component (transistor) costs are priced in BEM and depend on your circuit design. .bem prices are for a 1-year registration term; renewal terms are unverified — the registration page shows "Annual fee: Free" beside the payment, and the renewal flow sits behind wallet login (see §5).</p>
 
         <div class="callout warn">
-          <p class="c-title">Sources conflict on the recurring fee — plan for it</p>
-          <p>HashPort's homepage says the site "is live at its DeWEB address right away," domain binding is "optional and free," and files need "nothing to renew." But HashPort's own tutorial lists a <strong>"Monthly service fee: 0.08 BNB/month, paid directly to the protocol wallet,"</strong> and the TapeKit SPEC — the normative document — resolves the mechanics: the 0.08 BNB per 30 days is a <code>DomainBinding</code> payment, and <strong>official TapeKit shells must display only activated sites</strong>; an unpaid or expired name shows "this on-chain name is not activated." The data itself stays publicly readable either way — the fee gates display by compliant shells, not the data. (TapeAPI's guide disagrees in the other direction: "The container's .tape name works by itself; no name binding is needed.")</p>
-          <p><strong>Practical reading:</strong> storage is permanent and one-off; keeping the site officially resolvable through TapeKit gateways costs 0.08 BNB per 30 days per container unless prepaid — one payment activates both the on-chain name and any bound domain, it can be prepaid 1–120 months (up to 10 years), it is non-refundable, and the payment record follows the container if the NFT is sold.</p>
+          <p class="c-title">The recurring fee, resolved — the protocol's fee, and currently reading 0</p>
+          <p>The 0.08 BNB per 30 days is <strong>the protocol's own fee</strong>, verified from the TapeKit SPEC text itself (§3.4): it is a <code>DomainBinding</code> payment, required for a container's <code>.tape</code> name <em>and</em> any bound domain to display as live in official shells — <strong>official TapeKit shells must display only activated sites</strong>; an unpaid or expired name shows "this on-chain name is not activated." The data itself stays publicly readable either way — the fee gates display by compliant shells, not the data. TapeAPI independently confirms the mechanism: without activation, a TAP-11 client gets <code>unpaid</code> and does not resolve the name.</p>
+          <p>HashPort's "free" is a different fee: it refers only to <strong>HashPort's own service fee, which HashPort waived</strong> (0 BNB service fee; binding free, gas only). The protocol fee is separate — HashPort itself distinguishes its charges from the monthly fee paid to the protocol wallet.</p>
+          <p><strong>But do not budget 0.08 BNB/month as a certain cost:</strong> a TapeCode community builder's answer on 7 Dec 2026 reports that the on-chain <code>monthlyFee()</code> <strong>has been reading 0</strong> — the SPEC still lists 0.08 BNB per 30 days, yet the live contract fee currently reads 0 and HashPort lists 0. The practical advice from that answer: <strong>trust the wallet amount when you sign, not the old figure.</strong> Files stay on chain either way. <span class="src">— TapeCode community builder, 7 Dec 2026</span></p>
+          <p><strong>Mechanics, when the fee applies:</strong> one payment per container activates both its on-chain name and any bound domain; it can be prepaid 1–120 months (up to 10 years), it is non-refundable, and the payment record follows the container if the NFT is sold.</p>
         </div>
 
         <h3>X Layer costs</h3>
@@ -510,8 +515,17 @@
               </div>
             </div>
             <div class="field" id="months-field">
-              <label for="months">Name activation prepay — <span class="val" id="months-val">0 months</span></label>
+              <label for="months">Name activation prepay (at SPEC rate) — <span class="val" id="months-val">0 months</span></label>
               <input type="range" id="months" min="0" max="120" step="1" value="0" />
+            </div>
+            <div class="field" id="bem-field">
+              <label>.bem readable name (1-year term)</label>
+              <div class="seg" role="group" aria-label=".bem name length">
+                <button type="button" id="seg-bem-none" aria-pressed="true">None</button>
+                <button type="button" id="seg-bem-5" aria-pressed="false">5+ chars</button>
+                <button type="button" id="seg-bem-4" aria-pressed="false">4 chars</button>
+                <button type="button" id="seg-bem-3" aria-pressed="false">3 chars</button>
+              </div>
             </div>
           </div>
           <div class="calc-out" id="calc-out" aria-live="polite"></div>
@@ -549,17 +563,52 @@
 
         <h3>Readable .bem names</h3>
         <p>The readable-name layer: register at <a href="https://ddns.bem.city/">ddns.bem.city</a> (BEM.city). A .bem name <strong>maps to a container's .tape on-chain address</strong>, and the site is reachable as <code>name.bem.city</code> through the bem.city gateway; the core contract is on BNB Chain. Roughly 119 names were registered Oct 14–15, 2026 and ~214 by Oct 17. Caveats recorded in the same weekly report: the system is third-party, with concentrated admin rights, and its gateway did not yet fully implement TAP-10 multi-node consistency verification. <span class="src">— Ecosystem Weekly Report, Oct 12–18</span></p>
+        <p><strong>Price — verified live in the registration flow at ddns.bem.city on 7 Dec 2026</strong> (quoted on the "Registration reservation" page before any wallet connection). The price is length-tiered for a <strong>1-year term</strong>, and you choose the payment currency — <strong>BNB or BEM</strong> (no OKB option; the service runs on BNB Smart Chain):</p>
+        <ul>
+          <li><strong>5+ characters:</strong> 0.008 BNB or 0.12 BEM (≈ $3.70 at the 7 Dec 2026 BNB rate)</li>
+          <li><strong>4 characters:</strong> 0.2 BNB or 3 BEM (≈ $92.51)</li>
+          <li><strong>3 characters:</strong> 1 BNB or 15 BEM (≈ $462.55)</li>
+        </ul>
+        <p><strong>Name rules (shown by the site itself):</strong> names are <strong>3–63 characters</strong>; letters, digits and hyphens only, and hyphens cannot be consecutive or sit at the start or end. Chinese and other scripts are supported for internationalised names. No reserved/premium list was displayed in the flow — the short-name tiers above are the only premium mechanism observed.</p>
+        <p><strong>How registration works:</strong> first a gas-only on-chain <strong>reservation</strong> (it prevents front-running; registration opens one minute after a successful reservation), then connect a BNB Smart Chain wallet and pay. The reservation form's <strong>DeWeb address field is optional</strong> — so a name can be secured <em>before</em> you own a circuit, and pointed at your <code>&lt;tokenId&gt;.&lt;processor&gt;.tape</code> address later. The exact post-registration pointing flow sits behind wallet login and was not verified.</p>
         <div class="callout warn">
-          <p class="c-title">Price unknown — check before you budget</p>
-          <p><strong>.bem registration price, term and renewal: not stated in any source found.</strong> The ddns.bem.city app is JavaScript-only and exposed no price text to the research pass, and no secondary source states one. (A $14.98 ".bem" figure on tldprice.org/Namecheap is a different, conventional registrar listing — do not treat it as the BEM.city price.) The order of operations still holds: the site must exist in a container first; the name points at the container afterwards.</p>
+          <p class="c-title">Renewal terms still unverified</p>
+          <p>Every reservation page shows <strong>"Registration period: 1 year"</strong> and <strong>"Annual fee: Free"</strong> directly above the payment amounts. The most plausible reading is that the quoted BNB/BEM amount is the one-off price for that 1-year term with no <em>additional</em> annual fee — but the page never labels the amount a registration fee, and the <strong>renewal cost and renewal flow could not be verified</strong>: they are only visible under "My Names", which requires connecting a wallet. Do not budget on renewals being free until you have checked "My Names" after registering. (A $14.98 ".bem" figure on tldprice.org/Namecheap is a different, conventional registrar listing — do not treat it as the BEM.city price.)</p>
         </div>
 
         <h3>Binding a traditional domain</h3>
-        <p>Two distinct mechanisms exist:</p>
-        <ul>
-          <li><strong>HashPort route:</strong> in the console, enter your domain and click Bind, then add the DNS records it shows — a <strong>CNAME</strong> (value shown in console) and a <strong>TXT</strong> record (host in the form <code>_tapeout.app.example.com</code>; value = container address; up to 5 container addresses allowed, for migration). The TXT record decides which container the domain points to. The console calls the bind itself free (gas only) — but per SPEC §3.4 it runs on the same DomainBinding contract, so the 0.08 BNB / 30-day payment is what keeps it live.</li>
-          <li><strong>TapeCode route (added Oct 13, 2026):</strong> bind a regular internet domain to a container "so ordinary users can visit the DeWEB site directly in Chrome/Safari. No special browser, no wallet connection, no signing, no extra gas. The site's frontend still lives in the on-chain container; the domain is just a convenient entry point." Caveat from the same report: regular-domain access still depends on DNS + gateway services. No price for TapeCode's binding was stated.</li>
-        </ul>
+        <p>The HashPort route, with steps verified from HashPort's own console. You bring a domain bought anywhere — a normal DNS domain is optional, never required: the circuit → container → files route already gives the site its on-chain name (§5 above).</p>
+        <ol class="steps">
+          <li>
+            <div>
+              <span class="s-title">Buy the domain anywhere</span>
+              <p>Any registrar you like. The domain's price and renewal are the registrar's own charges, not a TapeOut fee.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">Publish the site first</span>
+              <p>The container must exist and hold the site (§3) — binding points a domain at a container, it does not create one.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">Bind in the HashPort console</span>
+              <p>In the console's "Bind your own domain (optional)" section, enter the domain and click <strong>Bind</strong> — free, only chain gas (that is HashPort's own service fee, waived; the protocol's DomainBinding fee in §4 is a separate matter, and its live <code>monthlyFee()</code> currently reads 0). A certificate is issued automatically. Binding only makes the domain <em>eligible</em> to be resolved — which container it points to is decided by the TXT record below, so nobody else can take your domain.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="s-title">Add CNAME + TXT records at your registrar</span>
+              <p>The console shows the exact hosts and values after you enter the domain and pick a circuit: a <strong>CNAME</strong> record, and a <strong>TXT</strong> record whose value is the container address (host in the form <code>_tapeout.app.example.com</code> — e.g. enter <code>_tapeout.app</code> in the registrar panel; up to 5 container addresses allowed, old and new side by side during migration). On Cloudflare, set both records to "DNS only" (grey cloud). If your provider won't allow a CNAME on the root, use the <code>www</code> subdomain or an ALIAS/ANAME record. Propagation depends on the TTL — usually minutes to a few hours. Visitors then open the domain in any ordinary browser.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="callout plain">
+          <p class="c-title">The .com depends on DNS + gateway — the site itself does not</p>
+          <p>Regular-domain access still depends on DNS resolution and gateway services: if the domain's DNS or the serving gateway goes down, the .com stops working for ordinary visitors. The on-chain site itself survives — the files sit in chain state ("nothing to pin, nothing to renew"), HashPort's gateway is open source and anyone can run an entrance, and the same container stays reachable via its .tape name through TapeKit shells, the bem.city gateway, or the tapeout.link previewer, none of which use your .com's DNS. <span class="src">— HashPort; Ecosystem Weekly Report, Oct 12–18</span></p>
+        </div>
+        <p><strong>TapeCode route (added Oct 13, 2026):</strong> bind a regular internet domain to a container "so ordinary users can visit the DeWEB site directly in Chrome/Safari. No special browser, no wallet connection, no signing, no extra gas. The site's frontend still lives in the on-chain container; the domain is just a convenient entry point." The same DNS + gateway dependence applies. No price for TapeCode's binding was stated.</p>
       </section>
 
       <section id="test1">
@@ -618,12 +667,12 @@
         <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">Open questions</h2></div>
         <p class="sec-sub">Things the research could not verify from any source. They are marked plainly rather than guessed — check them live before spending.</p>
         <ul class="openq">
-          <li><span class="q-tag">Unverified</span><strong>.bem registration price, term and renewal</strong> at ddns.bem.city — the live app rendered no extractable text (JS-only) and no secondary source states a price.</li>
+          <li><span class="q-tag">Unverified</span><strong>.bem renewal cost and renewal flow</strong> — the registration prices and 1-year term are now verified live (§5), but the page shows "Annual fee: Free" beside the payment and renewal is only visible in "My Names" behind a wallet connection; the exact post-registration flow for pointing a name at a container, and any reserved-name list, are likewise unverified.</li>
           <li><span class="q-tag">Unverified</span><strong>X Layer activation/display fee</strong> equivalent to BNB Chain's 0.08 BNB / 30 days, and any X Layer per-MB upload-gas figure — no source found.</li>
           <li><span class="q-tag">Unverified</span><strong>tapeout.space</strong> detailed steps and fees beyond the mmlink one-liner — no primary documentation found.</li>
           <li><span class="q-tag">Unverified</span><strong>deweb-cli exact commands and flags</strong> — the npm listing carries only the one-line description; the npmjs.com page could not be fetched.</li>
           <li><span class="q-tag">Unverified</span><strong>Total site size / maximum file count per container</strong> — not stated in the SPEC, BEP, or HashPort materials.</li>
-          <li><span class="q-tag">Conflict</span><strong>Whether HashPort's "free binding / nothing to renew" homepage wording or the SPEC + tutorial 0.08 BNB / 30-day model governs display today</strong> — sources conflict; the SPEC is normative and the tutorial corroborates the monthly fee, so plan for the fee (see §4).</li>
+          <li><span class="q-tag">Unverified</span><strong>Whether HashPort's free Bind also satisfies DomainBinding activation</strong> — the fee split itself is resolved (§4: HashPort waived its own service fee; the 0.08 BNB / 30 days is the protocol's fee, and the live <code>monthlyFee()</code> currently reads 0), but proving whether a HashPort Bind writes a paid activation record would need a wallet-signed bind plus an on-chain <code>isLive</code>/<code>isContainerLive</code> check.</li>
           <li><span class="q-tag">Unverified</span><strong>The extra segment in multi-segment X Layer names</strong> (e.g. <code>1.2.344</code>) — used by sources, defined by none found.</li>
         </ul>
       </section>
@@ -640,7 +689,8 @@
           <li>TapeRelay — <a href="https://taperelay.com/llms.txt">taperelay.com/llms.txt</a></li>
           <li>tapeout.link TapeKit previewer — <a href="https://tapeout.link/tapekit/">tapeout.link/tapekit</a></li>
           <li>npm deweb-cli package — <a href="https://npm.io/package/deweb-cli">npm.io/package/deweb-cli</a></li>
-          <li>BEM.city / .BEM Domains — <a href="https://ddns.bem.city/">ddns.bem.city</a> · <a href="https://bem.city/">bem.city</a></li>
+          <li>BEM.city / .BEM Domains — <a href="https://ddns.bem.city/">ddns.bem.city</a> · <a href="https://bem.city/">bem.city</a> (registration prices, term and name rules verified live in the ddns registration flow, 7 Dec 2026)</li>
+          <li>TapeCode community builder's answers, TapeCode community group, 7 Dec 2026 — prices sanity-checked against this guide; on-chain <code>monthlyFee()</code> reported reading 0, HashPort binding confirmed free with two DNS records</li>
           <li>Sillu docs, TapeOut fees on X Layer — <a href="https://sillu.dev/docs/concepts/why-tapeout/">sillu.dev</a></li>
           <li>OKX NFT listing, TapeCode-Test1 — <a href="https://web3.okx.com/nft/asset/xlayer/0x0e91460d6823c711643e650a9a4c0cc21de41614/4341">web3.okx.com</a></li>
           <li>BNB/USD rate for dollar conversions — <a href="https://finnhub.io/?q=%22BNB%22">Finnhub market data</a> (462.55 USDT, 7 Dec 2026, 10:13 UTC); OKB/USD ≈ $76–78 the same day (CoinGlass / OKX market pages)</li>
@@ -665,10 +715,12 @@
 
         // ---- budget calculator ----
         var chain = 'bnb', hasCircuit = false;
+        var bemCost = 0, bemAlt = '';
         var sizeEl = document.getElementById('size');
         var monthsEl = document.getElementById('months');
         var monthsVal = document.getElementById('months-val');
         var monthsField = document.getElementById('months-field');
+        var bemField = document.getElementById('bem-field');
         var out = document.getElementById('calc-out');
         var noteEl = document.getElementById('calc-note');
 
@@ -679,6 +731,16 @@
         }
         segWire('seg-bnb', 'seg-xl', function () { chain = 'bnb'; }, function () { chain = 'xl'; });
         segWire('seg-nocircuit', 'seg-circuit', function () { hasCircuit = false; }, function () { hasCircuit = true; });
+        var bemBtns = [['seg-bem-none', 0, ''], ['seg-bem-5', 0.008, '0.12 BEM'], ['seg-bem-4', 0.2, '3 BEM'], ['seg-bem-3', 1, '15 BEM']];
+        bemBtns.forEach(function (cfg) {
+          var btn = document.getElementById(cfg[0]);
+          btn.addEventListener('click', function () {
+            bemBtns.forEach(function (c) { document.getElementById(c[0]).setAttribute('aria-pressed', 'false'); });
+            btn.setAttribute('aria-pressed', 'true');
+            bemCost = cfg[1]; bemAlt = cfg[2];
+            render();
+          });
+        });
         sizeEl.addEventListener('input', render);
         monthsEl.addEventListener('input', render);
 
@@ -697,6 +759,7 @@
 
           if (chain === 'bnb') {
             monthsField.style.display = '';
+            bemField.style.display = '';
             var fixed = 0.012, fixedLabel = '0.012 BNB';
             if (!hasCircuit) {
               rows += row('Create processor (optional)', '0.001 BNB + gas');
@@ -708,13 +771,16 @@
             rows += row('Upload gas (' + mb + ' MB, one-off)', fmt(lo) + ' – ' + fmt(hi) + ' BNB');
             rows += row('Storage chunks at this size', '~' + chunks + ' × 24,000 bytes');
             var act = months * 0.08;
-            if (months > 0) rows += row('Name activation (' + months + ' × 30 days, prepaid)', fmt(act) + ' BNB (' + usd(act * BNB_USD) + ')');
+            if (months > 0) rows += row('Name activation at SPEC rate (' + months + ' × 30 days, prepaid)', fmt(act) + ' BNB (' + usd(act * BNB_USD) + ')');
+            if (bemCost > 0) rows += row('.bem name (1-year registration)', fmt(bemCost) + ' BNB (' + usd(bemCost * BNB_USD) + ') or ' + bemAlt);
+            var actTotal = act + bemCost;
             rows += '<div class="row total"><span class="k">Estimated one-off total</span><span class="v">' +
-              fmt(fixed + lo + act) + ' – ' + fmt(fixed + hi + act) + ' BNB<br>≈ ' + usd((fixed + lo + act) * BNB_USD) + ' – ' + usd((fixed + hi + act) * BNB_USD) + '</span></div>';
+              fmt(fixed + lo + actTotal) + ' – ' + fmt(fixed + hi + actTotal) + ' BNB<br>≈ ' + usd((fixed + lo + actTotal) * BNB_USD) + ' – ' + usd((fixed + hi + actTotal) * BNB_USD) + '</span></div>';
             out.innerHTML = rows;
-            noteEl.textContent = '*Component (transistor) costs are priced in BEM and depend on the circuit design — not included. Excludes transaction gas beyond the quoted per-MB upload range. Activation is non-refundable and prepaid up to 120 months; files themselves never expire. Dollars at 1 BNB = $462.55 (Finnhub, 7 Dec 2026, 10:13 UTC).';
+            noteEl.textContent = '*Component (transistor) costs are priced in BEM and depend on the circuit design — not included. Excludes transaction gas beyond the quoted per-MB upload range. Activation is costed at the SPEC rate (0.08 BNB per 30 days, non-refundable, prepaid up to 120 months), but the live on-chain monthlyFee() has been reading 0 — the actual charge is whatever the contract reads when you sign, so trust the wallet amount, not this line. Files themselves never expire. The .bem tiers are the 1-year registration prices quoted live at ddns.bem.city on 7 Dec 2026, payable in BNB or BEM; .bem renewal terms are unverified (the page shows "Annual fee: Free" beside the payment; the renewal flow sits behind wallet login). Dollars at 1 BNB = $462.55 (Finnhub, 7 Dec 2026, 10:13 UTC).';
           } else {
             monthsField.style.display = 'none';
+            bemField.style.display = 'none';
             if (!hasCircuit) {
               rows += row('Open a processor (measured, one study)', '0.0066 OKB');
               rows += row('Tape out a circuit', 'fees vary by processor — e.g. 0.0013 OKB + BEM-priced parts (one builder)');
@@ -723,6 +789,7 @@
             rows += row('Upload gas (' + mb + ' MB)', 'no per-MB figure published — paid in OKB');
             rows += row('Storage chunks at this size', '~' + chunks + ' × 24,000 bytes');
             rows += row('Name activation', 'no X Layer price found in any source');
+            rows += row('.bem name', 'BNB Chain only — priced at ddns.bem.city (see §5)');
             rows += '<div class="row total"><span class="k">Known one-off total</span><span class="v">~0.08 OKB (≈ ' + usd(0.08 * OKB_USD) + ') + gas</span></div>';
             out.innerHTML = rows;
             noteEl.textContent = 'X Layer figures are thinner in the sources: container opening (~0.08 OKB, ≈ $6 at 1 OKB ≈ $77 on 7 Dec 2026) is confirmed by two sources, but upload gas per MB and any activation fee are unpublished — treat the OKB total as a floor, not a quote.';
