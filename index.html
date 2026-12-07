@@ -67,7 +67,7 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-<a href="#builder" data-zh="建造者">Builder</a><a href="#foundation" data-zh="基金会">Foundation</a><a href="#ladder" data-zh="阶梯">Ladder</a><a href="#batch3" data-zh="第三批">Batch 3</a><a href="#how-to-take-a-chair" data-zh="如何获得席位">Take a chair</a><a href="#built-by" data-zh="建造者作品">Built by</a>
+<a href="#builder" data-zh="建造者">Builder</a><a href="#foundation" data-zh="基金会">Foundation</a><a href="#ladder" data-zh="阶梯">Ladder</a><a href="#how-to-take-a-chair" data-zh="如何获得席位">Take a chair</a><a href="#built-by" data-zh="建造者作品">Built by</a>
 </div></nav>
 <header class="band circ">
   <div class="wrap">
@@ -193,13 +193,15 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .chip.dim .av{border:0}
 .chip.dim:hover,.chip.dim:focus-visible{opacity:1}
 .nb{color:var(--dim);font-size:14px;margin-top:12px;max-width:80ch}
+.jump{font:inherit;font-size:14px;font-weight:700;color:var(--gold);background:none;border:1px solid var(--gold2);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
+.jump[hidden]{display:none}
 </style>
 <section class="band ladder" id="ladder">
   <div class="wrap">
     <h2 data-zh="阶梯 — 核心支持者附属账号">The ladder — Core Supporter Affiliate Accounts</h2>
     <p class="lead" data-zh="基金会之下是附属账号层级,按作品数量排名:原创帖子、文章、视频和电路。转发不计入。数量相同时,按参与时间先后排序。共宣布五批;已公布两批,第三批开放中。">Below the Foundation sits the affiliate tier, ranked by number of works: original posts, articles, videos and circuits. Reposts do not count. Ties are broken by who participated earlier. Five batches were announced; two are published and the third is open.</p>
     <div class="stats2" id="stats2"></div>
-    <div class="search"><input id="q" type="search" placeholder="Find a handle…" aria-label="Find a handle in the affiliate batches"><output id="qo"></output></div>
+    <div class="search"><input id="q" type="search" placeholder="Find a handle…" aria-label="Find a handle in the affiliate batches"><output id="qo"></output><button type="button" class="jump" id="jump" hidden></button></div>
     <div class="filters" role="group" aria-label="Filter the ladder"><button type="button" data-f="all" aria-pressed="true" data-zh="全部">All</button><button type="button" data-f="badged" aria-pressed="false" data-zh="仅有徽章">Badged only</button><button type="button" data-f="fnd" aria-pressed="false" data-zh="基金会成员">Foundation</button></div>
     <div class="found" id="found" hidden></div>
     <div class="btabs" role="group" aria-label="Choose a batch"><button type="button" data-bt="1" aria-pressed="true"><span data-zh="第一批">Batch 1</span> · <span class="n">38</span></button><button type="button" data-bt="2" aria-pressed="false"><span data-zh="第二批">Batch 2</span> · <span class="n">40</span></button><button type="button" data-bt="3" aria-pressed="false"><span data-zh="第三批">Batch 3</span> · <span class="n" data-zh="开放中">Open</span></button></div>
@@ -227,7 +229,7 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
     <h2 data-zh="第三批">Batch 3</h2>
     <div class="seats" id="seats"></div>
     <p data-zh="申请已开放 — 18 个名额。本批按活跃天数排名；天数相同，先参与者优先。&lt;span&gt;你建造了什么?&lt;/span&gt;">Applications are open — 18 spots. This batch is ranked by active days; ties go to whoever joined earlier. <span>What have you built?</span></p>
-    <div class="alert"><a class="gbtn" href="https://x.com/TapeOutWorld/status/2119823414206882179" target="_blank" rel="noopener"><span data-zh="申请第三批">Apply for Batch 3</span></a><a class="gbtn ghost" href="https://x.com/TapeOutWorld" target="_blank" rel="noopener"><span data-zh="关注官方 @TapeOutWorld">Follow the official @TapeOutWorld</span></a></div>
+    <div class="alert"><a class="gbtn" href="https://tally.so/r/4aBVkb" target="_blank" rel="noopener"><span data-zh="申请第三批">Apply for Batch 3</span></a><a class="gbtn ghost" href="https://x.com/TapeOutWorld" target="_blank" rel="noopener"><span data-zh="关注官方 @TapeOutWorld">Follow the official @TapeOutWorld</span></a></div>
     <p class="anote" data-zh="申请已于 2026 年 11 月 9 日开放 — 本页将持续跟踪本批。">Applications opened 9 Nov 2026 — this page tracks the batch from here.</p>
     <div class="log"><h3 data-zh="更新记录">What changed</h3><ul>
       <li data-zh="&lt;b&gt;2026年12月7日&lt;/b&gt; — 新增第三批公告：申请开放，18 个名额，按活跃天数排名。"><b>7 Dec 2026</b> — Batch 3 announcement added: applications open, 18 spots, ranked by active days.</li>
@@ -372,7 +374,7 @@ document.getElementById("groups").innerHTML=G.map(([t,hs])=>`<div class="group">
 document.getElementById("watch").innerHTML=WATCH.map(person).join("");
 
 const seen=new Set();
-document.getElementById("batches").innerHTML=B.map(([t,d,hs],bi)=>`<div class="batch"><header><h3 data-zh="${t==="Batch 1"?"第一批":"第二批"}">${esc(t)}</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${t==="Batch 1"?"2026年10月14日":"2026年10月30日"} · ${hs.length} 个名字">${esc(d)} · ${hs.length} names</span></header><div class="chips">${hs.map(h=>{const rep=seen.has(h);seen.add(h);return `<a class="chip${rep?" rep":""}${unb.has(h)?" dim":""}" data-b="${bi+1}" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}" title="${fset.has(h)?"Also holds a Foundation seat":""}">${av(h,true)}@${esc(h)}</a>`}).join("")}</div></div>`).join("")+`<p class="legend" data-zh="金色圆环:拥有有效的 TapeOut 徽章。变暗:无徽章。虚线边框:该名字已在第一批中列出。">Gold ring: carries the live TapeOut badge. Dimmed: not badged. Dashed outline: name already listed in Batch 1.</p>`
+document.getElementById("batches").innerHTML=B.map(([t,d,hs],bi)=>`<div class="batch"><header><h3 data-zh="${t==="Batch 1"?"第一批":"第二批"}">${esc(t)}</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${t==="Batch 1"?"2026年10月14日":"2026年10月30日"} · ${hs.length} 个名字">${esc(d)} · ${hs.length} names</span></header><div class="chips">${hs.map(h=>{const rep=seen.has(h);seen.add(h);return `<a class="chip${rep?" rep":""}${unb.has(h)?" dim":""}" data-b="${bi+1}" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}" title="${fset.has(h)?"Also holds a Foundation seat":""}">${av(h,true)}@${esc(h)}</a>`}).join("")}</div></div>`).join("")+`<p class="legend" id="legend" data-zh="金色圆环:拥有有效的 TapeOut 徽章。变暗:无徽章。虚线边框:该名字已在第一批中列出。">Gold ring: carries the live TapeOut badge. Dimmed: not badged. Dashed outline: name already listed in Batch 1.</p>`
  +`<div class="batch"><header><h3 data-zh="已具名,尚未获得徽章">NAMED, NOT YET BADGED</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${NB.length} 个名字">${NB.length} names</span></header><div class="chips">${NB.map(h=>`<a class="chip dim" data-b="nb" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}">${av(h,true)}@${esc(h)}</a>`).join("")}</div><p class="nb" data-zh="两个已列出的账号现在带有其他徽章(@AriieXBT — MOJO,@CryptoJimiX — GMGN.Ai),另有两个账号已无法访问(@AIBTCTAP、@kabuild2025)。">Two listed accounts now carry other badges (@AriieXBT — MOJO, @CryptoJimiX — GMGN.Ai), and two handles no longer resolve (@AIBTCTAP, @kabuild2025).</p></div>`;
 
 document.getElementById("seats").innerHTML=Array.from({length:24},(_,i)=>`<span class="seat" style="animation-delay:${(i%8)*.25}s"></span>`).join("");
@@ -410,14 +412,25 @@ const shareSeat=h=>{const t=`🪑 My seat in WHO SITS WHERE — the TapeOut ecos
 /* search + filters */
 let F="all",BT=1;const b3p=document.getElementById("b3p");const found=document.getElementById("found"),blocks=[...document.querySelectorAll("#batches .batch")];
 const pred=c=>F==="all"||(F==="badged"&&!c.classList.contains("dim"))||(F==="fnd"&&fset.has(c.href.split("/").pop()));
-const apply=()=>{const v=q.value.trim().toLowerCase().replace(/^@/,"");const seen=new Set();
- chips.forEach(c=>{const m=(!v||c.dataset.h.includes(v))&&pred(c);c.classList.toggle("hide",!m);if(m)seen.add(c.dataset.h)});
- blocks.forEach((b,i)=>b.classList.toggle("hide",i+1!==BT||!b.querySelector(".chip:not(.hide)")));if(b3p)b3p.hidden=!(BT===3&&!v);
- const n=seen.size,act=v||F!=="all";qo.textContent=act?(n?(zh()?`${n} 个账号`:`${n} account${n>1?"s":""}`):(zh()?"尚未出现在已公布的批次中":"Not in a published batch yet")):"";
- const h=lower.get(v);if(h){const o=info.get(h);found.innerHTML=`<span class="w">🪑 <b>@${esc(h)}</b> ${zh()?"的位置":"sits in"}: ${esc(lRole(o))}${o.group?` · ${zh()?"基金会":"Foundation"} — ${esc(fRole(o))}`:o.watch?` · ${esc(fRole(o))}`:""}</span><a class="gbtn" target="_blank" rel="noopener" href="${esc(shareSeat(h))}">${zh()?"在 X 上分享我的席位":"Share my seat on X"}</a><button type="button" class="gbtn ghost" data-dl="${esc(h)}">${zh()?"生成席位卡":"Make my seat card"}</button>`;found.hidden=false}else found.hidden=true};
+const nbBlock=blocks[2],legend=document.getElementById("legend"),jump=document.getElementById("jump");
+const inTab=c=>{const b=c.dataset.b;if(b==="nb"){const o=info.get(c.href.split("/").pop());return !!o&&o.batches.includes(BT)}return +b===BT};
+const tabName=n=>zh()?(n===1?"第一批":"第二批"):"Batch "+n;
+const apply=()=>{const v=q.value.trim().toLowerCase().replace(/^@/,"");const seen=new Set(),other=new Set();
+ chips.forEach(c=>{const hit=(!v||c.dataset.h.includes(v))&&pred(c);const m=hit&&BT!==3&&inTab(c);c.classList.toggle("hide",!m);if(m&&c.dataset.b!=="nb")seen.add(c.dataset.h);
+  if(hit&&v&&!m&&c.dataset.b!=="nb"&&+c.dataset.b!==BT)other.add(+c.dataset.b)});
+ blocks.forEach((b,i)=>b.classList.toggle("hide",BT===3||!b.querySelector(".chip:not(.hide)")));
+ if(nbBlock){const k=nbBlock.querySelectorAll(".chip:not(.hide)").length,sp=nbBlock.querySelector(".n");if(sp)sp.textContent=zh()?`本批 ${k} / 共 ${NB.length} 个名字`:`${k} in this batch · ${NB.length} total`}
+ if(legend)legend.hidden=BT===3;if(b3p)b3p.hidden=BT!==3;
+ const n=seen.size,act=v||F!=="all";
+ qo.textContent=BT===3?(v?(zh()?"第三批名单尚未公布":"Batch 3 names not published yet"):""):act?(n?(zh()?`${n} 个账号`:`${n} account${n>1?"s":""}`):(zh()?"本批次中没有":"None in this batch")):"";
+ const ot=[...other].filter(x=>x!==BT).sort();if(v&&ot.length){jump.hidden=false;jump.dataset.to=ot[0];jump.textContent=(zh()?"在":"Found in ")+tabName(ot[0])+(zh()?"中 →":" →")}else jump.hidden=true;
+ const h=lower.get(v);if(h){const o=info.get(h);found.innerHTML=`<span class="w">🪑 <b>@${esc(h)}</b> ${zh()?"的位置":"sits in"}: ${esc(lRole(o))}${o.group?` · ${zh()?"基金会":"Foundation"} — ${esc(fRole(o))}`:o.watch?` · ${esc(fRole(o))}`:""}</span><a class="gbtn" target="_blank" rel="noopener" href="${esc(shareSeat(h))}">${zh()?"在 X 上分享我的席位":"Share my seat on X"}</a><button type="button" class="gbtn ghost" data-dl="${esc(h)}">${zh()?"生成席位卡":"Make my seat card"}</button>`;found.hidden=false}else found.hidden=true;
+ if(typeof navSync==="function")navSync()};
+const setTab=n=>{BT=n;document.querySelectorAll(".btabs button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.bt===n));apply()};
+jump.addEventListener("click",()=>setTab(+jump.dataset.to));
 q.addEventListener("input",apply);
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
-document.querySelectorAll(".btabs button").forEach(b=>b.addEventListener("click",()=>{BT=+b.dataset.bt;document.querySelectorAll(".btabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
+document.querySelectorAll(".btabs button").forEach(b=>b.addEventListener("click",()=>setTab(+b.dataset.bt)));
 apply();
 
 /* profile card */
@@ -434,10 +447,12 @@ document.addEventListener("click",e=>{const a=e.target.closest("a.p,a.chip");if(
 document.querySelectorAll(".builder .av, .builder h2 a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openCard("Blonskr")}));
 
 /* nav highlight */
-const navA=[...document.querySelectorAll(".nav a")];
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-navA.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
-
+const navA=[...document.querySelectorAll(".nav a")];let curSec="";
+var navSync=()=>navA.forEach(a=>{const id=a.getAttribute("href").slice(1);a.classList.toggle("on",id===curSec)});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){curSec=en.target.id;navSync()}}),{rootMargin:"-45% 0px -50% 0px"});
+new Set(navA.map(a=>a.getAttribute("href"))).forEach(hr=>{const t=document.querySelector(hr);if(t)io.observe(t)});
+navA.forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")!=="#ladder")return;e.preventDefault();setTab(a.dataset.bt==="3"?3:(BT===3?1:BT));
+ const tb=document.querySelector(a.dataset.bt==="3"?".btabs":"#ladder");tb.scrollIntoView({behavior:"smooth",block:a.dataset.bt==="3"?"center":"start"})}));
 
 /* auditorium picture */
 const s=document.getElementById("hall");
