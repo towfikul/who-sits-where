@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who Sits Where</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230C0C0F' stroke='%23E9B84D' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='%23E9B84D'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C0C0F">
 <meta name="description" content="35 Foundation seats, 75 named affiliates, 62 live badges — and one open door. An unofficial community resource.">
 <meta property="og:title" content="Who Sits Where — The TapeOut Ecosystem Seating Chart">
 <meta property="og:description" content="35 Foundation seats, 75 named affiliates, 62 live badges — and one open door. An unofficial community resource.">
@@ -26,6 +27,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-stretch:115%;line-height:1.05;text-wrap:balance;margin:0}
@@ -56,13 +58,24 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .share:hover{background:#f3c862}
 @media(max-width:800px){header .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,12,15,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);flex:none}
+.nav a:hover{color:var(--ink)}
+.nav a.on{background:var(--gold);color:#0C0C0F;font-weight:700}
+.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="#builder" data-zh="建造者">Builder</a><a href="#foundation" data-zh="基金会">Foundation</a><a href="#ladder" data-zh="阶梯">Ladder</a><a href="#batch3" data-zh="第三批">Batch 3</a><a href="#how-to-take-a-chair" data-zh="如何获得席位">Take a chair</a><a href="#built-by" data-zh="建造者作品">Built by</a>
+</div></nav>
 <header class="band circ">
   <div class="wrap">
     <div>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
       <h1 data-zh="谁坐在哪里">WHO SITS WHERE</h1>
       <p class="sub" data-zh="TapeOut 由一个人建造,不受任何人统治,由一个自己安排座位的社区承载。这就是座位表。">TapeOut is built by one man, governed by nobody, and carried by a community that seats its own. This is the seating chart.</p>
-      <div class="stats"><span data-zh="&lt;b&gt;35&lt;/b&gt; 个基金会席位"><b>35</b> Foundation seats</span><span data-zh="&lt;b&gt;75&lt;/b&gt; 位具名附属账号"><b>75</b> named affiliates</span><span data-zh="&lt;b&gt;62&lt;/b&gt; 枚有效附属徽章"><b>62</b> live affiliate badges</span><span data-zh="第三批 &lt;b&gt;开放&lt;/b&gt;">Batch 3 <b>open</b></span></div>
+      <div class="stats"><span data-zh="&lt;b&gt;35&lt;/b&gt; 个基金会席位"><b>35</b> Foundation seats</span><span data-zh="&lt;b&gt;75&lt;/b&gt; 位具名附属账号"><b>75</b> named affiliates</span><span data-zh="&lt;b&gt;62&lt;/b&gt; 枚有效附属徽章"><b>62</b> live affiliate badges</span><span data-zh="第三批 &lt;b&gt;待公布&lt;/b&gt;">Batch 3 <b>next</b></span></div>
       <a class="share" id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span data-zh="分享到 X">Share on X</span></a>
       <p style="color:var(--dim);font-size:13px;margin:14px 0 0" data-zh="徽章数据核实于 2026年12月6日。">Badge data verified 6 Dec 2026.</p>
     </div>
@@ -148,7 +161,25 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .search input{font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--gold2);border-radius:10px;padding:10px 14px;min-height:44px;width:min(360px,100%)}
 .search input:focus{outline:2px solid var(--gold);outline-offset:2px}
 .search output{color:var(--dim);font-size:14px}
-.chip.hide{display:none}
+.chip.hide,.batch.hide{display:none}
+.stats2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0 4px}
+.stats2>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stats2 b{display:block;font-size:clamp(26px,3vw,34px);color:var(--gold);font-stretch:115%;line-height:1.1;white-space:nowrap}
+.stats2 span{color:var(--dim);font-size:14px}
+.pbx{height:6px;background:#26252b;border-radius:9px;margin-top:12px;overflow:hidden}
+.pbx i{display:block;height:100%;width:0;background:var(--gold);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:760px){.stats2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filters button{font:inherit;font-size:14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
+.filters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.found{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;background:rgba(233,184,77,.08);border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-top:16px}
+.found[hidden]{display:none}
+.found .w{flex:1 1 260px}
+.found .w b{color:var(--gold)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#0C0C0F;font-weight:700;border-radius:99px;padding:10px 18px;min-height:44px;white-space:nowrap}
+.gbtn:hover{background:#f3c862}
+.gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .chip.dim{opacity:.55;border-style:solid}
 .chip.dim .av{border:0}
 .chip.dim:hover,.chip.dim:focus-visible{opacity:1}
@@ -158,7 +189,10 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
   <div class="wrap">
     <h2 data-zh="阶梯 — 核心支持者附属账号">The ladder — Core Supporter Affiliate Accounts</h2>
     <p class="lead" data-zh="基金会之下是附属账号层级,按作品数量排名:原创帖子、文章、视频和电路。转发不计入。数量相同时,按参与时间先后排序。共宣布五批;已公布两批。">Below the Foundation sits the affiliate tier, ranked by number of works: original posts, articles, videos and circuits. Reposts do not count. Ties are broken by who participated earlier. Five batches were announced; two are published.</p>
+    <div class="stats2" id="stats2"></div>
     <div class="search"><input id="q" type="search" placeholder="Find a handle…" aria-label="Find a handle in the affiliate batches"><output id="qo"></output></div>
+    <div class="filters" role="group" aria-label="Filter the ladder"><button type="button" data-f="all" aria-pressed="true" data-zh="全部">All</button><button type="button" data-f="badged" aria-pressed="false" data-zh="仅有徽章">Badged only</button><button type="button" data-f="fnd" aria-pressed="false" data-zh="基金会成员">Foundation</button><button type="button" data-f="1" aria-pressed="false" data-zh="第一批">Batch 1</button><button type="button" data-f="2" aria-pressed="false" data-zh="第二批">Batch 2</button></div>
+    <div class="found" id="found" hidden></div>
     <div id="batches"></div>
     <p class="note" style="margin-top:26px" data-zh="&lt;strong&gt;两批共公布 75 个不重复名字。在 X 上拥有有效附属徽章的 62 个账号中,已确认 59 个:上述 56 个,加上 @Blonskr、@yeerya 和 @blueshirt666——他们获得了徽章,却从未出现在批次名单中。仍有 3 个徽章持有者未被确认。&lt;/strong&gt;"><strong>75 unique names published in two batches. Of the 62 accounts carrying the live affiliate badge on X, 59 are identified: the 56 above, plus @Blonskr, @yeerya and @blueshirt666 — badged without ever appearing in the batches. 3 badge holders remain unidentified.</strong></p>
   </div>
@@ -171,12 +205,23 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 @keyframes breathe{50%{opacity:1;box-shadow:0 0 18px rgba(233,184,77,.35)}}
 .open p{font-size:clamp(20px,2.4vw,28px);font-weight:600;max-width:30ch;margin:0 auto;text-wrap:balance}
 .open p span{color:var(--gold)}
+.alert{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.open p.anote{font-size:14px;font-weight:400;color:var(--dim);margin-top:12px;max-width:none}
+.log{max-width:620px;margin:34px auto 0;text-align:left;border-top:1px solid var(--line);padding-top:18px}
+.log h3{font-size:16px;color:var(--gold);margin-bottom:10px}
+.log ul{margin:0;padding-left:18px}.log li{color:var(--dim);font-size:15px;margin:6px 0}.log li b{color:var(--ink)}
 </style>
 <section class="band open circ" id="batch3">
   <div class="wrap">
     <h2 data-zh="第三批">Batch 3</h2>
     <div class="seats" id="seats"></div>
-    <p data-zh="席位开放。按作品数量排名。&lt;span&gt;你建造了什么?&lt;/span&gt;">Seats open. Ranked by number of works. <span>What have you built?</span></p>
+    <p data-zh="席位尚未公布。按作品数量排名。&lt;span&gt;你建造了什么?&lt;/span&gt;">Seats not yet announced. Ranked by number of works. <span>What have you built?</span></p>
+    <div class="alert"><a class="gbtn" href="https://x.com/intent/follow?screen_name=towfikulislam13" target="_blank" rel="noopener"><span data-zh="🔔 第三批公布时通知我">🔔 Tell me when Batch 3 drops</span></a><a class="gbtn ghost" href="https://x.com/TapeOutWorld" target="_blank" rel="noopener"><span data-zh="关注官方 @TapeOutWorld">Follow the official @TapeOutWorld</span></a></div>
+    <p class="anote" data-zh="第三批公布后,本页会同步更新。">This page is updated when Batch 3 is announced.</p>
+    <div class="log"><h3 data-zh="更新记录">What changed</h3><ul>
+      <li data-zh="&lt;b&gt;2026年12月7日&lt;/b&gt; — 新增筛选、个人卡片、席位卡和中文版。"><b>7 Dec 2026</b> — Added filters, profile cards, seat cards and 中文.</li>
+      <li data-zh="&lt;b&gt;2026年12月6日&lt;/b&gt; — 网站上线;徽章数据已在 X 上核实。"><b>6 Dec 2026</b> — Site launched; badge data verified on X.</li>
+    </ul></div>
   </div>
 </section>
 
@@ -220,7 +265,6 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .works span{color:var(--dim);font-size:13px}
 @media(max-width:520px){.by .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-
 <section class="band by" id="built-by">
   <div class="wrap">
     <a class="av" href="https://x.com/towfikulislam13" aria-label="towfikulislam13 on X"><b>TO</b><img src="assets/towfikulislam13.jpg" alt=""></a>
@@ -255,6 +299,35 @@ footer ul{padding-left:18px;margin:10px 0 0}
   </div>
 </footer>
 
+<style>
+#card{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+#card[hidden]{display:none}
+#card .in{position:relative;width:min(360px,100%);background:#141419;border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+#card .row{display:flex;gap:14px;align-items:center;padding-right:30px}
+#card .av{--s:68px}
+#card .nm{font-size:19px}#card .hd{color:var(--dim);font-size:14px}
+#card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:18px 0;font-size:15px}
+#card dt{color:var(--dim)}#card dd{margin:0}
+#card .b-yes{color:var(--gold)}#card .b-no,#card .b-gone{color:var(--dim)}
+#card .acts .gbtn{width:100%}
+#card .acts.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#card.wide .in{width:min(760px,100%)}
+#card .seatimg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-bottom:14px}
+.gbtn.ghost{background:none;color:var(--gold);border:1px solid var(--gold);font:inherit;font-weight:700;cursor:pointer}
+.gbtn.ghost:hover{background:rgba(233,184,77,.1)}
+.st{cursor:pointer;animation:sit .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+@keyframes sit{from{opacity:0;transform:translateY(-16px) scale(.5)}}
+.st:hover .ring,.st:focus .ring{stroke-width:3.2;stroke:#ffd77a}
+.st:focus{outline:none}
+.beam{animation:beam 7s ease-in-out infinite alternate;transform-origin:300px 0}
+@keyframes beam{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{stroke-width:4;filter:drop-shadow(0 0 6px #E9B84D)}}
+#card .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--dim);font-size:26px;cursor:pointer}
+#card .x:hover{color:var(--ink)}#card .x:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:520px){#card{place-items:end center;padding:0}#card .in{width:100%;border-radius:18px 18px 0 0;padding-bottom:28px}}
+</style>
+<div id="card" hidden role="dialog" aria-modal="true" aria-label="Profile"><div class="in"></div></div>
 <script>
 {
 const G=[
@@ -277,7 +350,8 @@ const FB=new Set("martin23_sen CryptoLoser9 benson_doge BruceBlue boostbob spong
 const GZ={"Governance Council": "治理委员会", "Special Advisors": "特别顾问", "Technical Advisory": "技术顾问", "Development": "开发组", "Chinese Community": "中文社区", "International Community": "国际社区"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini=h=>h==="AIBTCTAP"?"AI":(h.replace(/^0x/i,"").replace(/[^a-z0-9]/gi,"").slice(0,2)||h.slice(0,2)).toUpperCase();
-const av=(h,photo)=>`<span class="av"><b>${esc(ini(h))}</b>${photo&&h!=="AIBTCTAP"?`<img src="assets/${esc(h)}.jpg" alt="" loading="lazy">`:""}</span>`;
+const NOIMG=new Set(["AIBTCTAP","kabuild2025"]);
+const av=(h,photo)=>`<span class="av"><b>${esc(ini(h))}</b>${photo&&!NOIMG.has(h)?`<img src="assets/${esc(h)}.jpg" alt="" loading="lazy">`:""}</span>`;
 const person=(h,dot)=>`<a class="p" href="https://x.com/${esc(h)}">${av(h,true)}<span>${esc(h)}${dot&&FB.has(h)?'<i class="bd" title="Carries the live TapeOut badge" aria-label="badged"></i>':""}<br><span class="h">@${esc(h)}</span></span></a>`;
 const fset=new Set(G.flatMap(g=>g[1]));
 
@@ -285,8 +359,8 @@ document.getElementById("groups").innerHTML=G.map(([t,hs])=>`<div class="group">
 document.getElementById("watch").innerHTML=WATCH.map(person).join("");
 
 const seen=new Set();
-document.getElementById("batches").innerHTML=B.map(([t,d,hs])=>`<div class="batch"><header><h3 data-zh="${t==="Batch 1"?"第一批":"第二批"}">${esc(t)}</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${t==="Batch 1"?"2026年10月14日":"2026年10月30日"} · ${hs.length} 个名字">${esc(d)} · ${hs.length} names</span></header><div class="chips">${hs.map(h=>{const rep=seen.has(h);seen.add(h);return `<a class="chip${rep?" rep":""}${unb.has(h)?" dim":""}" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}" title="${fset.has(h)?"Also holds a Foundation seat":""}">${av(h,true)}@${esc(h)}</a>`}).join("")}</div></div>`).join("")+`<p class="legend" data-zh="金色圆环:拥有有效的 TapeOut 徽章。变暗:无徽章。虚线边框:该名字已在第一批中列出。">Gold ring: carries the live TapeOut badge. Dimmed: not badged. Dashed outline: name already listed in Batch 1.</p>`
- +`<div class="batch"><header><h3 data-zh="已具名,尚未获得徽章">NAMED, NOT YET BADGED</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${NB.length} 个名字">${NB.length} names</span></header><div class="chips">${NB.map(h=>`<a class="chip dim" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}">${av(h,true)}@${esc(h)}</a>`).join("")}</div><p class="nb" data-zh="两个已列出的账号现在带有其他徽章(@AriieXBT — MOJO,@CryptoJimiX — GMGN.Ai),另有两个账号已无法访问(@AIBTCTAP、@kabuild2025)。">Two listed accounts now carry other badges (@AriieXBT — MOJO, @CryptoJimiX — GMGN.Ai), and two handles no longer resolve (@AIBTCTAP, @kabuild2025).</p></div>`;
+document.getElementById("batches").innerHTML=B.map(([t,d,hs],bi)=>`<div class="batch"><header><h3 data-zh="${t==="Batch 1"?"第一批":"第二批"}">${esc(t)}</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${t==="Batch 1"?"2026年10月14日":"2026年10月30日"} · ${hs.length} 个名字">${esc(d)} · ${hs.length} names</span></header><div class="chips">${hs.map(h=>{const rep=seen.has(h);seen.add(h);return `<a class="chip${rep?" rep":""}${unb.has(h)?" dim":""}" data-b="${bi+1}" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}" title="${fset.has(h)?"Also holds a Foundation seat":""}">${av(h,true)}@${esc(h)}</a>`}).join("")}</div></div>`).join("")+`<p class="legend" data-zh="金色圆环:拥有有效的 TapeOut 徽章。变暗:无徽章。虚线边框:该名字已在第一批中列出。">Gold ring: carries the live TapeOut badge. Dimmed: not badged. Dashed outline: name already listed in Batch 1.</p>`
+ +`<div class="batch"><header><h3 data-zh="已具名,尚未获得徽章">NAMED, NOT YET BADGED</h3><span class="n" style="color:var(--gold);font-weight:700" data-zh="${NB.length} 个名字">${NB.length} names</span></header><div class="chips">${NB.map(h=>`<a class="chip dim" data-b="nb" href="https://x.com/${esc(h)}" data-h="${esc(h.toLowerCase())}">${av(h,true)}@${esc(h)}</a>`).join("")}</div><p class="nb" data-zh="两个已列出的账号现在带有其他徽章(@AriieXBT — MOJO,@CryptoJimiX — GMGN.Ai),另有两个账号已无法访问(@AIBTCTAP、@kabuild2025)。">Two listed accounts now carry other badges (@AriieXBT — MOJO, @CryptoJimiX — GMGN.Ai), and two handles no longer resolve (@AIBTCTAP, @kabuild2025).</p></div>`;
 
 document.getElementById("seats").innerHTML=Array.from({length:24},(_,i)=>`<span class="seat" style="animation-delay:${(i%8)*.25}s"></span>`).join("");
 
@@ -296,29 +370,120 @@ document.querySelectorAll(".av img").forEach(fix);
 
 let L="en";
 const q=document.getElementById("q"),qo=document.getElementById("qo"),chips=[...document.querySelectorAll(".chip")];
-q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase().replace(/^@/,"");let n=0;chips.forEach(c=>{const m=!v||c.dataset.h.includes(v);c.classList.toggle("hide",!m);if(m&&v)n++});qo.textContent=v?(n?(L==="zh"?`${n} 个匹配`:`${n} match${n>1?"es":""}`):(L==="zh"?"尚未出现在已公布的批次中":"Not in a published batch yet")):""});
+/* people index */
+const info=new Map(),get=h=>{if(!info.has(h))info.set(h,{h,batches:[]});return info.get(h)};
+G.forEach(([t,hs])=>hs.forEach(h=>get(h).group=t));WATCH.forEach(h=>get(h).watch=true);
+B.forEach(([t,d,hs],i)=>hs.forEach(h=>{const o=get(h);if(!o.batches.includes(i+1))o.batches.push(i+1)}));
+const lower=new Map([...info.keys()].map(h=>[h.toLowerCase(),h]));
+const OB={AriieXBT:"MOJO",CryptoJimiX:"GMGN.Ai"},GONE=new Set(["AIBTCTAP","kabuild2025"]);
+const zh=()=>L==="zh";
+const badge=h=>{const o=info.get(h);if(OB[h])return["other",zh()?`现为其他徽章(${OB[h]})`:`Now carries another badge (${OB[h]})`];if(GONE.has(h))return["gone",zh()?"账号已无法访问":"Handle no longer resolves"];
+ if(o.batches.length)return unb.has(h)?["no",zh()?"尚无徽章":"Not badged"]:["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"];
+ if(o.group)return FB.has(h)?["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"]:["no",zh()?"尚无徽章":"Not badged"];return["?","—"]};
+const fRole=o=>o.group?(zh()?GZ[o.group]:o.group):o.watch?(zh()?"观察中(非成员)":"Under observation (not a member)"):(zh()?"无":"None");
+const lRole=o=>o.batches.length?o.batches.map(b=>zh()?(b===1?"第一批":"第二批"):"Batch "+b).join(" + ")+(NB.includes(o.h)?(zh()?" · 已具名,尚未获得徽章":" · named, not yet badged"):""):(zh()?"未在已公布批次中":"Not in a published batch");
+const where=o=>{const p=[];if(o.batches.length)p.push(o.batches.map(b=>"Batch "+b).join(" + "));if(o.group)p.push("Foundation · "+o.group);if(o.watch&&!o.group)p.push("Under observation");return p.join(" · ")};
+const shareSeat=h=>{const t=`🪑 My seat in WHO SITS WHERE — the TapeOut ecosystem seating chart: ${where(info.get(h))}. Find yours:`;return "https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(window.location.href.split("#")[0])};
+
+/* stats */
+{const bat=B.map(([t,d,hs])=>[...new Set(hs)]),uniq=[...new Set(bat.flat())],ok=h=>!unb.has(h);
+ const fN=G.reduce((n,g)=>n+g[1].length,0),fB=G.flatMap(g=>g[1]).filter(h=>FB.has(h)).length;
+ const S=[[uniq.filter(ok).length,uniq.length,"badged in the batches","批次中有徽章",true],[bat[0].filter(ok).length,bat[0].length,"Batch 1 badged","第一批有徽章"],[bat[1].filter(ok).length,bat[1].length,"Batch 2 badged","第二批有徽章"],[fB,fN,"Foundation badged","基金会有徽章"]];
+ const el=document.getElementById("stats2");el.innerHTML=S.map(([a,b,en,z,solo])=>`<div><b>${solo?a:a+"/"+b}</b><span data-zh="${esc(z)}">${esc(en)}</span><div class="pbx"><i data-w="${(a/b*100).toFixed(1)}"></i></div></div>`).join("");
+ const fillBars=()=>el.querySelectorAll(".pbx i").forEach(i=>i.style.width=i.dataset.w+"%");
+ if("IntersectionObserver" in window){const so=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fillBars();so.disconnect()}});so.observe(el)}else fillBars();}
+
+/* search + filters */
+let F="all";const found=document.getElementById("found"),blocks=[...document.querySelectorAll("#batches .batch")];
+const pred=c=>F==="all"||(F==="badged"&&!c.classList.contains("dim"))||(F==="fnd"&&fset.has(c.href.split("/").pop()))||c.dataset.b===F;
+const apply=()=>{const v=q.value.trim().toLowerCase().replace(/^@/,"");const seen=new Set();
+ chips.forEach(c=>{const m=(!v||c.dataset.h.includes(v))&&pred(c);c.classList.toggle("hide",!m);if(m)seen.add(c.dataset.h)});
+ blocks.forEach(b=>b.classList.toggle("hide",!b.querySelector(".chip:not(.hide)")));
+ const n=seen.size,act=v||F!=="all";qo.textContent=act?(n?(zh()?`${n} 个账号`:`${n} account${n>1?"s":""}`):(zh()?"尚未出现在已公布的批次中":"Not in a published batch yet")):"";
+ const h=lower.get(v);if(h){const o=info.get(h);found.innerHTML=`<span class="w">🪑 <b>@${esc(h)}</b> ${zh()?"的位置":"sits in"}: ${esc(lRole(o))}${o.group?` · ${zh()?"基金会":"Foundation"} — ${esc(fRole(o))}`:o.watch?` · ${esc(fRole(o))}`:""}</span><a class="gbtn" target="_blank" rel="noopener" href="${esc(shareSeat(h))}">${zh()?"在 X 上分享我的席位":"Share my seat on X"}</a><button type="button" class="gbtn ghost" data-dl="${esc(h)}">${zh()?"生成席位卡":"Make my seat card"}</button>`;found.hidden=false}else found.hidden=true};
+q.addEventListener("input",apply);
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()}));
+
+/* profile card */
+const card=document.getElementById("card"),cin=card.querySelector(".in");let lastFocus=null;
+const openCard=h=>{card.classList.remove("wide");const o=info.get(h),[bk,bt]=badge(h);
+ cin.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><div class="row">${av(h,true)}<div><b class="nm">${esc(h)}</b><br><span class="hd">@${esc(h)}</span></div></div>
+ <dl><dt>${zh()?"基金会":"Foundation"}</dt><dd>${esc(fRole(o))}</dd><dt>${zh()?"阶梯":"Ladder"}</dt><dd>${esc(lRole(o))}</dd><dt>${zh()?"徽章":"Badge"}</dt><dd class="b-${bk}">${bk==="yes"?"● ":""}${esc(bt)}</dd></dl>
+ <div class="acts two"><a class="gbtn" href="https://x.com/${esc(h)}" target="_blank" rel="noopener">${zh()?"在 X 上打开":"Open on X"}</a><button type="button" class="gbtn ghost" data-dl="${esc(h)}">${zh()?"席位卡":"Seat card"}</button></div>`;
+ cin.querySelectorAll(".av img").forEach(fix);lastFocus=document.activeElement;card.hidden=false;document.body.style.overflow="hidden";cin.querySelector(".x").focus()};
+const closeCard=()=>{card.hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+card.addEventListener("click",e=>{if(e.target===card||e.target.closest(".x"))closeCard()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!card.hidden)closeCard()});
+document.addEventListener("click",e=>{const a=e.target.closest("a.p,a.chip");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const h=a.href.split("/").pop();if(!info.has(h))return;e.preventDefault();openCard(h)});
+
+/* nav highlight */
+const navA=[...document.querySelectorAll(".nav a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+navA.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
+
 
 /* auditorium picture */
 const s=document.getElementById("hall");
-let o=`<defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#E9B84D" stop-opacity=".28"/><stop offset="1" stop-color="#E9B84D" stop-opacity="0"/></radialGradient></defs>`;
-o+=`<path d="M210 0 L390 0 L470 380 L130 380Z" fill="url(#sp)"/>`;
+const seatsH=G.flatMap(g=>g[1]);
+let o=`<defs><radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#E9B84D" stop-opacity=".32"/><stop offset="1" stop-color="#E9B84D" stop-opacity="0"/></radialGradient><clipPath id="cpb"><circle cx="300" cy="56" r="20"/></clipPath>`;
+const rows=[6,8,10,11],R=[140,195,250,305],cy=56,span=120*Math.PI/180;let k=0,body="";
+rows.forEach((n,ri)=>{const r=R[ri];for(let i=0;i<n;i++){const a=Math.PI/2+(i/(n-1)-.5)*span;const x=(300+Math.cos(a)*r).toFixed(1),y=(cy+Math.sin(a)*r).toFixed(1),h=seatsH[k];
+ o+=`<clipPath id="cp${k}"><circle cx="${x}" cy="${y}" r="11"/></clipPath>`;
+ body+=`<g class="st" data-h="${esc(h)}" tabindex="0" role="button" aria-label="@${esc(h)}" style="--d:${300+k*45}ms"><circle cx="${x}" cy="${y}" r="11" fill="#18171c"/><text x="${x}" y="${(+y+3).toFixed(1)}" text-anchor="middle" fill="#E9B84D" font-size="7.5" font-weight="800" font-family="Archivo,sans-serif">${esc(ini(h))}</text>${NOIMG.has(h)?"":`<image href="assets/${esc(h)}.jpg" x="${(x-11).toFixed(1)}" y="${(y-11).toFixed(1)}" width="22" height="22" clip-path="url(#cp${k})" preserveAspectRatio="xMidYMid slice"/>`}<circle class="ring" cx="${x}" cy="${y}" r="11" fill="none" stroke="#E9B84D" stroke-width="${ri===0?2.4:1.5}"/><title>@${esc(h)}</title></g>`;k++}});
+o+=`</defs><path class="beam" d="M210 0 L390 0 L470 380 L130 380Z" fill="url(#sp)"/>`;
 o+=`<rect x="200" y="28" width="200" height="56" rx="10" fill="#131318" stroke="#E9B84D"/>`;
-o+=`<circle cx="300" cy="56" r="16" fill="#0C0C0F" stroke="#E9B84D" stroke-width="2"/><text x="300" y="61" text-anchor="middle" fill="#E9B84D" font-size="13" font-weight="800" font-family="Archivo,sans-serif">B</text>`;
+o+=`<a href="https://x.com/Blonskr" aria-label="Blonskr on X"><circle cx="300" cy="56" r="20" fill="#0C0C0F"/><text x="300" y="61" text-anchor="middle" fill="#E9B84D" font-size="13" font-weight="800" font-family="Archivo,sans-serif">B</text><image href="assets/blonskr.jpg" x="280" y="36" width="40" height="40" clip-path="url(#cpb)" preserveAspectRatio="xMidYMid slice"/><circle class="pulse" cx="300" cy="56" r="20" fill="none" stroke="#E9B84D" stroke-width="2.5"/></a>`;
 o+=`<text x="300" y="108" text-anchor="middle" fill="#9A968C" font-size="12" font-family="Archivo,sans-serif"><tspan data-zh="建造者 · 无席位">THE BUILDER · no seat</tspan></text>`;
-o+=``;
-const rows=[6,8,10,11],R=[140,195,250,305],cy=56,span=120*Math.PI/180;let k=0;
-rows.forEach((n,ri)=>{const r=R[ri];for(let i=0;i<n;i++){const a=Math.PI/2+(i/(n-1)-.5)*span;const x=300+Math.cos(a)*r,y=cy+Math.sin(a)*r;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#18171c" stroke="#E9B84D" stroke-width="${ri===0?2.6:1.5}"/>`}});
+o+=body;
 [[40,300],[560,300],[60,340],[540,340]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y-8}" r="8" fill="none" stroke="#5a5a60" stroke-dasharray="2 3"/>`);
+o+=`<g id="tip" opacity="0" pointer-events="none"><rect rx="11" height="22" fill="#E9B84D"/><text text-anchor="middle" fill="#0C0C0F" font-size="11" font-weight="700" font-family="Archivo,sans-serif"></text></g>`;
 s.innerHTML=o;
+s.querySelectorAll("image").forEach(im=>{im.addEventListener("error",()=>im.remove())});
+const tip=s.querySelector("#tip"),tr=tip.querySelector("rect"),tt=tip.querySelector("text");
+const showTip=g=>{const c=g.querySelector("circle"),x=+c.getAttribute("cx"),y=+c.getAttribute("cy");tt.textContent="@"+g.dataset.h;const w=Math.max(60,tt.getComputedTextLength()+22);
+ const tx=Math.min(600-w/2-2,Math.max(w/2+2,x));tr.setAttribute("x",tx-w/2);tr.setAttribute("width",w);tr.setAttribute("y",y-40);tt.setAttribute("x",tx);tt.setAttribute("y",y-25);tip.setAttribute("opacity","1")};
+s.querySelectorAll(".st").forEach(g=>{g.addEventListener("pointerenter",()=>showTip(g));g.addEventListener("focus",()=>showTip(g));
+ g.addEventListener("pointerleave",()=>tip.setAttribute("opacity","0"));g.addEventListener("blur",()=>tip.setAttribute("opacity","0"));
+ g.addEventListener("click",()=>openCard(g.dataset.h));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(g.dataset.h)}})});
+
+/* seat card image */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const fitFont=(x,t,w,size,weight)=>{let f=size;do{x.font=`${weight} ${f}px Archivo, "PingFang SC", "Microsoft YaHei", sans-serif`;if(x.measureText(t).width<=w)break;f-=2}while(f>12);return f};
+const makeCard=async h=>{const o=info.get(h),[bk,bt]=badge(h),W=1200,H=675,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ try{await Promise.all(["800 64px Archivo","700 22px Archivo","400 26px Archivo"].map(f=>document.fonts.load(f)))}catch(e){}
+ x.fillStyle="#0C0C0F";x.fillRect(0,0,W,H);
+ x.strokeStyle="#1c1b21";x.lineWidth=1;for(let i=0;i<=W;i+=48){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,H);x.stroke()}for(let j=0;j<=H;j+=48){x.beginPath();x.moveTo(0,j+.5);x.lineTo(W,j+.5);x.stroke()}
+ const rg=x.createRadialGradient(275,330,0,275,330,480);rg.addColorStop(0,"rgba(233,184,77,.26)");rg.addColorStop(1,"rgba(233,184,77,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+ x.setLineDash([6,8]);x.strokeStyle="rgba(233,184,77,.3)";x.lineWidth=2;x.beginPath();x.arc(1140,40,120,0,Math.PI*2);x.stroke();x.setLineDash([]);
+ x.fillStyle="rgba(233,184,77,.12)";x.beginPath();x.arc(275,330,182,0,Math.PI*2);x.fill();
+ const img=NOIMG.has(h)?null:await loadImg(`assets/${h}.jpg`);
+ x.save();x.beginPath();x.arc(275,330,165,0,Math.PI*2);x.clip();x.fillStyle="#18171c";x.fillRect(110,165,330,330);
+ if(img)x.drawImage(img,110,165,330,330);else{x.fillStyle="#E9B84D";x.textAlign="center";x.font="800 110px Archivo, sans-serif";x.fillText(ini(h),275,370);x.textAlign="left"}x.restore();
+ x.shadowColor="rgba(233,184,77,.6)";x.shadowBlur=30;x.strokeStyle="#E9B84D";x.lineWidth=6;x.beginPath();x.arc(275,330,165,0,Math.PI*2);x.stroke();x.shadowBlur=0;
+ const L0=520,RW=W-80-L0;x.textBaseline="alphabetic";
+ x.fillStyle="#E9B84D";fitFont(x,zh()?"我在 TAPEOUT 生态中的席位":"MY SEAT IN THE TAPEOUT ECOSYSTEM",RW,22,700);x.fillText(zh()?"我在 TAPEOUT 生态中的席位":"MY SEAT IN THE TAPEOUT ECOSYSTEM",L0,150);
+ x.fillStyle="#EDEAE2";fitFont(x,h,RW,64,800);x.fillText(h,L0,222);
+ x.fillStyle="#9A968C";x.font="400 26px Archivo, sans-serif";x.fillText("@"+h,L0,262);
+ const rowsC=[[zh()?"基金会":"Foundation",o.group||o.watch?fRole(o):"—",0],[zh()?"阶梯":"Ladder",lRole(o),0],[zh()?"徽章":"Badge",(bk==="yes"?"● ":"")+bt,bk==="yes"]];
+ rowsC.forEach(([k2,v,g],i)=>{const y=330+i*48;x.fillStyle="#9A968C";x.font="400 26px Archivo, sans-serif";x.fillText(k2,L0,y);x.fillStyle=g?"#E9B84D":"#EDEAE2";fitFont(x,v,W-80-(L0+190),26,g?700:400);x.fillText(v,L0+190,y)});
+ x.fillStyle="#E9B84D";x.font="800 30px Archivo, sans-serif";x.fillText("WHO SITS WHERE",L0,600);
+ x.fillStyle="#9A968C";x.font="400 20px Archivo, sans-serif";x.textAlign="right";x.fillText(location.host&&location.host.includes(".")&&!location.host.includes("claude")?location.host:"towfikul.github.io/who-sits-where",W-80,600);x.textAlign="left";
+ return c};
+const showSeatCard=async h=>{lastFocus=document.activeElement;card.classList.add("wide");cin.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><p class="hd" style="margin:0 0 12px">${zh()?"正在生成…":"Making your card…"}</p>`;card.hidden=false;document.body.style.overflow="hidden";
+ const c=await makeCard(h);let url="";try{url=c.toDataURL("image/png")}catch(e){}
+ cin.innerHTML=`<button type="button" class="x" aria-label="Close">×</button><b class="nm">${zh()?"你的席位卡":"Your seat card"}</b><p class="hd" style="margin:4px 0 14px">${zh()?"下载后发布到 X。手机上可长按图片保存。":"Download it and post it on X. On a phone, press and hold the image to save it."}</p>${url?`<img class="seatimg" src="${url}" alt="Seat card for @${esc(h)}">`:""}<div class="acts two"><a class="gbtn" href="${url}" download="${esc(h)}-seat-card.png">${zh()?"下载 PNG":"Download PNG"}</a><a class="gbtn ghost" target="_blank" rel="noopener" href="${esc(shareSeat(h))}">${zh()?"在 X 上分享":"Share on X"}</a></div>`;cin.querySelector(".x").focus()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dl]");if(!b)return;e.preventDefault();showSeatCard(b.dataset.dl)});
+
 const TXT="WHO SITS WHERE — the TapeOut ecosystem seating chart. 35 Foundation seats, 75 named affiliates, 62 live badges — and one open door.";
 document.getElementById("share").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(TXT)+"&url="+encodeURIComponent(window.location.href);
-const setLang=l=>{L=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";
+const setLang=(l,save=true)=>{L=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";
  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=l==="zh"?e.dataset.zh:e.dataset.en});
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
  q.placeholder=l==="zh"?"查找账号…":"Find a handle…";q.dispatchEvent(new Event("input"));
- try{localStorage.setItem("wsw-lang",l)}catch(e){}};
+ if(save)try{localStorage.setItem("wsw-lang",l)}catch(e){}};
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
-try{if(localStorage.getItem("wsw-lang")==="zh")setLang("zh")}catch(e){}
+let pref=null;try{pref=localStorage.getItem("wsw-lang")}catch(e){}
+if(pref==="zh"||(!pref&&(navigator.languages||[navigator.language]).some(x=>/^zh/i.test(x||""))))setLang("zh",pref==="zh");
 }
 </script>
 </body>
