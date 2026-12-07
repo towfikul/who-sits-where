@@ -376,15 +376,16 @@ const q=document.getElementById("q"),qo=document.getElementById("qo"),chips=[...
 const info=new Map(),get=h=>{if(!info.has(h))info.set(h,{h,batches:[]});return info.get(h)};
 G.forEach(([t,hs])=>hs.forEach(h=>get(h).group=t));WATCH.forEach(h=>get(h).watch=true);
 B.forEach(([t,d,hs],i)=>hs.forEach(h=>{const o=get(h);if(!o.batches.includes(i+1))o.batches.push(i+1)}));
+get("Blonskr").builder=true;
 const lower=new Map([...info.keys()].map(h=>[h.toLowerCase(),h]));
 const OB={AriieXBT:"MOJO",CryptoJimiX:"GMGN.Ai"},GONE=new Set(["AIBTCTAP","kabuild2025"]);
 const zh=()=>L==="zh";
 const badge=h=>{const o=info.get(h);if(OB[h])return["other",zh()?`现为其他徽章(${OB[h]})`:`Now carries another badge (${OB[h]})`];if(GONE.has(h))return["gone",zh()?"账号已无法访问":"Handle no longer resolves"];
  if(o.batches.length)return unb.has(h)?["no",zh()?"尚无徽章":"Not badged"]:["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"];
- if(o.group)return FB.has(h)?["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"]:["no",zh()?"尚无徽章":"Not badged"];return["?","—"]};
-const fRole=o=>o.group?(zh()?GZ[o.group]:o.group):o.watch?(zh()?"观察中(非成员)":"Under observation (not a member)"):(zh()?"无":"None");
-const lRole=o=>o.batches.length?o.batches.map(b=>zh()?(b===1?"第一批":"第二批"):"Batch "+b).join(" + ")+(NB.includes(o.h)?(zh()?" · 已具名,尚未获得徽章":" · named, not yet badged"):""):(zh()?"未在已公布批次中":"Not in a published batch");
-const where=o=>{const p=[];if(o.batches.length)p.push(o.batches.map(b=>"Batch "+b).join(" + "));if(o.group)p.push("Foundation · "+o.group);if(o.watch&&!o.group)p.push("Under observation");return p.join(" · ")};
+ if(o.group)return FB.has(h)?["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"]:["no",zh()?"尚无徽章":"Not badged"];if(o.builder)return["yes",zh()?"有效 TapeOut 徽章":"Live TapeOut badge"];return["?","—"]};
+const fRole=o=>o.builder?(zh()?"TapeOut 协议创始人":"Founder of the TapeOut protocol"):o.group?(zh()?GZ[o.group]:o.group):o.watch?(zh()?"观察中(非成员)":"Under observation (not a member)"):(zh()?"无":"None");
+const lRole=o=>o.builder?(zh()?"建造者 — 在阶梯之上":"The Builder — above the ladder"):o.batches.length?o.batches.map(b=>zh()?(b===1?"第一批":"第二批"):"Batch "+b).join(" + ")+(NB.includes(o.h)?(zh()?" · 已具名,尚未获得徽章":" · named, not yet badged"):""):(zh()?"未在已公布批次中":"Not in a published batch");
+const where=o=>{const p=[];if(o.builder)p.push("The Builder");if(o.batches.length)p.push(o.batches.map(b=>"Batch "+b).join(" + "));if(o.group)p.push("Foundation · "+o.group);if(o.watch&&!o.group)p.push("Under observation");return p.join(" · ")};
 const shareSeat=h=>{const t=`🪑 My seat in WHO SITS WHERE — the TapeOut ecosystem seating chart: ${where(info.get(h))}. Find yours:`;return "https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(window.location.href.split("#")[0])};
 
 /* stats */
@@ -417,6 +418,7 @@ const closeCard=()=>{card.hidden=true;document.body.style.overflow="";if(lastFoc
 card.addEventListener("click",e=>{if(e.target===card||e.target.closest(".x"))closeCard()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!card.hidden)closeCard()});
 document.addEventListener("click",e=>{const a=e.target.closest("a.p,a.chip");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const h=a.href.split("/").pop();if(!info.has(h))return;e.preventDefault();openCard(h)});
+document.querySelectorAll(".builder .av, .builder h2 a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openCard("Blonskr")}));
 
 /* nav highlight */
 const navA=[...document.querySelectorAll(".nav a")];
@@ -440,6 +442,7 @@ o+=body;
 [[40,300],[560,300],[60,340],[540,340]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y-8}" r="8" fill="none" stroke="#5a5a60" stroke-dasharray="2 3"/>`);
 o+=`<g id="tip" opacity="0" pointer-events="none"><rect rx="11" height="22" fill="#E9B84D"/><text text-anchor="middle" fill="#0C0C0F" font-size="11" font-weight="700" font-family="Archivo,sans-serif"></text></g>`;
 s.innerHTML=o;
+const bld=s.querySelector('a[href="https://x.com/Blonskr"]');if(bld)bld.addEventListener("click",e=>{e.preventDefault();openCard("Blonskr")});
 s.querySelectorAll("image").forEach(im=>{im.addEventListener("error",()=>im.remove())});
 const tip=s.querySelector("#tip"),tr=tip.querySelector("rect"),tt=tip.querySelector("text");
 const showTip=g=>{const c=g.querySelector("circle"),x=+c.getAttribute("cx"),y=+c.getAttribute("cy");tt.textContent="@"+g.dataset.h;const w=Math.max(60,tt.getComputedTextLength()+22);
@@ -466,7 +469,7 @@ const makeCard=async h=>{const o=info.get(h),[bk,bt]=badge(h),W=1200,H=675,c=doc
  x.fillStyle="#E9B84D";fitFont(x,zh()?"我在 TAPEOUT 生态中的席位":"MY SEAT IN THE TAPEOUT ECOSYSTEM",RW,22,700);x.fillText(zh()?"我在 TAPEOUT 生态中的席位":"MY SEAT IN THE TAPEOUT ECOSYSTEM",L0,150);
  x.fillStyle="#EDEAE2";fitFont(x,h,RW,64,800);x.fillText(h,L0,222);
  x.fillStyle="#9A968C";x.font="400 26px Archivo, sans-serif";x.fillText("@"+h,L0,262);
- const rowsC=[[zh()?"基金会":"Foundation",o.group||o.watch?fRole(o):"—",0],[zh()?"阶梯":"Ladder",lRole(o),0],[zh()?"徽章":"Badge",(bk==="yes"?"● ":"")+bt,bk==="yes"]];
+ const rowsC=[[zh()?"基金会":"Foundation",o.group||o.watch||o.builder?fRole(o):"—",0],[zh()?"阶梯":"Ladder",lRole(o),0],[zh()?"徽章":"Badge",(bk==="yes"?"● ":"")+bt,bk==="yes"]];
  rowsC.forEach(([k2,v,g],i)=>{const y=330+i*48;x.fillStyle="#9A968C";x.font="400 26px Archivo, sans-serif";x.fillText(k2,L0,y);x.fillStyle=g?"#E9B84D":"#EDEAE2";fitFont(x,v,W-80-(L0+190),26,g?700:400);x.fillText(v,L0+190,y)});
  x.fillStyle="#E9B84D";x.font="800 30px Archivo, sans-serif";x.fillText("WHO SITS WHERE",L0,600);
  x.fillStyle="#9A968C";x.font="400 20px Archivo, sans-serif";x.textAlign="right";x.fillText(location.host&&location.host.includes(".")&&!location.host.includes("claude")?location.host:"towfikul.github.io/who-sits-where",W-80,600);x.textAlign="left";
