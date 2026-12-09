@@ -1,0 +1,2171 @@
+{
+ "days": {
+  "2026-12-08": {
+   "checked_at": "2026-12-08T15:21:17.952177+06:00",
+   "sites": {
+    "1-1011.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1031.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1032.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1157.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1196.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1200.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1205.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1-1207.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1208.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1210.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1-1213.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1215.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1216.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1217.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1218.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1222.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1-1236.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1238.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1241.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1242.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1243.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1244.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1247.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1-1249-open.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1-1249.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1250.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1251.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1254.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1263.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1335.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1-1363.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1365.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1383.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1-1413.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1-1416.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1423.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1438.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1440.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1441.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1446.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1447.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-1451.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1452.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1464.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1-1478.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-165.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-2-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-2-382.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-2-416.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1-2-491.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-231.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-500.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-8.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-888.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-894.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-899.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "1-913.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10-2-6.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10-66.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10-995.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1006-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "10100-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1017-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10341-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10347-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "10354-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1037-0.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "1047-6.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11-1013.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "11-2-4.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1108-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1111-888.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11111-0.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "11168-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11279-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "11327-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "11347-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11636-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11644-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11646-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "11647-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "11648-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "117-3.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "12-10.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "12-1013.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "12-40.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "12123-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "122-6.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "122-7.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "123-888.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "12410-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "1244-888.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "12566-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1340-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "13712-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "138-10.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "13877-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "14031-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1413-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "14599-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "15-2-272.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "15-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "15016-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "151-74.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1520-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "15324-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "15657-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "157-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "15731-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "15821-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "16-165.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "16-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "16-68.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "16267-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "16312-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "16321-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "16551-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1688-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1688-1188.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "17321-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "180-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "188-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "189-8.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "190-8.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-1.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "2-1031.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-1178.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-1405.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-1438.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-688.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2-894.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "200-74.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "221-257.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "2333-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "25-20.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "28-2-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "282-732.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "288-732.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "3-1031.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "3-1438.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3-1447.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3-687.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3-888.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "3-894.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3057-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3114-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "32-4.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "33-1.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "335-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "3434-30.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "36-833.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "4-1438.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "4-446.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "40-865.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4034-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "41-865.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "42-865.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4246-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "433-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4339-0.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "4357-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4451-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4452-0.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "4453-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4454-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "4552-0.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "4568-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "466-1.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "5-20.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "5040-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "5182-30.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "5584-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "5772-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "5878-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "6-2-272.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "6086-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "721-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "777-1.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "7777-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "787-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "8-888.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "8081-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "85-74.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "8899-1345.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "892-30.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(0 bytes read)"
+    },
+    "915-1.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "92-2.tapekit.org": {
+     "status": "dead",
+     "error": "IncompleteRead: IncompleteRead(3184 bytes read)"
+    },
+    "9277-1345.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "9481-30.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "9708-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "979-30.tapekit.org": {
+     "status": "dead",
+     "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    "99-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    }
+   },
+   "invalid": true,
+   "invalid_reason": "plain-gateway bootstrap artifact: 136 alive / 58 dead split was a measurement error; 58 dead were read errors, alive hashes are the identical bootstrap page"
+  },
+  "2026-12-09": {
+   "checked_at": "2026-12-09T17:27:05.291616+06:00",
+   "sites": {
+    "1-1011.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "736cdefdc2f2f07a",
+     "bytes": 48005
+    },
+    "1-1031.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "6e20a8d394c79289",
+     "bytes": 15583
+    },
+    "1-1032.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f5252ff4235a3367",
+     "bytes": 13558
+    },
+    "1-1157.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-1196.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-1200.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "8d2bdced0fb04ad6",
+     "bytes": 262144
+    },
+    "1-1205.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "18e950b43b665801",
+     "bytes": 54459
+    },
+    "1-1207.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4ba284de8d6cb85b",
+     "bytes": 36463
+    },
+    "1-1208.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "38c0ae1b57a142ab",
+     "bytes": 70268
+    },
+    "1-1210.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1213.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1215.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "a12a9eec184ccae5",
+     "bytes": 41539
+    },
+    "1-1216.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "56345167cbe9d176",
+     "bytes": 70805
+    },
+    "1-1217.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "d7e2c3b03534b7c0",
+     "bytes": 110718
+    },
+    "1-1218.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ed4bbdb1ade28632",
+     "bytes": 43371
+    },
+    "1-1222.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1236.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "39554a7ef79512bc",
+     "bytes": 32577
+    },
+    "1-1238.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4e9e50880546822b",
+     "bytes": 117050
+    },
+    "1-1241.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "33418bc4357e929a",
+     "bytes": 14047
+    },
+    "1-1242.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f129698f9527bf87",
+     "bytes": 71994
+    },
+    "1-1243.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "93175feacf972a0c",
+     "bytes": 262144
+    },
+    "1-1244.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "a9bcee90a557a6cd",
+     "bytes": 69957
+    },
+    "1-1247.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "98e784d61ac786e1",
+     "bytes": 117403
+    },
+    "1-1249-open.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bbbd66539fd4ec90",
+     "bytes": 3184
+    },
+    "1-1249.tapekit.org": {
+     "status": "dead",
+     "http": 502,
+     "error": "http 502"
+    },
+    "1-1250.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "5750096abc2f1aa0",
+     "bytes": 37840
+    },
+    "1-1251.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f52d99be9e374649",
+     "bytes": 150348
+    },
+    "1-1254.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "15314e00f239a0ea",
+     "bytes": 26662
+    },
+    "1-1263.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1335.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1363.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f12971bc4314a12a",
+     "bytes": 262144
+    },
+    "1-1365.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1383.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "8d72f9103563acee",
+     "bytes": 150260
+    },
+    "1-1413.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "1-1416.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3c26409d28557539",
+     "bytes": 86042
+    },
+    "1-1423.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "7895f1f724acc4aa",
+     "bytes": 722
+    },
+    "1-1438.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-1440.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "db2276979583da98",
+     "bytes": 64226
+    },
+    "1-1441.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "71e0acbef689163d",
+     "bytes": 75167
+    },
+    "1-1446.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "85459c9bc6d7cda6",
+     "bytes": 86046
+    },
+    "1-1447.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-1451.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-1452.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "debeefd968515e5f",
+     "bytes": 79866
+    },
+    "1-1464.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "98df567d654b8cc5",
+     "bytes": 64334
+    },
+    "1-1478.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "b07ecbd53c926822",
+     "bytes": 34090
+    },
+    "1-165.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9a12287faf31721d",
+     "bytes": 2036
+    },
+    "1-2-0.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-2-382.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "2d7c275443eca843",
+     "bytes": 1370
+    },
+    "1-2-416.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f88adb065af4289d",
+     "bytes": 3987
+    },
+    "1-2-491.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9890b2cf09d441f6",
+     "bytes": 2248
+    },
+    "1-231.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-500.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-8.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "b2bcf88c1cb751f8",
+     "bytes": 76867
+    },
+    "1-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-894.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-899.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1-913.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "5707e33766e03d26",
+     "bytes": 23249
+    },
+    "10-2-6.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "7c1314b3cf06d6bc",
+     "bytes": 23908
+    },
+    "10-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f9e708458ea3ed71",
+     "bytes": 23553
+    },
+    "10-66.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "184876d7daf816c5",
+     "bytes": 3711
+    },
+    "10-995.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "61fc767a72c47f60",
+     "bytes": 5611
+    },
+    "1006-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "10100-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "15568a21c648ff06",
+     "bytes": 73395
+    },
+    "1017-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "dc2d023c7a6baa10",
+     "bytes": 184977
+    },
+    "10341-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ad14cf7ed72f351e",
+     "bytes": 238256
+    },
+    "10347-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f4baee40bade7fc3",
+     "bytes": 140709
+    },
+    "10354-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "1b70dd9957dad724",
+     "bytes": 23607
+    },
+    "1037-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "1075cf52f32ea246",
+     "bytes": 185688
+    },
+    "1047-6.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4c6602ecb4a4711a",
+     "bytes": 262144
+    },
+    "11-1013.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "11-2-4.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "faa238f8237da5c6",
+     "bytes": 11566
+    },
+    "1108-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "0a574c96121d7045",
+     "bytes": 8429
+    },
+    "1111-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "11111-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f555c4a5e15ea4ba",
+     "bytes": 47749
+    },
+    "11168-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "130f654e61e2e3d8",
+     "bytes": 48242
+    },
+    "11279-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3b6d7837bbc12153",
+     "bytes": 734
+    },
+    "11327-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ca040c2d4a184996",
+     "bytes": 3728
+    },
+    "11347-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "7552e55a2f86d18e",
+     "bytes": 1212
+    },
+    "11636-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "235ea5b58fb31bf0",
+     "bytes": 956
+    },
+    "11644-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "61a07498e375d274",
+     "bytes": 9450
+    },
+    "11646-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9606704dc369568a",
+     "bytes": 32899
+    },
+    "11647-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "6788b3d72df28859",
+     "bytes": 85529
+    },
+    "11648-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "37131a8852913901",
+     "bytes": 11649
+    },
+    "117-3.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4328c6e2ec8172ce",
+     "bytes": 262144
+    },
+    "12-10.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "2e24254b2fc022ff",
+     "bytes": 42740
+    },
+    "12-1013.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "12-40.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "14f527b533d809a9",
+     "bytes": 27433
+    },
+    "12123-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "2b072a5acc352e52",
+     "bytes": 1789
+    },
+    "122-6.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9219182a05c45f4d",
+     "bytes": 11879
+    },
+    "122-7.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "80a34d0554d6e90e",
+     "bytes": 262144
+    },
+    "123-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "12410-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "0694d3a56f6686b0",
+     "bytes": 40604
+    },
+    "1244-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "12566-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ccd59a241d027348",
+     "bytes": 5776
+    },
+    "1340-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "12a9b5f0be499a20",
+     "bytes": 7018
+    },
+    "13712-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "240bdeb07a924c5e",
+     "bytes": 262144
+    },
+    "138-10.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "13877-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9aeed6832a616e11",
+     "bytes": 8134
+    },
+    "14031-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ff5ae791330c1118",
+     "bytes": 232358
+    },
+    "1413-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "19e138d693bf0690",
+     "bytes": 748
+    },
+    "14599-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9cfbbccd956edc15",
+     "bytes": 7386
+    },
+    "15-2-272.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "1aebec7d06c80a81",
+     "bytes": 165431
+    },
+    "15-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "8b2eabe89ed26820",
+     "bytes": 39834
+    },
+    "15016-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9737ad798708d010",
+     "bytes": 115100
+    },
+    "151-74.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "cd283dc78d9f3fb4",
+     "bytes": 5518
+    },
+    "1520-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4df0d89cbebece92",
+     "bytes": 117354
+    },
+    "15324-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "a47fec6bf4aa3061",
+     "bytes": 20298
+    },
+    "15657-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3acdcbf159c9e676",
+     "bytes": 4231
+    },
+    "157-1.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "15731-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "12b717645ebf3c79",
+     "bytes": 13129
+    },
+    "15821-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "836fbedf6b885439",
+     "bytes": 8233
+    },
+    "16-165.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "16-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3f38065b34fca8f7",
+     "bytes": 108692
+    },
+    "16-68.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "afebea7b107bb916",
+     "bytes": 6151
+    },
+    "16267-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9630c49075643eb4",
+     "bytes": 7665
+    },
+    "16312-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "e7dad1950582917c",
+     "bytes": 160599
+    },
+    "16321-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "50dbf26f369a0b8c",
+     "bytes": 19204
+    },
+    "16551-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1688-0.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "1688-1188.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "17321-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "42ba6507ee3773e4",
+     "bytes": 65806
+    },
+    "180-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "5807c7f1c5b8f972",
+     "bytes": 84735
+    },
+    "188-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "87789a5aaf57e923",
+     "bytes": 10555
+    },
+    "189-8.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "1513080e572e6146",
+     "bytes": 245837
+    },
+    "190-8.tapekit.org": {
+     "status": "dead",
+     "http": 502,
+     "error": "http 502"
+    },
+    "2-1.tapekit.org": {
+     "status": "dead",
+     "http": 502,
+     "error": "http 502"
+    },
+    "2-1031.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "abfa0694781d38d0",
+     "bytes": 4665
+    },
+    "2-1178.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "2-1405.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "2-1438.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "2-688.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "2-894.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "098158967447e56b",
+     "bytes": 262144
+    },
+    "200-74.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3033416fda959739",
+     "bytes": 127645
+    },
+    "221-257.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f79c7937ca85e8c2",
+     "bytes": 262144
+    },
+    "2333-1.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "25-20.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "bd48ac957a381766",
+     "bytes": 37901
+    },
+    "28-2-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "b1a7e0a51223ee90",
+     "bytes": 1112
+    },
+    "282-732.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "dab7963a34d5c4bd",
+     "bytes": 14722
+    },
+    "288-732.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "2e63816a4f8ad903",
+     "bytes": 3091
+    },
+    "3-1031.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "a844e2750d56aca3",
+     "bytes": 262144
+    },
+    "3-1438.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "3-1447.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "3-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "80b4971cf0fa97bd",
+     "bytes": 52264
+    },
+    "3-687.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "3-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "3-894.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "183a94e6a435e426",
+     "bytes": 233700
+    },
+    "3057-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "38093a83a37cdd53",
+     "bytes": 30021
+    },
+    "3114-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "3543e9d147de4e7c",
+     "bytes": 2223
+    },
+    "32-4.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "33-1.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "335-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f91e4cf84cf5014c",
+     "bytes": 37936
+    },
+    "3434-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "74356b3c20d4dd77",
+     "bytes": 1177
+    },
+    "36-833.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "b9439122bcea98db",
+     "bytes": 262144
+    },
+    "4-1438.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "4-446.tapekit.org": {
+     "status": "dead",
+     "http": 502,
+     "error": "http 502"
+    },
+    "40-865.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "4034-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "fc45594de751ad1b",
+     "bytes": 45987
+    },
+    "41-865.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "42-865.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9f7d0f90ec3bf9de",
+     "bytes": 707
+    },
+    "4246-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9c0e0cc1b86e27ac",
+     "bytes": 20137
+    },
+    "433-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "5ca4f6b7aa1ac179",
+     "bytes": 1147
+    },
+    "4339-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "70811aa81323e664",
+     "bytes": 1021
+    },
+    "4357-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f9e9d7bff769ed2a",
+     "bytes": 2538
+    },
+    "4451-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "5b1a422bcbcbca50",
+     "bytes": 1159
+    },
+    "4452-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4b612f1068bc465d",
+     "bytes": 262144
+    },
+    "4453-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "aaed347c9815d52d",
+     "bytes": 2303
+    },
+    "4454-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "b783687126d06796",
+     "bytes": 9086
+    },
+    "4552-0.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "4568-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "224dfa05a869919e",
+     "bytes": 63491
+    },
+    "466-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f1b86f4f2fd19e92",
+     "bytes": 811
+    },
+    "5-20.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "aae957b9f26ba0ef",
+     "bytes": 103973
+    },
+    "5040-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "4286b2284f595075",
+     "bytes": 50435
+    },
+    "5182-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "5584-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "e2528aaa90bea744",
+     "bytes": 32577
+    },
+    "5772-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "5878-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "e0ebd7a2fb133e55",
+     "bytes": 140364
+    },
+    "6-2-272.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "ab6ab89220c3f5fa",
+     "bytes": 22810
+    },
+    "6086-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "721-0.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "777-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "0c0bc24f8589ad15",
+     "bytes": 31097
+    },
+    "7777-0.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "6d914981d4dc7b8d",
+     "bytes": 15597
+    },
+    "787-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f317fcc59b2b19aa",
+     "bytes": 5659
+    },
+    "8-888.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "8081-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "e3cf20d974bcceb6",
+     "bytes": 262144
+    },
+    "85-74.tapekit.org": {
+     "status": "dead",
+     "http": 404,
+     "error": "http 404"
+    },
+    "8899-1345.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "786527012f8c1bc9",
+     "bytes": 262144
+    },
+    "892-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "f7cc3fb473b7fe30",
+     "bytes": 46720
+    },
+    "915-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "9a4d01a6a099cbf2",
+     "bytes": 9307
+    },
+    "92-2.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "2d4cb50dfb7abc28",
+     "bytes": 73566
+    },
+    "9277-1345.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "d11da6ed0d33637f",
+     "bytes": 25261
+    },
+    "9481-30.tapekit.org": {
+     "status": "dead",
+     "http": 402,
+     "error": "http 402: this on-chain name is not activated"
+    },
+    "9708-30.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "0e0810b56479e718",
+     "bytes": 170953
+    },
+    "979-30.tapekit.org": {
+     "status": "dead",
+     "http": 502,
+     "error": "http 502"
+    },
+    "99-1.tapekit.org": {
+     "status": "alive",
+     "http": 200,
+     "hash": "dd3db00b779583d0",
+     "bytes": 34716
+    }
+   }
+  }
+ }
+}

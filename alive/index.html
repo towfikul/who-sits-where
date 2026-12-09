@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still Alive — DeWEB Liveness Monitor · Who Sits Where</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230C0C0F' stroke='%23E9B84D' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='%23E9B84D'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C0C0F">
+<meta name="description" content="Every known TapeOut DeWEB (.tape) site, checked daily — alive, dead, or changed. The record nobody else keeps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0C0C0F;--bg2:#131318;--ink:#EDEAE2;--dim:#9A968C;--gold:#E9B84D;--gold2:#8a6a24;--line:#26252b;--green:#4ade80;--red:#f87171;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,12,15,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);flex:none}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.nav a.on{background:var(--gold);color:#0C0C0F;font-weight:700}
+header{border-bottom:1px solid var(--line);padding:44px 0 30px}
+h1{font-stretch:115%;line-height:1.05;font-size:clamp(40px,6.5vw,72px);font-weight:800;color:var(--gold);margin:0}
+header p.sub{font-size:clamp(16px,1.6vw,19px);margin:16px 0 24px;max-width:62ch;color:var(--ink)}
+.lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--gold2);border-radius:99px;padding:3px;margin-bottom:22px;font-size:14px}
+.lang span{color:var(--gold2)}
+.lang button{font:inherit;background:none;border:0;color:var(--dim);padding:6px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#0C0C0F;font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats span{border:1px solid var(--gold2);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.stats b{color:var(--gold)}
+.stats span.dead b{color:var(--red)}
+.stats span.born b{color:var(--green)}
+main{padding:28px 0 60px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.bar input{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:15px;padding:10px 18px}
+.bar input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar .chk{color:var(--dim);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.dot.alive{background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.7)}
+.dot.dead{background:var(--red);box-shadow:0 0 8px rgba(248,113,113,.55)}
+.dot.changed{background:var(--amber);box-shadow:0 0 8px rgba(251,191,36,.7)}
+.card h3{font-size:16.5px;font-weight:700;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.card .nm{font-size:13px;color:var(--gold);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.card .meta{margin-top:10px;font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 14px}
+.card .hist{margin-top:10px;display:flex;gap:4px;align-items:center}
+.card .hist i{width:10px;height:10px;border-radius:3px;background:#2c2b31;display:block}
+.card .hist i.a{background:var(--green)}
+.card .hist i.d{background:var(--red)}
+.card .hist i.c{background:var(--amber)}
+.card .hist em{font-style:normal;font-size:11.5px;color:var(--dim);margin-left:6px}
+.st{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.st.alive{color:var(--green)}.st.dead{color:var(--red)}.st.changed{color:var(--amber)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:13.5px}
+.empty{color:var(--dim);padding:30px 0}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="../" data-zh="座位表">Seating chart</a><a href="../guide/" data-zh="电路指南">Circuit guide</a><a href="./" class="on" data-zh="存活监测">Alive</a>
+</div></nav>
+<header><div class="wrap">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
+<h1 data-zh="还活着吗">STILL ALIVE?</h1>
+<p class="sub" data-zh="每一个已知的 TapeOut DeWEB(.tape)站点,每天检查一次——活着、死掉、还是变了。网站会悄无声息地消失;这份记录不会。">Every known TapeOut DeWEB (.tape) site, checked once a day — alive, dead, or changed. Sites vanish without a sound; this record does not.</p>
+<div class="stats">
+<span><b id="st-total">–</b> <i data-zh="个站点在册" style="font-style:normal">sites tracked</i></span>
+<span><b id="st-alive">–</b> <i data-zh="个现在活着" style="font-style:normal">alive now</i></span>
+<span class="dead"><b id="st-died">–</b> <i data-zh="个本周死掉" style="font-style:normal">died this week</i></span>
+<span class="born"><b id="st-born">–</b> <i data-zh="个本周新生" style="font-style:normal">born this week</i></span>
+</div>
+</div></header>
+<main><div class="wrap">
+<div class="bar">
+<input id="q" type="search" placeholder="Search sites…" data-zh-ph="搜索站点…">
+<span class="chk" id="chk"></span>
+</div>
+<div class="grid" id="grid"><p class="empty" data-zh="读取记录中…">Loading the record…</p></div>
+</div></main>
+<footer><div class="wrap">
+<span data-zh="每天约 10:00(达卡时间)经 tapekit.org 网关检查一次。网关返回的是引导页,因此“活着”表示网关能为该容器提供服务;“变了”表示返回内容与上次不同。由 Who Sits Where 维护——非官方社区资源。">Checked daily around 10:00 (Dhaka) through the tapekit.org gateway. The gateway serves a bootstrap page, so “alive” means the gateway answers for that container; “changed” means the served bytes differ from the last check. Kept by Who Sits Where — an unofficial community resource.</span>
+</div></footer>
+<script>
+let curLang="en", SITES=[], HIST={}, DAYS=[];
+const T={
+ en:{alive:"Alive",dead:"Dead",changed:"Changed",last:"last checked",streak:"day streak",days7:"last 7 days",none:"No sites match.",checked:"Last check"},
+ zh:{alive:"存活",dead:"已死",changed:"有变化",last:"上次检查",streak:"天连续存活",days7:"最近 7 天",none:"没有匹配的站点。",checked:"上次检查"}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keyOf=g=>g.split("//")[1].replace(/\/$/,"");
+function render(){
+  const t=T[curLang], q=(document.getElementById("q").value||"").toLowerCase();
+  const latest=DAYS[DAYS.length-1], rec=latest?HIST[latest].sites:{};
+  const week=DAYS.slice(-7);
+  let died=0, born=0;
+  const rows=SITES.map(s=>{
+    const k=keyOf(s.gateway), cur=rec[k]||{status:"dead",error:"no record"};
+    const st=cur.changed?"changed":(cur.status==="unknown"?"dead":cur.status); // unknown = transport failure, shown as dead with its timeout error text — a day with >10 unknowns is never recorded
+    // streak: consecutive alive days ending at latest
+    let streak=0; for(let i=DAYS.length-1;i>=0;i--){const r=HIST[DAYS[i]].sites[k]; if(r&&r.status==="alive")streak++; else break;}
+    // born/died within the recorded week (needs an earlier day to compare)
+    if(DAYS.length>1){
+      const firstDay=DAYS.find(d=>HIST[d].sites[k]);
+      if(firstDay&&week.includes(firstDay)&&firstDay!==DAYS[0]) born++;
+      const wasAlive=week.slice(0,-1).some(d=>{const r=HIST[d].sites[k];return r&&r.status==="alive";});
+      if(wasAlive&&cur.status==="dead") died++;
+    }
+    const hist=week.map(d=>{const r=HIST[d].sites[k]; if(!r)return "<i></i>"; return `<i class="${r.changed?"c":r.status==="alive"?"a":"d"}"></i>`;}).join("");
+    return {s,k,cur,st,streak,hist};
+  });
+  document.getElementById("st-total").textContent=SITES.length;
+  document.getElementById("st-alive").textContent=rows.filter(r=>r.cur.status==="alive").length;
+  document.getElementById("st-died").textContent=died;
+  document.getElementById("st-born").textContent=born;
+  document.getElementById("chk").textContent=latest?`${t.checked}: ${latest} · ${HIST[latest].checked_at?HIST[latest].checked_at.slice(11,16):""}`:"";
+  const ord={alive:0,changed:1,dead:2};
+  rows.sort((a,b)=>ord[a.st]-ord[b.st]||a.s.title.localeCompare(b.s.title));
+  const html=rows.filter(r=>!q||(r.s.title+" "+r.s.name+" "+r.s.gateway).toLowerCase().includes(q)).map(r=>`
+  <article class="card">
+    <div class="top"><span class="dot ${r.st}"></span><div>
+      <h3>${esc(r.s.title)}</h3>
+      <a class="nm" href="${esc(r.s.gateway)}" target="_blank" rel="noopener">${esc(r.s.name)}</a>
+    </div></div>
+    <div class="meta">
+      <span class="st ${r.st}">${t[r.st]}</span>
+      <span>${esc(r.s.chain||"")}</span>
+      <span>${t.streak}: ${r.streak}</span>
+      ${r.cur.error?`<span>${esc(r.cur.error)}</span>`:""}
+    </div>
+    <div class="hist">${r.hist}<em>${t.days7}</em></div>
+  </article>`).join("");
+  document.getElementById("grid").innerHTML=html||`<p class="empty">${t.none}</p>`;
+}
+const setLang=l=>{
+  curLang=l;
+  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML; e.innerHTML=l==="zh"?e.dataset.zh:e.dataset.en;});
+  document.querySelectorAll("[data-zh-ph]").forEach(e=>{if(e.dataset.enph===undefined)e.dataset.enph=e.placeholder; e.placeholder=l==="zh"?e.dataset.zhPh:e.dataset.enph;});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.documentElement.lang=l==="zh"?"zh-CN":"en";
+  if(SITES.length)render();
+};
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+document.getElementById("q").addEventListener("input",render);
+Promise.all([
+  fetch("../data/sites.json").then(r=>r.json()),
+  fetch("../data/liveness.json").then(r=>r.json())
+]).then(([sj,lj])=>{
+  SITES=sj.sites||[]; HIST=lj.days||{}; DAYS=Object.keys(HIST).sort().filter(d=>!HIST[d].invalid); // 2026-12-08 baseline was invalid (bootstrap artifact) — excluded from stats, streaks and history
+  render();
+}).catch(()=>{document.getElementById("grid").innerHTML='<p class="empty">Could not load the record.</p>';});
+if(/zh/i.test(navigator.language||"")) setLang("zh");
+</script>
+</body>
+</html>

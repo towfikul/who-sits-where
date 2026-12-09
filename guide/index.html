@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero to First Circuit — A TapeOut Beginner Guide</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230C0C0F' stroke='%23E9B84D' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='%23E9B84D'%3EZ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C0C0F">
+<meta name="description" content="No electronics degree, no soldering iron. One NAND gate, six copies, and you have built your first circuit — with the TapeOut DevKit.">
+<meta property="og:title" content="Zero to First Circuit — A TapeOut Beginner Guide">
+<meta property="og:description" content="One NAND gate, six copies, and you have added two numbers. An interactive first circuit, built with the TapeOut DevKit.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://towfikul.github.io/who-sits-where/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0C0C0F;--bg2:#131318;--ink:#EDEAE2;--dim:#9A968C;--gold:#E9B84D;--gold2:#8a6a24;--line:#26252b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:115%;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+.lead{color:var(--dim);max-width:68ch}
+.circ{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line);position:relative}
+header h1{font-size:clamp(44px,7vw,84px);font-weight:800;color:var(--gold)}
+header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:46ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stats span{border:1px solid var(--gold2);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.stats b{color:var(--gold)}
+.lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--gold2);border-radius:99px;padding:3px;margin-bottom:22px;font-size:14px}
+.lang span{color:var(--gold2)}
+.lang button{font:inherit;background:none;border:0;color:var(--dim);padding:6px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#0C0C0F;font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,12,15,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);flex:none}
+.nav a:hover{color:var(--ink)}
+.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.step{border-top:1px solid var(--line)}
+.stepno{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:14px;margin:0 0 10px}
+.step h2{margin-bottom:14px}
+pre.code{background:#0a0a0d;border:1px solid var(--line);border-radius:14px;padding:20px 22px;overflow-x:auto;font:14.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);max-width:820px}
+pre.code .cm{color:var(--dim)}
+.diagram{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:900px}
+.diagram svg{width:100%;height:auto;display:block}
+.togs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.tog{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--gold2);background:var(--bg2);color:var(--dim);border-radius:99px;padding:10px 22px;min-height:44px;font-size:16px}
+.tog b{color:var(--ink);font-size:18px}
+.tog.on{background:var(--gold);color:#0C0C0F;border-color:var(--gold)}
+.tog.on b{color:#0C0C0F}
+.tog:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.readout{font-size:19px;margin:14px 0 0}
+.readout b{color:var(--gold);font-size:23px}
+table.tt{border-collapse:collapse;margin-top:18px;font-size:15.5px}
+table.tt th,table.tt td{border:1px solid var(--line);padding:7px 18px;text-align:center}
+table.tt th{color:var(--dim);font-weight:600}
+table.tt tr.cur td{background:rgba(233,184,77,.13);color:var(--gold);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1000px}
+.card{display:block;border:1px solid var(--gold2);border-radius:16px;padding:22px;background:var(--bg2);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card h3{color:var(--gold);margin-bottom:8px}
+.card p{color:var(--dim);margin:0;font-size:15px}
+.card .go{display:inline-block;margin-top:14px;font-weight:700;color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer a{color:var(--gold);overflow-wrap:anywhere}
+.wire{fill:none;stroke:#3a3942;stroke-width:2.5;transition:stroke .18s}
+.wire.hot{stroke:var(--gold);filter:drop-shadow(0 0 4px rgba(233,184,77,.55))}
+.gate rect{fill:#17171d;stroke:#45434e;stroke-width:1.6;transition:all .18s}
+.gate.hot rect{stroke:var(--gold);fill:rgba(233,184,77,.13)}
+.gate text{fill:var(--ink);font:700 15px Archivo,system-ui,sans-serif;text-anchor:middle}
+.gate .gid{fill:var(--dim);font:600 10.5px ui-monospace,Menlo,monospace}
+.netval{fill:var(--dim);font:700 13px ui-monospace,Menlo,monospace}
+.netval.hot{fill:var(--gold)}
+.netname{fill:#6d6a61;font:600 11px ui-monospace,Menlo,monospace}
+.ioval{fill:var(--dim);font:800 17px Archivo,system-ui,sans-serif;text-anchor:middle}
+.iocirc{fill:#17171d;stroke:#45434e;stroke-width:1.8;cursor:pointer;transition:all .18s}
+.iocirc.hot{stroke:var(--gold);fill:rgba(233,184,77,.2)}
+.iolab{fill:var(--ink);font:800 15px Archivo,system-ui,sans-serif;text-anchor:middle}
+.lamp{fill:#17171d;stroke:#45434e;stroke-width:1.8;transition:all .18s}
+.lamp.hot{fill:var(--gold);stroke:var(--gold);filter:drop-shadow(0 0 9px rgba(233,184,77,.8))}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="../" data-zh="座位表">Seating chart</a><a href="#idea" data-zh="想法">The idea</a><a href="#write" data-zh="写下它">Write it</a><a href="#watch" data-zh="看它思考">Watch it think</a><a href="#netlist" data-zh="网表">The netlist</a><a href="#turn" data-zh="轮到你了">Your turn</a>
+</div></nav>
+<header class="band circ">
+  <div class="wrap">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
+    <h1 data-zh="从零到第一个电路">ZERO TO FIRST CIRCUIT</h1>
+    <p class="sub" data-zh="不需要电子学位。不需要烙铁。一个门,复制六次,你就完成了两个数字的相加——而 CPU 也是这样长出来的。">No electronics degree. No soldering iron. One gate, six copies of it, and you have added two numbers — and a CPU grows exactly the same way.</p>
+    <div class="stats"><span data-zh="&lt;b&gt;1&lt;/b&gt; 种门"><b>1</b> gate type</span><span data-zh="&lt;b&gt;6&lt;/b&gt; 个与非门"><b>6</b> NAND gates</span><span data-zh="&lt;b&gt;2&lt;/b&gt; 行代码"><b>2</b> lines of code</span><span data-zh="&lt;b&gt;0&lt;/b&gt; 经验要求"><b>0</b> experience needed</span></div>
+  </div>
+</header>
+
+<section class="band step" id="idea">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 1 步 · 想法">STEP 1 · THE IDEA</p>
+    <h2 data-zh="一切都是与非门">Everything is NAND</h2>
+    <p class="lead" data-zh="在 TapeOut 上,电路就是把与非门连接在一起。与非门只有在两个输入都是 1 时才输出 0——仅凭这一条规则,你就能造出所有其他门、加法器、存储器,以及 Behemoth——一台由 2,251 个门组成、在链上运行的 CPU。拨动输入,看看会发生什么。">On TapeOut, a circuit is just NAND gates wired together. A NAND gate outputs 0 only when both of its inputs are 1 — and from that single rule you can build every other gate, adders, memory, and Behemoth, a 2,251-gate CPU that runs on chain. Flip the inputs and watch.</p>
+    <div class="diagram" style="max-width:560px">
+      <svg id="nandSvg" viewBox="0 0 520 190" role="img" aria-label="Interactive NAND gate">
+        <path class="wire" data-net="a" d="M62,55 H150"/>
+        <path class="wire" data-net="b" d="M62,135 H150"/>
+        <path class="wire" data-net="o" d="M262,95 H420"/>
+        <g id="nandGate">
+          <path d="M150,45 L215,45 A50,50 0 0 1 215,145 L150,145 Z" fill="#17171d" stroke="#45434e" stroke-width="1.8"/>
+          <circle id="nandBubble" cx="222" cy="95" r="7" fill="#0C0C0F" stroke="#45434e" stroke-width="1.8"/>
+          <text x="163" y="101" style="fill:var(--ink);font:700 16px Archivo,system-ui,sans-serif">NAND</text>
+        </g>
+        <circle class="iocirc" data-in="a" cx="40" cy="55" r="20"/>
+        <text class="iolab" x="40" y="50">A</text>
+        <text class="ioval" data-val="a" x="40" y="70">0</text>
+        <circle class="iocirc" data-in="b" cx="40" cy="135" r="20"/>
+        <text class="iolab" x="40" y="130">B</text>
+        <text class="ioval" data-val="b" x="40" y="150">0</text>
+        <circle class="lamp" data-lamp="o" cx="445" cy="95" r="16"/>
+        <text class="ioval" data-val="o" x="445" y="122" style="text-anchor:middle">1</text>
+        <text class="iolab" x="445" y="66">OUT</text>
+      </svg>
+      <div class="togs">
+        <button class="tog" type="button" data-tog="a">A = <b>0</b></button>
+        <button class="tog" type="button" data-tog="b">B = <b>0</b></button>
+      </div>
+      <table class="tt" aria-label="NAND truth table">
+        <tr><th>A</th><th>B</th><th data-zh="输出">OUT</th></tr>
+        <tr data-row="00"><td>0</td><td>0</td><td>1</td></tr>
+        <tr data-row="01"><td>0</td><td>1</td><td>1</td></tr>
+        <tr data-row="10"><td>1</td><td>0</td><td>1</td></tr>
+        <tr data-row="11"><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band step" id="write">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 2 步 · 写下它">STEP 2 · WRITE IT</p>
+    <h2 data-zh="写下你的意图">Say what you mean</h2>
+    <p class="lead" data-zh="这是 NANDscript,DevKit 的语言。你写下意图——sum 是异或,carry 是与——编译器负责接线。这个文件是真实的:它就在 DevKit 仓库的 examples/half_adder.ns 里。">This is NANDscript, the DevKit's language. You write the idea — <i>sum</i> is XOR, <i>carry</i> is AND — and the compiler does the wiring. This file is real: it ships in the DevKit repo as <span style="white-space:nowrap">examples/half_adder.ns</span>.</p>
+    <pre class="code"><span class="cm"># Half adder — the "hello world" of circuit design.</span>
+input a b
+output sum carry
+
+sum = a ^ b
+carry = a &amp; b</pre>
+  </div>
+</section>
+
+<section class="band step" id="watch">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 3 步 · 看它思考">STEP 3 · WATCH IT THINK</p>
+    <h2 data-zh="六个与非门,正在思考">Six NAND gates, thinking</h2>
+    <p class="lead" data-zh="编译器把那两行变成了整整六个与非门。拨动 A 和 B:金色的线正在传递 1。跟着它们看,你就能看见加法发生的那一刻。这张图运行的逻辑,正是下面第 4 步那份真实网表。">The compiler turned those two lines into exactly six NAND gates. Toggle A and B: gold wires are carrying a 1. Follow them, and you can watch the addition happen. The logic running in this diagram is the real netlist you will see in step 4.</p>
+    <div class="diagram">
+      <svg id="haSvg" viewBox="0 0 780 400" role="img" aria-label="Interactive half adder"></svg>
+      <div class="togs">
+        <button class="tog" type="button" data-hatog="a">A = <b>0</b></button>
+        <button class="tog" type="button" data-hatog="b">B = <b>0</b></button>
+      </div>
+      <p class="readout" id="haRead"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band step" id="watch2">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 3½ 步 · 进阶">STEP 3½ · LEVEL UP</p>
+    <h2 data-zh="全加器:十五个门">The full adder: fifteen gates</h2>
+    <p class="lead" data-zh="三个输入,十五个门,深度 7。两个半加器加一个或门串起来——加法器、乃至 CPU,都是用这块砖垒起来的。同样来自 DevKit 的真实网表(build/full_adder.json)。">Three inputs, fifteen gates, depth 7. Two half adders and an OR, chained — this is the brick that adders, and then CPUs, are stacked from. Also the DevKit's real netlist (<span style="white-space:nowrap">build/full_adder.json</span>).</p>
+    <div class="diagram" style="max-width:1020px">
+      <svg id="faSvg" viewBox="0 0 940 470" role="img" aria-label="Interactive full adder"></svg>
+      <div class="togs">
+        <button class="tog" type="button" data-fatog="a">A = <b>0</b></button>
+        <button class="tog" type="button" data-fatog="b">B = <b>0</b></button>
+        <button class="tog" type="button" data-fatog="cin">Cin = <b>0</b></button>
+      </div>
+      <p class="readout" id="faRead"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band step" id="netlist">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 4 步 · 网表">STEP 4 · THE NETLIST</p>
+    <h2 data-zh="上链的东西">What goes on chain</h2>
+    <p class="lead" data-zh="编译器的输出是网表——一个 tapeout-netlist/1 格式的 JSON 文件。正是这个文件被接线并铸造到链上:每一个门、每一条线,任何人都可以验证。这一份一字不差,就是 DevKit 构建出的 build/half_adder.json。">The compiler's output is a netlist — a JSON file in the <span style="white-space:nowrap">tapeout-netlist/1</span> format. This exact file is what gets wired and minted on chain: every gate, every wire, verifiable by anyone. Shown verbatim — it is the DevKit's own <span style="white-space:nowrap">build/half_adder.json</span>.</p>
+    <pre class="code">{
+  &quot;name&quot;: &quot;half_adder&quot;,
+  &quot;format&quot;: &quot;tapeout-netlist/1&quot;,
+  &quot;inputs&quot;: [
+    &quot;a&quot;,
+    &quot;b&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;sum&quot;,
+    &quot;carry&quot;
+  ],
+  &quot;output_map&quot;: {
+    &quot;sum&quot;: &quot;n4&quot;,
+    &quot;carry&quot;: &quot;n6&quot;
+  },
+  &quot;gates&quot;: [
+    {
+      &quot;id&quot;: &quot;g1&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;
+      ],
+      &quot;output&quot;: &quot;n1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g2&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;a&quot;,
+        &quot;n1&quot;
+      ],
+      &quot;output&quot;: &quot;n2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g3&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;b&quot;,
+        &quot;n1&quot;
+      ],
+      &quot;output&quot;: &quot;n3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g4&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;n2&quot;,
+        &quot;n3&quot;
+      ],
+      &quot;output&quot;: &quot;n4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g5&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;a&quot;,
+        &quot;b&quot;
+      ],
+      &quot;output&quot;: &quot;n5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;g6&quot;,
+      &quot;type&quot;: &quot;NAND&quot;,
+      &quot;inputs&quot;: [
+        &quot;n5&quot;,
+        &quot;n5&quot;
+      ],
+      &quot;output&quot;: &quot;n6&quot;
+    }
+  ],
+  &quot;latches&quot;: [],
+  &quot;stats&quot;: {
+    &quot;nand_gates&quot;: 6,
+    &quot;latches&quot;: 0,
+    &quot;depth&quot;: 3
+  }
+}</pre>
+  </div>
+</section>
+
+<section class="band step" id="turn">
+  <div class="wrap">
+    <p class="stepno" data-zh="第 5 步 · 轮到你了">STEP 5 · YOUR TURN</p>
+    <h2 data-zh="建造你的第一个电路">Build your first circuit</h2>
+    <p class="lead" data-zh="你刚刚读懂的,就是一台 CPU 的第一块砖。现在轮到你把它铸造到链上。">What you just read is the first brick of a CPU. Now it is your turn to put one on chain.</p>
+    <div class="cards">
+      <a class="card" href="https://github.com/towfikul/tapeout-devkit" target="_blank" rel="noopener">
+        <h3 data-zh="拿到 DevKit">Get the DevKit</h3>
+        <p data-zh="编译器、模拟器和测试。免费且开源——本页的每个文件都来自它。">The compiler, simulator and tests. Free and open source — every file on this page came from it.</p>
+        <span class="go">github.com/towfikul/tapeout-devkit →</span>
+      </a>
+      <a class="card" href="https://tapecode.ai" target="_blank" rel="noopener">
+        <h3 data-zh="在 TapeCode 里建造">Build in TapeCode</h3>
+        <p data-zh="在浏览器里设计电路并流片到链上。">Design circuits in the browser and tape them out on chain.</p>
+        <span class="go">tapecode.ai →</span>
+      </a>
+      <a class="card" href="https://tapeout.net" target="_blank" rel="noopener">
+        <h3 data-zh="在 tapeout.net 看电路">See circuits on tapeout.net</h3>
+        <p data-zh="真实的电路,已接线并在链上运行——包括 2,251 个门的 Behemoth。">Real circuits, wired and running on chain — including the 2,251-gate Behemoth.</p>
+        <span class="go">tapeout.net →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p style="margin:0" data-zh="由 &lt;a href=&quot;https://x.com/towfikulislam13&quot;&gt;@towfikulislam13&lt;/a&gt; 使用 TapeOut DevKit 建造。">Built with the TapeOut DevKit by <a href="https://x.com/towfikulislam13">@towfikulislam13</a>.</p>
+    <p style="margin:10px 0 0"><a href="../" data-zh="← 回到座位表:谁坐在哪里">← Back to the seating chart: Who Sits Where</a></p>
+  </div>
+</footer>
+
+<script>
+const HA = {
+  "name": "half_adder",
+  "format": "tapeout-netlist/1",
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "outputs": [
+    "sum",
+    "carry"
+  ],
+  "output_map": {
+    "sum": "n4",
+    "carry": "n6"
+  },
+  "gates": [
+    {
+      "id": "g1",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output": "n1"
+    },
+    {
+      "id": "g2",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "n1"
+      ],
+      "output": "n2"
+    },
+    {
+      "id": "g3",
+      "type": "NAND",
+      "inputs": [
+        "b",
+        "n1"
+      ],
+      "output": "n3"
+    },
+    {
+      "id": "g4",
+      "type": "NAND",
+      "inputs": [
+        "n2",
+        "n3"
+      ],
+      "output": "n4"
+    },
+    {
+      "id": "g5",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output": "n5"
+    },
+    {
+      "id": "g6",
+      "type": "NAND",
+      "inputs": [
+        "n5",
+        "n5"
+      ],
+      "output": "n6"
+    }
+  ],
+  "latches": [],
+  "stats": {
+    "nand_gates": 6,
+    "latches": 0,
+    "depth": 3
+  }
+};
+const FA = {
+  "name": "full_adder",
+  "format": "tapeout-netlist/1",
+  "inputs": [
+    "a",
+    "b",
+    "cin"
+  ],
+  "outputs": [
+    "sum",
+    "cout"
+  ],
+  "output_map": {
+    "sum": "n8",
+    "cout": "n15"
+  },
+  "gates": [
+    {
+      "id": "g1",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output": "n1"
+    },
+    {
+      "id": "g2",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "n1"
+      ],
+      "output": "n2"
+    },
+    {
+      "id": "g3",
+      "type": "NAND",
+      "inputs": [
+        "b",
+        "n1"
+      ],
+      "output": "n3"
+    },
+    {
+      "id": "g4",
+      "type": "NAND",
+      "inputs": [
+        "n2",
+        "n3"
+      ],
+      "output": "n4"
+    },
+    {
+      "id": "g5",
+      "type": "NAND",
+      "inputs": [
+        "n4",
+        "cin"
+      ],
+      "output": "n5"
+    },
+    {
+      "id": "g6",
+      "type": "NAND",
+      "inputs": [
+        "n4",
+        "n5"
+      ],
+      "output": "n6"
+    },
+    {
+      "id": "g7",
+      "type": "NAND",
+      "inputs": [
+        "cin",
+        "n5"
+      ],
+      "output": "n7"
+    },
+    {
+      "id": "g8",
+      "type": "NAND",
+      "inputs": [
+        "n6",
+        "n7"
+      ],
+      "output": "n8"
+    },
+    {
+      "id": "g9",
+      "type": "NAND",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output": "n9"
+    },
+    {
+      "id": "g10",
+      "type": "NAND",
+      "inputs": [
+        "n9",
+        "n9"
+      ],
+      "output": "n10"
+    },
+    {
+      "id": "g11",
+      "type": "NAND",
+      "inputs": [
+        "n4",
+        "cin"
+      ],
+      "output": "n11"
+    },
+    {
+      "id": "g12",
+      "type": "NAND",
+      "inputs": [
+        "n11",
+        "n11"
+      ],
+      "output": "n12"
+    },
+    {
+      "id": "g13",
+      "type": "NAND",
+      "inputs": [
+        "n10",
+        "n10"
+      ],
+      "output": "n13"
+    },
+    {
+      "id": "g14",
+      "type": "NAND",
+      "inputs": [
+        "n12",
+        "n12"
+      ],
+      "output": "n14"
+    },
+    {
+      "id": "g15",
+      "type": "NAND",
+      "inputs": [
+        "n13",
+        "n14"
+      ],
+      "output": "n15"
+    }
+  ],
+  "latches": [],
+  "stats": {
+    "nand_gates": 15,
+    "latches": 0,
+    "depth": 7
+  }
+};
+const NS = "http://www.w3.org/2000/svg";
+function el(n, attrs, parent){const e=document.createElementNS(NS,n);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function evaluate(nl, vals){
+  const v = Object.assign({}, vals);
+  for(const g of nl.gates){ v[g.output] = (v[g.inputs[0]] && v[g.inputs[1]]) ? 0 : 1; }
+  return v;
+}
+/* Build an interactive diagram inside an svg from a real netlist + a layout.
+   layout: {inputs:{name:{x,y}}, gates:{id:{x,y}}, outputs:{name:{x,y,label}}, w,h } */
+function buildDiagram(svg, nl, L, state, onChange){
+  const GW = L.gw, GH = L.gh;
+  const gateByOut = {}; nl.gates.forEach(g=>gateByOut[g.output]=g);
+  const gatePos = {}; nl.gates.forEach(g=>{ gatePos[g.id] = L.gates[g.id]; });
+  const srcPoint = net => {
+    if(L.inputs[net]) return {x:L.inputs[net].x+20, y:L.inputs[net].y, net};
+    const g = gateByOut[net]; const p = gatePos[g.id];
+    return {x:p.x+GW, y:p.y+GH/2, net};
+  };
+  const wires = []; // {path, net}
+  // wires first (under gates)
+  nl.gates.forEach((g,gi)=>{
+    const p = gatePos[g.id];
+    g.inputs.forEach((net,pi)=>{
+      const s = srcPoint(net);
+      const tx = p.x, ty = p.y + (pi===0 ? GH/2-13 : GH/2+13);
+      const jog = s.x + Math.max(16, (tx-s.x)*0.45) + ((gi*17 + pi*29) % 30) + (g.inputs[0]===g.inputs[1] && pi===1 ? 12 : 0);
+      const d = (L.wirePaths && L.wirePaths[g.id+":"+pi]) || `M${s.x},${s.y} H${jog} V${ty} H${tx}`;
+      const path = el("path",{d, "class":"wire","data-net":net}, svg);
+      wires.push(path);
+    });
+  });
+  // output wires
+  const outWires = [];
+  for(const name in L.outputs){
+    const o = L.outputs[name]; const net = nl.output_map[name];
+    const s = srcPoint(net);
+    const d = (L.wirePaths && L.wirePaths["out:"+name]) || `M${s.x},${s.y} H${o.x-24}`;
+    const path = el("path",{d, "class":"wire","data-net":net}, svg);
+    outWires.push(path);
+  }
+  // gates
+  const gateEls = {};
+  nl.gates.forEach(g=>{
+    const p = gatePos[g.id];
+    const grp = el("g",{"class":"gate","data-gate":g.id}, svg);
+    el("rect",{x:p.x, y:p.y, width:GW, height:GH, rx:10}, grp);
+    const t = el("text",{x:p.x+GW/2, y:p.y+GH/2+1}, grp); t.textContent = "NAND";
+    const idt = el("text",{x:p.x+GW/2, y:p.y+GH/2+17, "class":"gid"}, grp); idt.textContent = g.id;
+    const nv = el("text",{x:p.x+GW+7, y:p.y+GH/2-8, "class":"netval","data-netval":g.output}, svg);
+    nv.textContent = "0";
+    const nn = el("text",{x:p.x+GW+7, y:p.y+GH/2+13, "class":"netname"}, svg);
+    nn.textContent = g.output;
+    gateEls[g.id] = grp;
+  });
+  // inputs
+  const inEls = {};
+  for(const name in L.inputs){
+    const p = L.inputs[name];
+    const c = el("circle",{cx:p.x, cy:p.y, r:20, "class":"iocirc","data-in":name}, svg);
+    const lt = el("text",{x:p.x, y:p.y-3, "class":"iolab"}, svg); lt.textContent = name.toUpperCase();
+    const vt = el("text",{x:p.x, y:p.y+15, "class":"ioval","data-val":name}, svg); vt.textContent = "0";
+    c.addEventListener("click", ()=>{ state[name] = state[name]?0:1; onChange(); });
+    inEls[name] = c;
+  }
+  // outputs
+  const lampEls = {};
+  for(const name in L.outputs){
+    const o = L.outputs[name];
+    const c = el("circle",{cx:o.x, cy:o.y, r:16, "class":"lamp","data-lamp":name}, svg);
+    const lt = el("text",{x:o.x, y:o.y-26, "class":"iolab"}, svg); lt.textContent = o.label;
+    const vt = el("text",{x:o.x, y:o.y+34, "class":"ioval","data-val":name}, svg); vt.textContent = "0";
+    lampEls[name] = c;
+  }
+  function render(){
+    const v = evaluate(nl, state);
+    svg.querySelectorAll(".wire").forEach(w=>w.classList.toggle("hot", !!v[w.dataset.net]));
+    svg.querySelectorAll(".gate").forEach(g=>{
+      const gate = nl.gates.find(x=>x.id===g.dataset.gate);
+      g.classList.toggle("hot", !!v[gate.output]);
+    });
+    svg.querySelectorAll("[data-netval]").forEach(t=>{
+      t.textContent = v[t.dataset.netval]; t.classList.toggle("hot", !!v[t.dataset.netval]);
+    });
+    svg.querySelectorAll("[data-val]").forEach(t=>{
+      const k = t.dataset.val;
+      const val = (k in state) ? state[k] : v[nl.output_map[k]];
+      t.textContent = val; t.classList.toggle("hot", !!val);
+    });
+    svg.querySelectorAll("[data-in]").forEach(c=>c.classList.toggle("hot", !!state[c.dataset.in]));
+    svg.querySelectorAll("[data-lamp]").forEach(c=>c.classList.toggle("hot", !!v[nl.output_map[c.dataset.lamp]]));
+    return v;
+  }
+  return {render};
+}
+</script>
+<script>
+let curLang = "en";
+const HA_LAYOUT = {
+  gw:92, gh:56,
+  inputs:{ a:{x:36,y:80}, b:{x:36,y:290} },
+  gates:{ g1:{x:210,y:52}, g5:{x:210,y:262}, g2:{x:400,y:16}, g3:{x:400,y:126}, g4:{x:580,y:85}, g6:{x:430,y:262} },
+  outputs:{ sum:{x:738,y:113,label:"SUM"}, carry:{x:738,y:290,label:"CARRY"} },
+  wirePaths:{
+    "g1:0":"M56,80 H160 V66 H210", "g1:1":"M56,290 H118 V94 H210",
+    "g2:0":"M56,80 H186 V30 H400", "g2:1":"M302,80 H352 V58 H400",
+    "g3:0":"M56,290 H96 V140 H400", "g3:1":"M302,80 H332 V168 H400",
+    "g4:0":"M492,44 H542 V99 H580", "g4:1":"M492,154 H520 V127 H580",
+    "g5:0":"M56,80 H150 V276 H210", "g5:1":"M56,290 H172 V304 H210",
+    "g6:0":"M302,290 H362 V276 H430", "g6:1":"M302,290 H384 V304 H430",
+    "out:sum":"M672,113 H714", "out:carry":"M522,290 H714"
+  }
+};
+const FA_LAYOUT = {
+  gw:86, gh:46,
+  inputs:{ a:{x:36,y:110}, b:{x:36,y:196}, cin:{x:36,y:282} },
+  gates:{ g1:{x:130,y:127}, g9:{x:130,y:297}, g2:{x:238,y:87}, g3:{x:238,y:173}, g10:{x:238,y:297},
+          g4:{x:346,y:130}, g13:{x:346,y:297}, g5:{x:454,y:87}, g11:{x:454,y:173},
+          g6:{x:562,y:65}, g7:{x:562,y:151}, g12:{x:562,y:239}, g8:{x:670,y:108}, g14:{x:670,y:239},
+          g15:{x:778,y:239} },
+  outputs:{ sum:{x:806,y:131,label:"SUM"}, cout:{x:912,y:262,label:"COUT"} }
+};
+const haState = {a:0,b:0}, faState = {a:0,b:0,cin:0};
+let haD, faD;
+function haSync(){
+  const v = haD.render();
+  document.querySelectorAll("[data-hatog]").forEach(b=>{
+    const k=b.dataset.hatog; b.classList.toggle("on",!!haState[k]);
+    b.innerHTML = k.toUpperCase()+" = <b>"+haState[k]+"</b>";
+  });
+  const sum=v[HA.output_map.sum], carry=v[HA.output_map.carry];
+  document.getElementById("haRead").innerHTML = curLang==="zh"
+    ? "<b>"+haState.a+" + "+haState.b+" = "+carry+sum+"₂</b> —— 这就是二进制加法。"
+    : "<b>"+haState.a+" + "+haState.b+" = "+carry+sum+"₂</b> — that's binary addition.";
+}
+function faSync(){
+  const v = faD.render();
+  document.querySelectorAll("[data-fatog]").forEach(b=>{
+    const k=b.dataset.fatog; b.classList.toggle("on",!!faState[k]);
+    b.innerHTML = (k==="cin"?"Cin":k.toUpperCase())+" = <b>"+faState[k]+"</b>";
+  });
+  const sum=v[FA.output_map.sum], cout=v[FA.output_map.cout];
+  document.getElementById("faRead").innerHTML = curLang==="zh"
+    ? "<b>"+faState.a+" + "+faState.b+" + "+faState.cin+" = "+cout+sum+"₂</b> —— 三个输入,两位的答案。"
+    : "<b>"+faState.a+" + "+faState.b+" + "+faState.cin+" = "+cout+sum+"₂</b> — three bits in, a two-bit answer.";
+}
+haD = buildDiagram(document.getElementById("haSvg"), HA, HA_LAYOUT, haState, haSync);
+faD = buildDiagram(document.getElementById("faSvg"), FA, FA_LAYOUT, faState, faSync);
+document.querySelectorAll("[data-hatog]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.hatog; haState[k]=haState[k]?0:1; haSync();}));
+document.querySelectorAll("[data-fatog]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.fatog; faState[k]=faState[k]?0:1; faSync();}));
+/* Step 1: single NAND gate */
+const nandState = {a:0,b:0};
+function nandSync(){
+  const o = (nandState.a && nandState.b) ? 0 : 1;
+  const svg = document.getElementById("nandSvg");
+  svg.querySelectorAll(".wire").forEach(w=>{
+    const k=w.dataset.net; const val = k==="o"?o:nandState[k];
+    w.classList.toggle("hot", !!val);
+  });
+  svg.querySelectorAll("[data-val]").forEach(t=>{
+    const k=t.dataset.val; const val = k==="o"?o:nandState[k];
+    t.textContent = val; t.classList.toggle("hot", !!val);
+  });
+  svg.querySelectorAll("[data-in]").forEach(c=>c.classList.toggle("hot", !!nandState[c.dataset.in]));
+  svg.querySelector("[data-lamp]").classList.toggle("hot", !!o);
+  document.getElementById("nandGate").querySelector("path").style.stroke = o ? "var(--gold)" : "#45434e";
+  document.getElementById("nandBubble").style.stroke = o ? "var(--gold)" : "#45434e";
+  document.querySelectorAll("[data-tog]").forEach(b=>{
+    const k=b.dataset.tog; b.classList.toggle("on",!!nandState[k]);
+    b.innerHTML = k.toUpperCase()+" = <b>"+nandState[k]+"</b>";
+  });
+  document.querySelectorAll("#idea tr[data-row]").forEach(r=>r.classList.toggle("cur", r.dataset.row === ""+nandState.a+nandState.b));
+}
+document.querySelectorAll("[data-tog]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.tog; nandState[k]=nandState[k]?0:1; nandSync();}));
+document.querySelectorAll("#nandSvg [data-in]").forEach(c=>c.addEventListener("click",()=>{const k=c.dataset.in; nandState[k]=nandState[k]?0:1; nandSync();}));
+nandSync(); haSync(); faSync();
+/* Language toggle — same pattern as the main site */
+const setLang = l => {
+  curLang = l;
+  document.querySelectorAll("[data-zh]").forEach(e=>{ if(e.dataset.en===undefined) e.dataset.en=e.innerHTML; e.innerHTML = l==="zh" ? e.dataset.zh : e.dataset.en; });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l));
+  document.documentElement.lang = l==="zh" ? "zh-CN" : "en";
+  haSync(); faSync();
+};
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+if(/zh/i.test(navigator.language||"")) setLang("zh");
+</script>
+</body>
+</html>
