@@ -1,0 +1,309 @@
+{
+ "updated": "2026-12-10T17:43:08+06:00",
+ "entries": [
+  {
+   "date": "2026-12-10",
+   "builder": "mdmosfikur6630-spec",
+   "title": "tapesynth — Zero-server Silicon Compiler, NAND Gate Optimizer, Formal Equivalence Prover & Waveform Simulator for TapeOut Proof of Design",
+   "url": "https://github.com/mdmosfikur6630-spec/tapesynth",
+   "source": "github",
+   "caption": "mdmosfikur6630-spec shipped tapesynth: Zero-server Silicon Compiler, NAND Gate Optimizer, Formal Equivalence Prover & Waveform Simulator fo — https://github.com/mdmosfikur6630-spec/tapesynth"
+  },
+  {
+   "date": "2026-12-10",
+   "builder": "@LatifureMd",
+   "title": "Why I built NANDle 🧩 TapeOut's Proof of Design starts with a single NAND gate. But learning to think in NANDs is hard — truth tables on pape",
+   "url": "https://x.com/LatifureMd/status/2130989847812972695",
+   "source": "x",
+   "caption": "Review: Why I built NANDle 🧩 TapeOut's Proof of Design starts with a single NAND gate. But learning to think in NANDs is hard — truth tables on pape — https://x.com/LatifureMd/status/2130989847812972695"
+  },
+  {
+   "date": "2026-12-10",
+   "builder": "@LatifureMd",
+   "title": "Every chip ever built started with a single NAND gate. So I built NAND Quest — a level-based puzzle game where you forge real logic circuits",
+   "url": "https://x.com/LatifureMd/status/2130984033186422942",
+   "source": "x",
+   "caption": "Review: Every chip ever built started with a single NAND gate. So I built NAND Quest — a level-based puzzle game where you forge real logic circuits — https://x.com/LatifureMd/status/2130984033186422942"
+  },
+  {
+   "date": "2026-12-10",
+   "builder": "@mosfik_eth",
+   "title": "Designing minimal NAND-only circuits for TapeOut Proof of Design by hand is painful. So I built TapeSynth — a zero-server silicon compiler,",
+   "url": "https://x.com/mosfik_eth/status/2130973981549396176",
+   "source": "x",
+   "caption": "Review: Designing minimal NAND-only circuits for TapeOut Proof of Design by hand is painful. So I built TapeSynth — a zero-server silicon compiler,  — https://x.com/mosfik_eth/status/2130973981549396176"
+  },
+  {
+   "date": "2026-12-08",
+   "builder": "fahad3235",
+   "title": "tapeaudit — TapeAudit — proof-of-storage challenge system for TapeRelay nodes",
+   "url": "https://github.com/fahad3235/tapeaudit",
+   "source": "github",
+   "caption": "fahad3235 shipped tapeaudit: TapeAudit — proof-of-storage challenge system for TapeRelay nodes — https://github.com/fahad3235/tapeaudit"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "Sadit143",
+   "title": "tapeout-guide — Unofficial TapeOut community guide by Sazid",
+   "url": "https://github.com/Sadit143/tapeout-guide",
+   "source": "github",
+   "caption": "Sadit143 shipped tapeout-guide: Unofficial TapeOut community guide by Sazid — https://github.com/Sadit143/tapeout-guide"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "KAMEVETRICS",
+   "title": "flusso-tapeout — Flusso: content you can audit. Publisher rules as TapeOut circuits on X Layer, with DeWEB receipts.",
+   "url": "https://github.com/KAMEVETRICS/flusso-tapeout",
+   "source": "github",
+   "caption": "KAMEVETRICS shipped flusso-tapeout: Flusso: content you can audit. Publisher rules as TapeOut circuits on X Layer, with DeWEB receipts. — https://github.com/KAMEVETRICS/flusso-tapeout"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "Sleepless1234",
+   "title": "mandateguard-tapeout",
+   "url": "https://github.com/Sleepless1234/mandateguard-tapeout",
+   "source": "github",
+   "caption": "Sleepless1234 shipped mandateguard-tapeout — https://github.com/Sleepless1234/mandateguard-tapeout"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "mdmosfikur6630-spec",
+   "title": "tapeindex — Decentralized full-text search engine & verifiable trust registry for TapeOut DeWEB (tape://), powered by TapeDB",
+   "url": "https://github.com/mdmosfikur6630-spec/tapeindex",
+   "source": "github",
+   "caption": "mdmosfikur6630-spec shipped tapeindex: Decentralized full-text search engine & verifiable trust registry for TapeOut DeWEB (tape://), power — https://github.com/mdmosfikur6630-spec/tapeindex"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "spongemochi",
+   "title": "tapetape-bot-sdk",
+   "url": "https://github.com/spongemochi/tapetape-bot-sdk",
+   "source": "github",
+   "caption": "spongemochi shipped tapetape-bot-sdk — https://github.com/spongemochi/tapetape-bot-sdk"
+  },
+  {
+   "date": "2026-12-07",
+   "builder": "BruceLanLan",
+   "title": "tapeout-pq-evidence — TapeOut post-quantum experiment data / TapeOut 抗量子实验数据: a hash-signature (WOTS+C) account tapes out through the unchanged TapeOut processo",
+   "url": "https://github.com/BruceLanLan/tapeout-pq-evidence",
+   "source": "github",
+   "caption": "BruceLanLan shipped tapeout-pq-evidence: TapeOut post-quantum experiment data / TapeOut 抗量子实验数据: a hash-signature (WOTS+C) account tapes out  — https://github.com/BruceLanLan/tapeout-pq-evidence"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "kenter1643",
+   "title": "tapeout-video — TapeOut 主持人视频生成器：早报原文 / 剧本一键出竖屏视频（配音、字幕、建设者卡片）",
+   "url": "https://github.com/kenter1643/tapeout-video",
+   "source": "github",
+   "caption": "kenter1643 shipped tapeout-video: TapeOut 主持人视频生成器：早报原文 / 剧本一键出竖屏视频（配音、字幕、建设者卡片） — https://github.com/kenter1643/tapeout-video"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "towfikul",
+   "title": "tapeout-devkit — NANDscript compiler and circuit testbench for TapeOut — write circuits as code, compile to on-chain netlists, test before you tape out.",
+   "url": "https://github.com/towfikul/tapeout-devkit",
+   "source": "github",
+   "caption": "towfikul shipped tapeout-devkit: NANDscript compiler and circuit testbench for TapeOut — write circuits as code, compile to on-chain  — https://github.com/towfikul/tapeout-devkit"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "xianshishiyitouzhu-blip",
+   "title": "tapebench — Zero-dependency TapeOut X Layer Circuit Studio, TAP-02 On-Chain Parity Certifier, Gate Optimizer & DeWEB (*.2.*.tape) Verifier",
+   "url": "https://github.com/xianshishiyitouzhu-blip/tapebench",
+   "source": "github",
+   "caption": "xianshishiyitouzhu-blip shipped tapebench: Zero-dependency TapeOut X Layer Circuit Studio, TAP-02 On-Chain Parity Certifier, Gate Optimizer & D — https://github.com/xianshishiyitouzhu-blip/tapebench"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "towfikul",
+   "title": "who-sits-where — The TapeOut ecosystem seating chart — 35 Foundation seats, 75 named affiliates, 62 live badges, and one open door.",
+   "url": "https://github.com/towfikul/who-sits-where",
+   "source": "github",
+   "caption": "towfikul shipped who-sits-where: The TapeOut ecosystem seating chart — 35 Foundation seats, 75 named affiliates, 62 live badges, and  — https://github.com/towfikul/who-sits-where"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "Im-2",
+   "title": "gadgetpass — A warranty the seller can't rewrite, for used phones, laptops and tablets. Deposit-backed, ruled by a TapeOut circuit on X Layer.",
+   "url": "https://github.com/Im-2/gadgetpass",
+   "source": "github",
+   "caption": "Im-2 shipped gadgetpass: A warranty the seller can't rewrite, for used phones, laptops and tablets. Deposit-backed, ruled by  — https://github.com/Im-2/gadgetpass"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "mdmosfikur6630-spec",
+   "title": "gateray — Hardware reverse-engineering decompiler, Boolean-influence Trojan scanner, and LATCH trap-state auditor for TapeOut TAP-02 on-chain circuits",
+   "url": "https://github.com/mdmosfikur6630-spec/gateray",
+   "source": "github",
+   "caption": "mdmosfikur6630-spec shipped gateray: Hardware reverse-engineering decompiler, Boolean-influence Trojan scanner, and LATCH trap-state audi — https://github.com/mdmosfikur6630-spec/gateray"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "Sakurc",
+   "title": "tapeout-xray-liquid-glass — Liquid-glass draft redesign of TapeOut X-Ray (read-only verifier for TapeOut on X Layer)",
+   "url": "https://github.com/Sakurc/tapeout-xray-liquid-glass",
+   "source": "github",
+   "caption": "Sakurc shipped tapeout-xray-liquid-glass: Liquid-glass draft redesign of TapeOut X-Ray (read-only verifier for TapeOut on X Layer) — https://github.com/Sakurc/tapeout-xray-liquid-glass"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "yungkaaii",
+   "title": "tapeout-ecosystem-directory",
+   "url": "https://github.com/yungkaaii/tapeout-ecosystem-directory",
+   "source": "github",
+   "caption": "yungkaaii shipped tapeout-ecosystem-directory — https://github.com/yungkaaii/tapeout-ecosystem-directory"
+  },
+  {
+   "date": "2026-12-06",
+   "builder": "BruceLanLan",
+   "title": "tapeapi TapeAPI 4.0.0",
+   "url": "https://github.com/BruceLanLan/tapeapi/releases/tag/v4.0.0",
+   "source": "github",
+   "caption": "BruceLanLan released tapeapi TapeAPI 4.0.0 — https://github.com/BruceLanLan/tapeapi/releases/tag/v4.0.0"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "spongemochi",
+   "title": "awesome-tapeout",
+   "url": "https://github.com/spongemochi/awesome-tapeout",
+   "source": "github",
+   "caption": "spongemochi shipped awesome-tapeout — https://github.com/spongemochi/awesome-tapeout"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "Beltran12138",
+   "title": "tapeout-pe — A NAND/LATCH multiply-accumulate PE taped out to X Layer (TAP-02), with a Solidity contract that reuses the on-chain circuits as hardware. Verified",
+   "url": "https://github.com/Beltran12138/tapeout-pe",
+   "source": "github",
+   "caption": "Beltran12138 shipped tapeout-pe: A NAND/LATCH multiply-accumulate PE taped out to X Layer (TAP-02), with a Solidity contract that reu — https://github.com/Beltran12138/tapeout-pe"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "yungkaaii",
+   "title": "tapeout-quiz",
+   "url": "https://github.com/yungkaaii/tapeout-quiz",
+   "source": "github",
+   "caption": "yungkaaii shipped tapeout-quiz — https://github.com/yungkaaii/tapeout-quiz"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "0xdegengod",
+   "title": "tapeguard-xlayer — Open-source TapeOut/X Layer circuit and DeWEB integrity monitor with live policy checks.",
+   "url": "https://github.com/0xdegengod/tapeguard-xlayer",
+   "source": "github",
+   "caption": "0xdegengod shipped tapeguard-xlayer: Open-source TapeOut/X Layer circuit and DeWEB integrity monitor with live policy checks. — https://github.com/0xdegengod/tapeguard-xlayer"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "17291856",
+   "title": "xlayer-tapeforge — Zero-dependency X Layer TapeOut DeWEB verifier, SPEC §8 purity auditor, and 24KB chunk publishing studio.",
+   "url": "https://github.com/17291856/xlayer-tapeforge",
+   "source": "github",
+   "caption": "17291856 shipped xlayer-tapeforge: Zero-dependency X Layer TapeOut DeWEB verifier, SPEC §8 purity auditor, and 24KB chunk publishing st — https://github.com/17291856/xlayer-tapeforge"
+  },
+  {
+   "date": "2026-12-05",
+   "builder": "spongemochi",
+   "title": "awesome-tapeout tapeout skill v0.1.0",
+   "url": "https://github.com/spongemochi/awesome-tapeout/releases/tag/skill-v0.1.0",
+   "source": "github",
+   "caption": "spongemochi released awesome-tapeout tapeout skill v0.1.0 — https://github.com/spongemochi/awesome-tapeout/releases/tag/skill-v0.1.0"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "mulaidariawal2405-svg",
+   "title": "tapeout-lens — TapeOut Lens - On-chain circuit intelligence for X Layer. Browse 485 TapeOut processors, resolve circuits, and run the live ViperX risk-circuit s",
+   "url": "https://github.com/mulaidariawal2405-svg/tapeout-lens",
+   "source": "github",
+   "caption": "mulaidariawal2405-svg shipped tapeout-lens: TapeOut Lens - On-chain circuit intelligence for X Layer. Browse 485 TapeOut processors, resolve cir — https://github.com/mulaidariawal2405-svg/tapeout-lens"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "Sakurc",
+   "title": "tapeout-xray — TapeOut X-Ray — read-only circuit/processor verification & analytics dashboard for TapeOut on X Layer (OKX Build X / TapeOut Accelerate hackathon",
+   "url": "https://github.com/Sakurc/tapeout-xray",
+   "source": "github",
+   "caption": "Sakurc shipped tapeout-xray: TapeOut X-Ray — read-only circuit/processor verification & analytics dashboard for TapeOut on X Laye — https://github.com/Sakurc/tapeout-xray"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "novus77",
+   "title": "taperelay-lab — TapeRelay community application lab, with an animated file transfer explainer and TapeDrop.",
+   "url": "https://github.com/novus77/taperelay-lab",
+   "source": "github",
+   "caption": "novus77 shipped taperelay-lab: TapeRelay community application lab, with an animated file transfer explainer and TapeDrop. — https://github.com/novus77/taperelay-lab"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "mdmosfikur6630-spec",
+   "title": "tapedb — Verifiable, local-first decentralized database & backendless write layer for TapeOut DeWEB & TapeRelay",
+   "url": "https://github.com/mdmosfikur6630-spec/tapedb",
+   "source": "github",
+   "caption": "mdmosfikur6630-spec shipped tapedb: Verifiable, local-first decentralized database & backendless write layer for TapeOut DeWEB & TapeRel — https://github.com/mdmosfikur6630-spec/tapedb"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "novus77",
+   "title": "tapedrop — A verified TapeRelay download example with PDF preview, replica failover, and offline tests.",
+   "url": "https://github.com/novus77/tapedrop",
+   "source": "github",
+   "caption": "novus77 shipped tapedrop: A verified TapeRelay download example with PDF preview, replica failover, and offline tests. — https://github.com/novus77/tapedrop"
+  },
+  {
+   "date": "2026-12-04",
+   "builder": "beaaan",
+   "title": "tapeforge-xlayer — TapeForge Studio — TAP-02 HDL-to-NAND Circuit Compiler, Formal Proof-of-Design Equivalence Verifier, Live X Layer Hardware Debugger & DeWEB .",
+   "url": "https://github.com/beaaan/tapeforge-xlayer",
+   "source": "github",
+   "caption": "beaaan shipped tapeforge-xlayer: TapeForge Studio — TAP-02 HDL-to-NAND Circuit Compiler, Formal Proof-of-Design Equivalence Verifier, — https://github.com/beaaan/tapeforge-xlayer"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "luxedigitalnest",
+   "title": "tapeout-inspector — Read-only X Layer TapeOut registry inspection and pinned-block evidence export",
+   "url": "https://github.com/luxedigitalnest/tapeout-inspector",
+   "source": "github",
+   "caption": "luxedigitalnest shipped tapeout-inspector: Read-only X Layer TapeOut registry inspection and pinned-block evidence export — https://github.com/luxedigitalnest/tapeout-inspector"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "yungkaaii",
+   "title": "bem-tapeout",
+   "url": "https://github.com/yungkaaii/bem-tapeout",
+   "source": "github",
+   "caption": "yungkaaii shipped bem-tapeout — https://github.com/yungkaaii/bem-tapeout"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "spongemochi",
+   "title": "taperelay-community-examples",
+   "url": "https://github.com/spongemochi/taperelay-community-examples",
+   "source": "github",
+   "caption": "spongemochi shipped taperelay-community-examples — https://github.com/spongemochi/taperelay-community-examples"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "moudybk1",
+   "title": "etch — Immortal proof of origin for physical goods on X Layer: DeWEB passport, TapeOut circuit, gasless claims",
+   "url": "https://github.com/moudybk1/etch",
+   "source": "github",
+   "caption": "moudybk1 shipped etch: Immortal proof of origin for physical goods on X Layer: DeWEB passport, TapeOut circuit, gasless cla — https://github.com/moudybk1/etch"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "AdminNull0",
+   "title": "tapeshop-xlayer — TapeShop — 1-click builder, TapeKit-compliant SHA-256 compiler, and non-custodial OKB checkout (1.5% fee) for serverless mini-shops on X Layer",
+   "url": "https://github.com/AdminNull0/tapeshop-xlayer",
+   "source": "github",
+   "caption": "AdminNull0 shipped tapeshop-xlayer: TapeShop — 1-click builder, TapeKit-compliant SHA-256 compiler, and non-custodial OKB checkout (1.5% — https://github.com/AdminNull0/tapeshop-xlayer"
+  },
+  {
+   "date": "2026-12-03",
+   "builder": "@sumit121020",
+   "title": "Built TapeWatch for the OKX X Layer Build X Series — TapeOut Accelerate. Read-only TapeOut circuit monitoring on X Layer: inspect circuits,",
+   "url": "https://x.com/sumit121020/status/2128390933876281355",
+   "source": "x",
+   "caption": "Review: Built TapeWatch for the OKX X Layer Build X Series — TapeOut Accelerate. Read-only TapeOut circuit monitoring on X Layer: inspect circuits,  — https://x.com/sumit121020/status/2128390933876281355"
+  }
+ ]
+}

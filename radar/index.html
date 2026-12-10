@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Radar — This Week's Builder Works · Who Sits Where</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230C0C0F' stroke='%23E9B84D' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='%23E9B84D'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0C0C0F">
+<meta name="description" content="This week's TapeOut builder works — gathered weekly so reviews take minutes, not hours. More reviews is the goal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0C0C0F;--bg2:#131318;--ink:#EDEAE2;--dim:#9A968C;--gold:#E9B84D;--gold2:#8a6a24;--line:#26252b;--green:#4ade80;--red:#f87171;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,12,15,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none;scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);flex:none}
+.nav a:hover{color:var(--ink);text-decoration:none}
+.nav a.on{background:var(--gold);color:#0C0C0F;font-weight:700}
+header{border-bottom:1px solid var(--line);padding:44px 0 30px}
+h1{font-stretch:115%;line-height:1.05;font-size:clamp(40px,6.5vw,72px);font-weight:800;color:var(--gold);margin:0}
+header p.sub{font-size:clamp(16px,1.6vw,19px);margin:16px 0 24px;max-width:62ch;color:var(--ink)}
+.lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--gold2);border-radius:99px;padding:3px;margin-bottom:22px;font-size:14px}
+.lang span{color:var(--gold2)}
+.lang button{font:inherit;background:none;border:0;color:var(--dim);padding:6px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#0C0C0F;font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats span{border:1px solid var(--gold2);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.stats b{color:var(--gold)}
+main{padding:28px 0 60px}
+.day{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px}
+.day h2{font-size:20px;font-weight:800;color:var(--gold);margin:0}
+.day i{font-style:normal;color:var(--dim);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.builder{font-weight:700;color:var(--ink)}
+.chip{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--gold2);color:var(--gold);border-radius:99px;padding:2px 10px}
+.chip.x{border-color:#3a4a5a;color:#9fc3e8}
+.chip.alive{border-color:#2c5a3c;color:var(--green)}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.card h3 a{color:var(--ink)}
+.card h3 a:hover{color:var(--gold)}
+.cap{font-size:13px;color:var(--dim);overflow-wrap:anywhere;flex:1}
+.copy{align-self:flex-start;font:inherit;font-size:13.5px;font-weight:700;background:none;border:1px solid var(--gold2);color:var(--gold);border-radius:99px;padding:7px 16px;cursor:pointer;min-height:36px}
+.copy:hover{background:var(--gold);color:#0C0C0F}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:13.5px}
+.empty{color:var(--dim);padding:30px 0}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="../" data-zh="座位表">Seating chart</a><a href="../guide/" data-zh="电路指南">Circuit guide</a><a href="../alive/" data-zh="存活监测">Alive</a><a href="./" class="on" data-zh="评审雷达">Radar</a>
+</div></nav>
+<header><div class="wrap">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
+<h1 data-zh="评审雷达">REVIEW RADAR</h1>
+<p class="sub" data-zh="本周的建设者作品——汇集于此，让评审只需几分钟。">This week's builder works — gathered so reviews take minutes, not hours.</p>
+<div class="stats">
+<span><b id="st-works">–</b> <i data-zh="件本周作品" style="font-style:normal">works this week</i></span>
+<span><b id="st-builders">–</b> <i data-zh="位建设者" style="font-style:normal">builders</i></span>
+<span><i data-zh="更新于" style="font-style:normal">last updated</i> <b id="st-updated">–</b></span>
+</div>
+</div></header>
+<main><div class="wrap">
+<div id="feed"><p class="empty" data-zh="读取雷达中…">Loading the radar…</p></div>
+</div></main>
+<footer><div class="wrap">
+<span data-zh="每周汇集 · 更多评审就是目标 · @towfikulislam13 制作">Gathered weekly · more reviews is the goal · by @towfikulislam13</span>
+</div></footer>
+<script>
+let curLang="en", ENTRIES=[], UPDATED="";
+const T={
+ en:{copy:"Copy caption",copied:"Copied ✓",works:"works",none:"Nothing on the radar yet.",
+     src:{github:"GitHub",x:"X post",alive:"DeWEB"}},
+ zh:{copy:"复制文案",copied:"已复制 ✓",works:"件作品",none:"雷达上还没有东西。",
+     src:{github:"GitHub",x:"X 帖子",alive:"DeWEB"}}
+};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  const t=T[curLang];
+  const weekAgo=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  const week=ENTRIES.filter(e=>e.date>=weekAgo);
+  document.getElementById("st-works").textContent=week.length;
+  document.getElementById("st-builders").textContent=new Set(week.map(e=>e.builder)).size;
+  document.getElementById("st-updated").textContent=(UPDATED||"").slice(0,10)||"–";
+  const byDay={};
+  for(const e of ENTRIES)(byDay[e.date]??=[]).push(e);
+  const days=Object.keys(byDay).sort().reverse();
+  document.getElementById("feed").innerHTML=days.length?days.map(d=>`
+    <div class="day"><h2>${esc(d)}</h2><i>${byDay[d].length} ${t.works}</i></div>
+    <div class="grid">${byDay[d].map(e=>`
+      <article class="card">
+        <div class="top"><span class="builder">${esc(e.builder)}</span><span class="chip ${esc(e.source)}">${esc(t.src[e.source]||e.source)}</span></div>
+        <h3><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3>
+        <p class="cap">${esc(e.caption)}</p>
+        <button type="button" class="copy" data-cap="${esc(e.caption)}">${t.copy}</button>
+      </article>`).join("")}</div>`).join("")
+    :`<p class="empty">${t.none}</p>`;
+  document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+    const txt=b.dataset.cap;
+    try{await navigator.clipboard.writeText(txt);}
+    catch(_){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
+    const old=b.textContent;b.textContent=t.copied;setTimeout(()=>b.textContent=old,1600);
+  }));
+}
+const setLang=l=>{
+  curLang=l;
+  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=l==="zh"?e.dataset.zh:e.dataset.en;});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.documentElement.lang=l==="zh"?"zh-CN":"en";
+  if(ENTRIES.length)render();
+};
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+fetch("../data/radar.json").then(r=>r.json()).then(d=>{
+  ENTRIES=d.entries||[];UPDATED=d.updated||"";render();
+}).catch(()=>{document.getElementById("feed").innerHTML='<p class="empty">Could not load the radar.</p>';});
+if(/zh/i.test(navigator.language||""))setLang("zh");
+</script>
+</body>
+</html>
