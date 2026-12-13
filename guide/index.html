@@ -44,6 +44,7 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:46ch}
 .nav a{white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--dim);flex:none}
 .nav a:hover{color:var(--ink)}
 .nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.nav .wrap{flex-wrap:wrap;overflow-x:visible}.nav a{padding:7px 11px}}
 .step{border-top:1px solid var(--line)}
 .stepno{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:14px;margin:0 0 10px}
 .step h2{margin-bottom:14px}
@@ -90,7 +91,7 @@ footer a{color:var(--gold);overflow-wrap:anywhere}
 </head>
 <body>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-<a href="../" data-zh="座位表">Seating chart</a><a href="#idea" data-zh="想法">The idea</a><a href="#write" data-zh="写下它">Write it</a><a href="#watch" data-zh="看它思考">Watch it think</a><a href="#netlist" data-zh="网表">The netlist</a><a href="#turn" data-zh="轮到你了">Your turn</a>
+<a href="../" data-zh="座位表">Seating chart</a><a href="#idea" data-zh="想法">The idea</a><a href="#write" data-zh="写下它">Write it</a><a href="#watch" data-zh="看它思考">Watch it think</a><a href="#netlist" data-zh="网表">The netlist</a><a href="#turn" data-zh="轮到你了">Your turn</a><a href="../alive/" data-zh="存活监测">Alive</a><a href="../radar/" data-zh="评审雷达">Radar</a>
 </div></nav>
 <header class="band circ">
   <div class="wrap">

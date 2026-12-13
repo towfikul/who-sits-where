@@ -65,9 +65,10 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .nav a:hover{color:var(--ink)}
 .nav a.on{background:var(--gold);color:#0C0C0F;font-weight:700}
 .nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.nav .wrap{flex-wrap:wrap;overflow-x:visible}.nav a{padding:7px 11px}}
 </style>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-<a href="#builder" data-zh="建造者">Builder</a><a href="#foundation" data-zh="基金会">Foundation</a><a href="#ladder" data-zh="阶梯">Ladder</a><a href="#how-to-take-a-chair" data-zh="如何获得席位">Take a chair</a><a href="#built-by" data-zh="建造者作品">Built by</a><a href="guide/" data-zh="电路指南">Circuit guide</a><a href="alive/" data-zh="存活监测">Alive</a><a href="radar/" data-zh="评审雷达">Radar</a>
+<a href="./" class="on" data-zh="座位表">Seating chart</a><a href="#builder" data-zh="建造者">Builder</a><a href="#foundation" data-zh="基金会">Foundation</a><a href="#ladder" data-zh="阶梯">Ladder</a><a href="#how-to-take-a-chair" data-zh="如何获得席位">Take a chair</a><a href="#built-by" data-zh="建造者作品">Built by</a><a href="guide/" data-zh="电路指南">Circuit guide</a><a href="alive/" data-zh="存活监测">Alive</a><a href="radar/" data-zh="评审雷达">Radar</a>
 </div></nav>
 <header class="band circ">
   <div class="wrap">
@@ -75,9 +76,9 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
       <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><span>|</span><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
       <h1 data-zh="谁坐在哪里">WHO SITS WHERE</h1>
       <p class="sub" data-zh="TapeOut 由一个人建造,不受任何人统治,由一个自己安排座位的社区承载。这就是座位表。">TapeOut is built by one man, governed by nobody, and carried by a community that seats its own. This is the seating chart.</p>
-      <div class="stats"><span data-zh="&lt;b&gt;35&lt;/b&gt; 个基金会席位"><b>35</b> Foundation seats</span><span data-zh="&lt;b&gt;75&lt;/b&gt; 位具名附属账号"><b>75</b> named affiliates</span><span data-zh="&lt;b&gt;62&lt;/b&gt; 枚有效附属徽章"><b>62</b> live affiliate badges</span><span data-zh="第三批 &lt;b&gt;开放申请&lt;/b&gt;">Batch 3 <b>open</b></span></div>
+      <div class="stats"><span data-zh="&lt;b&gt;35&lt;/b&gt; 个基金会席位"><b>35</b> Foundation seats</span><span data-zh="&lt;b&gt;75&lt;/b&gt; 位具名附属账号"><b>75</b> named affiliates</span><span data-zh="&lt;b&gt;62&lt;/b&gt; 枚有效附属徽章"><b>62</b> live affiliate badges</span><span data-zh="第三批 &lt;b&gt;开放申请&lt;/b&gt;">Batch 3 <b>open</b></span><span><b id="live-alive">–</b> <i data-zh="个站点存活" style="font-style:normal">sites alive</i></span><span><b id="live-works">–</b> <i data-zh="件本周作品" style="font-style:normal">works this week</i></span></div>
       <a class="share" id="share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span data-zh="分享到 X">Share on X</span></a>
-      <p style="color:var(--dim);font-size:13px;margin:14px 0 0" data-zh="徽章数据核实于 2026年12月6日。">Badge data verified 6 Dec 2026.</p>
+      <p style="color:var(--dim);font-size:13px;margin:14px 0 0" data-zh="徽章数据核实于 2026年12月13日。">Badge data verified 13 Dec 2026.</p>
     </div>
     <svg class="hall" id="hall" viewBox="0 0 600 380" role="img" aria-label="Diagram: one builder on stage, 35 Foundation seats in arcs facing him"></svg>
   </div>
@@ -195,6 +196,8 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 .nb{color:var(--dim);font-size:14px;margin-top:12px;max-width:80ch}
 .jump{font:inherit;font-size:14px;font-weight:700;color:var(--gold);background:none;border:1px solid var(--gold2);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
 .jump[hidden]{display:none}
+.btoggle{display:none}
+@media(max-width:640px){.btoggle{display:inline-block;font:inherit;font-size:14px;font-weight:700;color:var(--gold);background:none;border:1px solid var(--gold2);border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}.batch:not(.open) .chips,.batch:not(.open) .nb{display:none}}
 </style>
 <section class="band ladder" id="ladder">
   <div class="wrap">
@@ -232,6 +235,7 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
     <div class="alert"><a class="gbtn" href="https://tally.so/r/4aBVkb" target="_blank" rel="noopener"><span data-zh="申请第三批">Apply for Batch 3</span></a><a class="gbtn ghost" href="https://x.com/TapeOutWorld" target="_blank" rel="noopener"><span data-zh="关注官方 @TapeOutWorld">Follow the official @TapeOutWorld</span></a></div>
     <p class="anote" data-zh="申请已于 2026 年 11 月 9 日开放 — 本页将持续跟踪本批。">Applications opened 9 Nov 2026 — this page tracks the batch from here.</p>
     <div class="log"><h3 data-zh="更新记录">What changed</h3><ul>
+      <li data-zh="&lt;b&gt;2026年12月13日&lt;/b&gt; — 徽章数据已在 X 上重新核实(92 个账号);数字不变。导航、移动端菜单与存活/评审数据已更新。"><b>13 Dec 2026</b> — Badge data re-verified on X (92 accounts); numbers unchanged. Nav, mobile menu and Alive/Radar data refreshed.</li>
       <li data-zh="&lt;b&gt;2026年12月7日&lt;/b&gt; — 新增第三批公告：申请开放，18 个名额，按活跃天数排名。"><b>7 Dec 2026</b> — Batch 3 announcement added: applications open, 18 spots, ranked by active days.</li>
        <li data-zh="&lt;b&gt;2026年12月7日&lt;/b&gt; — 新增筛选、个人卡片、席位卡和中文版。"><b>7 Dec 2026</b> — Added filters, profile cards, seat cards and 中文.</li>
       <li data-zh="&lt;b&gt;2026年12月6日&lt;/b&gt; — 网站上线;徽章数据已在 X 上核实。"><b>6 Dec 2026</b> — Site launched; badge data verified on X.</li>
@@ -281,7 +285,7 @@ header p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:40ch}
 </style>
 <section class="band by" id="built-by">
   <div class="wrap">
-    <a class="av" href="https://x.com/towfikulislam13" aria-label="towfikulislam13 on X"><b>TO</b><img src="assets/towfikulislam13.jpg" alt=""></a>
+    <a class="av" href="https://x.com/towfikulislam13" aria-label="towfikulislam13 on X"><b>TO</b><img src="assets/towfikulislam13.jpg" alt="@towfikulislam13"></a>
     <div>
       <div class="lab" data-zh="建造者作品">BUILT BY</div>
       <a class="who" href="https://x.com/towfikulislam13">@towfikulislam13</a>
@@ -366,7 +370,7 @@ const GZ={"Governance Council": "治理委员会", "Special Advisors": "特别�
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini=h=>h==="AIBTCTAP"?"AI":(h.replace(/^0x/i,"").replace(/[^a-z0-9]/gi,"").slice(0,2)||h.slice(0,2)).toUpperCase();
 const NOIMG=new Set(["AIBTCTAP","kabuild2025"]);
-const av=(h,photo)=>`<span class="av"><b>${esc(ini(h))}</b>${photo&&!NOIMG.has(h)?`<img src="assets/${esc(h)}.jpg" alt="" loading="lazy">`:""}</span>`;
+const av=(h,photo)=>`<span class="av"><b>${esc(ini(h))}</b>${photo&&!NOIMG.has(h)?`<img src="assets/${esc(h)}.jpg" alt="@${esc(h)}" loading="lazy">`:""}</span>`;
 const person=(h,dot)=>`<a class="p" href="https://x.com/${esc(h)}">${av(h,true)}<span>${esc(h)}${dot&&FB.has(h)?'<i class="bd" title="Carries the live TapeOut badge" aria-label="badged"></i>':""}<br><span class="h">@${esc(h)}</span></span></a>`;
 const fset=new Set(G.flatMap(g=>g[1]));
 
@@ -433,6 +437,16 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
 document.querySelectorAll(".btabs button").forEach(b=>b.addEventListener("click",()=>setTab(+b.dataset.bt)));
 apply();
 
+/* mobile batch show/hide */
+blocks.forEach(b=>{const hd=b.querySelector("header");if(!hd)return;const btn=document.createElement("button");btn.type="button";btn.className="btoggle";btn.setAttribute("aria-expanded","false");
+ const sync=()=>{btn.textContent=b.classList.contains("open")?(zh()?"收起名单":"Hide list"):(zh()?"查看名单":"Show list");btn.setAttribute("aria-expanded",b.classList.contains("open"))};
+ btn.addEventListener("click",()=>{b.classList.toggle("open");sync()});hd.appendChild(btn);b._syncToggle=sync;sync()});
+q.addEventListener("input",()=>{if(q.value.trim())blocks.forEach(b=>{b.classList.add("open");if(b._syncToggle)b._syncToggle()})});
+/* live numbers: alive sites + works this week, read from the data files */
+fetch("data/liveness.json").then(r=>r.json()).then(d=>{const days=Object.keys(d.days||{}).filter(k=>!d.days[k].invalid).sort();const last=days[days.length-1];
+ if(last)document.getElementById("live-alive").textContent=Object.values(d.days[last].sites).filter(s=>s.status==="alive").length}).catch(()=>{});
+fetch("data/radar.json").then(r=>r.json()).then(d=>{const cut=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+ document.getElementById("live-works").textContent=(d.entries||[]).filter(e=>e.date>=cut).length}).catch(()=>{});
 /* profile card */
 const card=document.getElementById("card"),cin=card.querySelector(".in");let lastFocus=null;
 const openCard=h=>{card.classList.remove("wide");const o=info.get(h),[bk,bt]=badge(h);
@@ -448,9 +462,9 @@ document.querySelectorAll(".builder .av, .builder h2 a").forEach(a=>a.addEventLi
 
 /* nav highlight */
 const navA=[...document.querySelectorAll(".nav a")];let curSec="";
-var navSync=()=>navA.forEach(a=>{const id=a.getAttribute("href").slice(1);a.classList.toggle("on",id===curSec)});
+var navSync=()=>navA.forEach(a=>{const hr=a.getAttribute("href");if(hr.startsWith("#"))a.classList.toggle("on",hr.slice(1)===curSec)});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){curSec=en.target.id;navSync()}}),{rootMargin:"-45% 0px -50% 0px"});
-new Set(navA.map(a=>a.getAttribute("href"))).forEach(hr=>{const t=document.querySelector(hr);if(t)io.observe(t)});
+new Set(navA.map(a=>a.getAttribute("href")).filter(hr=>hr.startsWith("#"))).forEach(hr=>{const t=document.querySelector(hr);if(t)io.observe(t)});
 navA.forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")!=="#ladder")return;e.preventDefault();setTab(a.dataset.bt==="3"?3:(BT===3?1:BT));
  const tb=document.querySelector(a.dataset.bt==="3"?".btabs":"#ladder");tb.scrollIntoView({behavior:"smooth",block:a.dataset.bt==="3"?"center":"start"})}));
 
@@ -512,7 +526,7 @@ document.getElementById("share").href="https://twitter.com/intent/tweet?text="+e
 const setLang=(l,save=true)=>{L=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";
  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=l==="zh"?e.dataset.zh:e.dataset.en});
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
- q.placeholder=l==="zh"?"查找账号…":"Find a handle…";q.dispatchEvent(new Event("input"));
+ q.placeholder=l==="zh"?"查找账号…":"Find a handle…";q.dispatchEvent(new Event("input"));blocks.forEach(b=>{if(b._syncToggle)b._syncToggle()});
  if(save)try{localStorage.setItem("wsw-lang",l)}catch(e){}};
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 let pref=null;try{pref=localStorage.getItem("wsw-lang")}catch(e){}
