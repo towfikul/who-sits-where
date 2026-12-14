@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Queue — TapeOut</title>
+<style>
+:root{--bg:#0C0C0F;--bg2:#131318;--ink:#EDEAE2;--dim:#9A968C;--gold:#E9B84D;--gold2:#8a6a24;--line:#26252b;--red:#e06c5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:36px 20px 60px}
+h1{color:var(--gold);font-size:50px;margin:0;letter-spacing:.01em}
+.sub{color:var(--dim);font-size:18px;margin:8px 0}
+.badge{display:inline-block;border:1px dashed var(--gold);color:var(--gold);border-radius:99px;padding:4px 14px;font-size:13px;letter-spacing:.1em}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:160px}
+.stat b{font-size:34px;color:var(--gold);display:block;line-height:1.1}
+.stat span{color:var(--dim);font-size:14px}
+.digest{background:linear-gradient(90deg,#1a170e,#131318);border:1px solid var(--gold2);border-radius:14px;padding:14px 20px;font-size:17px;margin-bottom:28px}
+.digest b{color:var(--gold)}
+h2{font-size:26px;margin:34px 0 14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.card.approved{border-color:var(--gold)}
+.card.farm{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.handle{font-weight:700;font-size:18px}
+.time{color:var(--dim);font-size:14px}
+.title{margin:6px 0;color:var(--ink)}
+a{color:var(--gold);word-break:break-all}
+.tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;margin:8px 6px 0 0}
+.tag.reason{border-color:#4a322c;color:var(--red)}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:99px;padding:9px 20px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.approve{background:var(--gold);color:#0C0C0F;border-color:var(--gold)}
+button.farmbtn{color:var(--red)}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+input,select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--gold2);border-radius:10px;padding:11px 14px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}h1{font-size:38px}}
+details{margin-top:10px}summary{cursor:pointer;color:var(--dim);font-size:18px;font-weight:700;padding:8px 0}
+.empty{color:var(--dim);padding:10px 2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tab{padding:7px 16px;font-size:14px}
+.tab.on{background:var(--gold);color:#0C0C0F;border-color:var(--gold)}
+.thumb{position:relative;border-radius:12px;overflow:hidden;margin:12px 0 4px;aspect-ratio:16/9;background:linear-gradient(135deg,#241d0d,#131318 60%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .big{margin-bottom:56px;font-size:30px;font-weight:800;color:var(--gold);letter-spacing:.02em;padding:0 24px;line-height:1.25}
+.thumb .note{position:absolute;bottom:10px;left:0;right:0;color:var(--dim);font-size:13px}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.play span{width:64px;height:64px;border-radius:50%;background:rgba(233,184,77,.92);color:#0C0C0F;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.8);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.catbadge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.8);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+</style></head><body><div class="wrap">
+<h1>REVIEW QUEUE</h1>
+<p class="sub">No more DM flood. Builders submit, boss reviews. 提交作品，老板审核。</p>
+<span class="badge">DEMO — submissions are not saved yet</span>
+
+<div class="stats">
+<div class="stat"><b id="s-waiting">0</b><span>waiting for review</span></div>
+<div class="stat"><b id="s-approved">0</b><span>approved today</span></div>
+<div class="stat"><b id="s-farm">0</b><span>farm filtered</span></div>
+<div class="stat"><b id="s-skipped">0</b><span>skipped</span></div>
+</div>
+<div class="digest" id="digest"></div>
+
+<h2>Submit your work</h2>
+<form id="submit-form">
+<div class="row"><input id="f-handle" placeholder="Your X handle, e.g. @builder" required>
+<select id="f-cat"><option>Video</option><option>Photo</option><option>Article</option><option>Tool</option><option>Site</option><option>Circuit</option></select></div>
+<input id="f-title" placeholder="What did you build?" required>
+<input id="f-link" placeholder="Link to your work (X post / GitHub / DeWEB site)" required>
+<div class="row"><input id="f-thumb" placeholder="Thumbnail image URL (optional — auto from X post)">
+<input id="f-dur" placeholder="Video duration, e.g. 0:45 (video only)"></div>
+<button class="approve" type="submit">Submit to queue</button>
+</form>
+
+<h2>Waiting for boss</h2>
+<div class="tabs" id="tabs"></div>
+<div id="queue"></div>
+
+<h2>Approved 👍</h2>
+<div id="approved"><p class="empty">Nothing approved yet.</p></div>
+
+<details id="filtered-box"><summary id="filtered-summary">Filtered (farm)</summary>
+<div id="filtered"></div></details>
+</div>
+
+<script>
+let nextId=100;
+const state={
+ waiting:[
+  {id:11,handle:"@example_creator",title:"EXAMPLE — video card: boss sees the thumbnail, duration and play button without opening the post",link:"",cat:"Video",dur:"0:45",thumbText:"MY TAPEOUT VIDEO",time:"example"},
+  {id:12,handle:"@example_creator2",title:"EXAMPLE — photo card: the image shows big in the card, boss judges it while scrolling",link:"",cat:"Photo",thumbText:"TAPEOUT POSTER",time:"example"},
+  {id:1,handle:"@mosfik_eth",title:"TapeKit verifies today's bytes match today's on-chain hash — Day 11 exploring TapeOut",link:"https://x.com/mosfik_eth/status/2132300013414076629",cat:"Tool",time:"today · via Radar (X)"},
+  {id:2,handle:"@mdtoukib34567",title:"Fruit fly NAND brain — smell instinct trading, no charts, no indicators",link:"https://x.com/mdtoukib34567/status/2132326788835766587",cat:"Circuit",time:"today · via Radar (X)"},
+  {id:3,handle:"@yeerya",title:"TapeOut 每日生态简报 — daily ecosystem brief",link:"https://x.com/yeerya/status/2132301491973267553",cat:"Article",time:"today · via Radar (X)"},
+  {id:4,handle:"@siamdxn",title:"I built a fly. Wired its brain. Pressed Fly. Watched it crash into a wall.",link:"https://x.com/siamdxn/status/2132122119215722611",cat:"Circuit",time:"yesterday · via Radar (X)"},
+  {id:5,handle:"mdmosfikur6630-spec",title:"tapeout-watchdog — live DeWEB site diff + container NFT ownership watch",link:"https://github.com/mdmosfikur6630-spec/tapeout-watchdog",cat:"Tool",time:"yesterday · via Radar (GitHub)"},
+  {id:6,handle:"Sakurc",title:"tapeout-xray — read-only circuit/processor verification & analytics dashboard",link:"https://github.com/Sakurc/tapeout-xray",cat:"Tool",time:"10 days ago · via Radar (GitHub)"},
+  {id:7,handle:"novus77",title:"tapedrop — verified TapeRelay download example with PDF preview + replica failover",link:"https://github.com/novus77/tapedrop",cat:"Tool",time:"10 days ago · via Radar (GitHub)"},
+  {id:8,handle:"beaaan",title:"tapeforge-xlayer — TAP-02 HDL-to-NAND compiler + formal equivalence verifier",link:"https://github.com/beaaan/tapeforge-xlayer",cat:"Circuit",time:"10 days ago · via Radar (GitHub)"}
+ ],
+ approved:[],
+ filtered:[
+  {id:91,handle:"@example_farm1",title:"sir pls give NFT, i am loyal supporter since day 1 🙏",link:"",cat:"—",time:"example",reasons:["no work link","begging"]},
+  {id:92,handle:"@example_farm2",title:"wen airdrop?? wen listing?? pls sir reply",link:"",cat:"—",time:"example",reasons:["no work link","no NFT","price talk"]}
+ ],
+ skipped:0, newToday:5
+};
+const $=id=>document.getElementById(id);
+let filter="All";
+const CATS=["All","Video","Photo","Article","Tool","Circuit","Site"];
+function setFilter(f){filter=f;render();}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function cardHTML(c,mode){
+ let h='<div class="card'+(mode==="approved"?" approved":mode==="farm"?" farm":"")+'">';
+ h+='<div class="top"><span class="handle">'+esc(c.handle)+'</span><span class="time">'+esc(c.time)+'</span></div>';
+ if(c.cat==="Video"||c.cat==="Photo"||c.thumb){
+  h+='<div class="thumb">';
+  if(c.thumb)h+='<img src="'+esc(c.thumb)+'" alt="">';
+  else h+='<div class="big">'+esc(c.thumbText||c.title)+'</div><div class="note">thumbnail auto-loads from the post link when live</div>';
+  h+='<span class="catbadge">'+esc(c.cat)+'</span>';
+  if(c.cat==="Video")h+='<div class="play"><span>▶</span></div>'+(c.dur?'<span class="dur">'+esc(c.dur)+'</span>':'');
+  h+='</div>';
+ }
+ h+='<p class="title">'+esc(c.title)+'</p>';
+ if(c.link)h+='<a href="'+esc(c.link)+'" target="_blank" rel="noopener">'+esc(c.link)+'</a><br>';
+ h+='<span class="tag">'+esc(c.cat)+'</span>';
+ (c.reasons||[]).forEach(r=>h+='<span class="tag reason">'+esc(r)+'</span>');
+ if(mode==="waiting"){
+  h+='<div class="actions"><button class="approve" onclick="act('+c.id+',\'approve\')">Approve 👍</button>'
+    +'<button onclick="act('+c.id+',\'skip\')">Skip</button>'
+    +'<button class="farmbtn" onclick="act('+c.id+',\'farm\')">Farm</button></div>';
+ }
+ return h+'</div>';
+}
+function render(){
+ $("tabs").innerHTML=CATS.map(f=>{const n=f==="All"?state.waiting.length:state.waiting.filter(c=>c.cat===f).length;
+  return '<button class="tab'+(filter===f?" on":"")+'" onclick="setFilter(\''+f+'\')">'+f+" · "+n+"</button>";}).join("");
+ const shown=filter==="All"?state.waiting:state.waiting.filter(c=>c.cat===filter);
+ $("queue").innerHTML=shown.length?shown.map(c=>cardHTML(c,"waiting")).join(""):'<p class="empty">Nothing in '+filter+' right now.</p>';
+ $("approved").innerHTML=state.approved.length?state.approved.map(c=>cardHTML(c,"approved")).join(""):'<p class="empty">Nothing approved yet.</p>';
+ $("filtered").innerHTML=state.filtered.map(c=>cardHTML(c,"farm")).join("");
+ $("filtered-summary").textContent="Filtered (farm) — "+state.filtered.length;
+ $("s-waiting").textContent=state.waiting.length;
+ $("s-approved").textContent=state.approved.length;
+ $("s-farm").textContent=state.filtered.length;
+ $("s-skipped").textContent=state.skipped;
+ $("digest").innerHTML="Today: <b>"+state.newToday+" new works</b> · <b>"+state.approved.length+" approved</b> · <b>"+state.filtered.length+" farm filtered</b> · "+state.waiting.length+" still waiting";
+}
+function act(id,what){
+ const i=state.waiting.findIndex(c=>c.id===id); if(i<0)return;
+ const [c]=state.waiting.splice(i,1);
+ if(what==="approve")state.approved.unshift(c);
+ else if(what==="farm"){c.reasons=["marked farm by boss"];state.filtered.unshift(c);}
+ else state.skipped++;
+ render();
+}
+$("submit-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ state.waiting.unshift({id:nextId++,handle:$("f-handle").value.trim(),title:$("f-title").value.trim(),
+  link:$("f-link").value.trim(),cat:$("f-cat").value,thumb:$("f-thumb").value.trim(),
+  dur:$("f-dur").value.trim(),time:"just now · submitted"});
+ state.newToday++; e.target.reset(); render();
+ window.scrollTo({top:$("queue").offsetTop-20,behavior:"smooth"});
+});
+render();
+</script></body></html>
